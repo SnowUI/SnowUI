@@ -3,7 +3,7 @@
   "scope": "snowui-components",
   "language": "en",
   "standaloneRepoOnly": true,
-  "updated": "2026-11-26",
+  "updated": "2026-11-29",
   "description": "Self-contained intra-repository linkage contracts for @snowui-design-system/components when cloned standalone from GitHub.",
   "standaloneAllowlist": [
     "sync-manifest.json",
@@ -53,11 +53,12 @@
         }
       ],
       "mergeMain": [],
-      "acceptanceGate": [
+      "staticGate": [
         "pnpm catalog:check",
         "pnpm check:boundaries",
         "pnpm check"
       ],
+      "acceptanceGate": [],
       "authorityDoc": "AGENTS.md"
     },
     {
@@ -85,10 +86,11 @@
       ],
       "evaluated": [],
       "mergeMain": [],
-      "acceptanceGate": [
+      "staticGate": [
         "pnpm catalog:check",
         "pnpm pack:check"
       ],
+      "acceptanceGate": [],
       "authorityDoc": "AGENTS.md"
     },
     {
@@ -118,11 +120,12 @@
       ],
       "evaluated": [],
       "mergeMain": [],
-      "acceptanceGate": [
+      "staticGate": [
         "pnpm verify:styles",
         "pnpm check:boundaries",
         "pnpm check"
       ],
+      "acceptanceGate": [],
       "authorityDoc": "AGENTS.md"
     },
     {
@@ -178,10 +181,12 @@
       ],
       "evaluated": [],
       "mergeMain": [],
+      "staticGate": [
+        "pnpm pack:check"
+      ],
       "acceptanceGate": [
         "pnpm source:test",
-        "pnpm build",
-        "pnpm pack:check"
+        "pnpm build"
       ],
       "authorityDoc": "AGENTS.md"
     }
