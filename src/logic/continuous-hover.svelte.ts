@@ -129,6 +129,7 @@ export class ContinuousHoverController {
             subtree: true,
             attributes: true,
             attributeFilter: [
+                "disabled",
                 "aria-disabled",
                 "aria-hidden",
                 "data-disabled",
