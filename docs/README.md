@@ -18,10 +18,10 @@ Official public consumer and AI documentation for `@snowui-design-system/compone
 
 ## Quick Start
 
-Current verified baseline: `@snowui-design-system/components@1.2.6` and `@snowui-design-system/resource-svelte@1.0.34`.
+Current verified baseline: `@snowui-design-system/components@1.2.7` and `@snowui-design-system/resource-svelte@1.0.34`.
 
 ```sh
-pnpm add --save-exact @snowui-design-system/components@1.2.6 @snowui-design-system/resource-svelte@1.0.34
+pnpm add --save-exact @snowui-design-system/components@1.2.7 @snowui-design-system/resource-svelte@1.0.34
 ```
 
 Load the component stylesheet once at your application entry:
