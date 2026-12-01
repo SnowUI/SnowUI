@@ -1,6 +1,6 @@
 # SnowUILogo full reference
 
-Reviewed against Chinese source SHA-256 `23679863ab7256bef3407f669dbb00beb62a2943e51c19c5705f661d1651bc48`.
+Reviewed against Chinese source SHA-256 `f4d00ca0cc231cc2074df0a2f1a123267ff7eefd4b511e3818319fcdc091a4a1`.
 
 <a id="snowuilogo"></a>
 
@@ -142,7 +142,7 @@ Off by default; explicitly enable with `hoverMotion={true}`. Disabling it while 
 - Text is split into grapheme clusters. The common prefix remains; changed middle clusters transition from left to right over 550ms, moving 0.35em, shrinking to 60%, rotating 2°, and blurring 0.1em. The stagger window is 30% of 550ms. Glyphs follow natural width; matching characters move smoothly, while brand letters retain fixed horizontal positions at entry and exit.
 - Font size is calibrated against the actual glyph height of the `snowui` font while preserving its natural width; all greetings use that size. It is remeasured after the font loads. Position and size are expressed in em relative to glyph height and scale with `scale` and `compactProgress`. Vertical wordmarks do not clip descenders, accents, or transition blur. Long greetings may extend beyond the fixed outer frame without shrinking.
 - In horizontal variants, icon and text cycle together through emoji and greetings. The brand and greetings align left at a fixed gap after the icon; long words extend right. Vertical and wordmark-only variants stay centered. Arabic retains right-to-left word order even though the whole horizontal mark remains left-aligned.
-- The brand logo is disassembled into six independent vector letters according to Workshop `15907:19183`; each letter retains the independent gradient of the design draft. The size of the outer frame is stable, and the internal text is naturally typeset according to the content.
+- The brand wordmark is split into six independent vector letters from the design; `Snow` uses solid fill while `UI` retains its independent design gradient. The outer frame stays fixed while internal text flows naturally.
 - Dynamic graphics do not participate in pointer hits, and the hover range is owned by a stable Logo outer frame; text overflow, scaling and old glyph unloading will not change the hit range.
 - Icon-only marks cycle emoji; wordmark-only marks cycle greetings; combined variants cycle both. During a transition, pointer entry or exit updates only the latest hover intent without cancelling or skipping the current step. After that step, continue cycling if hovered, or restore the brand if not. Restoration itself completes before any later hover intent runs.
 - Keep the last completed greeting for ten seconds after pointer exit without overwriting it during restoration. For example, exiting after B and hovering again continues at C; after ten seconds, start at A. Rapid hover events retain only the latest intent.
@@ -160,7 +160,7 @@ Off by default; explicitly enable with `hoverMotion={true}`. Disabling it while 
 
 ### Wordmark colors
 
-- The bottom layer of `Snow` is `--black-100`, and the upper layer is the linear gradient of each letter independently from left to right: `--white-10` → `#FFFFFF00`. The starting point retains Figma's White/10% variable binding, and switches to black 10% with the dark theme.
+- `Snow` uses solid `--black-100` (no gradient overlay) and switches with the theme.
 - The bottom layer of `UI` is `--brand`, and the upper layer is a linear gradient from top to bottom: `#FFFFFF00` → `#FFFFFF66`. These two gradient endpoints are fixed white and do not switch with the theme.
 - SVG gradient and path reference use instance independent ID, and multiple logos on the same page do not interfere with each other.
 

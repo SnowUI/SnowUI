@@ -4,7 +4,7 @@
   "license": "LICENSE",
   "licensePolicy": {
     "spdx": "LicenseRef-SnowUI-Commercial-2.4.0",
-    "licenseSha256": "2c220e3a7f4eec00513a2e539cba6abf1f96220ee0f93014e957f0337dc36a07",
+    "licenseSha256": "3ddda29e55e1ecbb525ce95485219dec5dbc1e0ffe5d1c9b18b9d5aa617fd2a0",
     "openSource": false,
     "freeWithoutSignup": [
       "in-chat-ui-3.5.1",

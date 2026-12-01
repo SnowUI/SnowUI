@@ -257,27 +257,20 @@
           overflow="visible"
           fill="none"
         >
-          <defs>
-            <linearGradient
-              id={`${id}-letter-${letter.key}`}
-              x1="0%"
-              y1="0%"
-              x2={letter.glyph.brand ? "0%" : "100%"}
-              y2={letter.glyph.brand ? "100%" : "0%"}
-            >
-              <stop
-                stop-color={letter.glyph.brand
-                  ? "#FFFFFF"
-                  : "var(--white-10, #FFFFFF1A)"}
-                stop-opacity={letter.glyph.brand ? 0 : 1}
-              />
-              <stop
-                offset="1"
-                stop-color="#FFFFFF"
-                stop-opacity={letter.glyph.brand ? 0.4 : 0}
-              />
-            </linearGradient>
-          </defs>
+          {#if letter.glyph.brand}
+            <defs>
+              <linearGradient
+                id={`${id}-letter-${letter.key}`}
+                x1="0%"
+                y1="0%"
+                x2="0%"
+                y2="100%"
+              >
+                <stop stop-color="#FFFFFF" stop-opacity={0} />
+                <stop offset="1" stop-color="#FFFFFF" stop-opacity={0.4} />
+              </linearGradient>
+            </defs>
+          {/if}
           {#if letter.form === "round" && letter.label === "I"}
             <!-- I 画布较窄，直接在品牌坐标中绘制，避免笔画随字宽压缩。 -->
             <path d={`M${letter.glyph.x + letter.glyph.width / 2} 7.84V90.16`}
@@ -305,7 +298,7 @@
                 stroke-linejoin="round"
                 fill-rule="evenodd"
               />
-              {#if !letter.form || letter.form === "italic" || letter.form === "bold"}
+              {#if letter.glyph.brand && (!letter.form || letter.form === "italic" || letter.form === "bold")}
                 <path d={letter.glyph.path} fill={`url(#${id}-letter-${letter.key})`} fill-rule="evenodd" />
               {/if}
             </g>
