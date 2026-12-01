@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: read
+  id-token: write
 
 concurrency:
   group: publish-runtime-${{ github.ref }}
@@ -25,7 +26,6 @@ jobs:
         with:
           node-version: 24
           cache: pnpm
-          registry-url: https://registry.npmjs.org
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
       - name: Verify self-contained styles
@@ -40,13 +40,11 @@ jobs:
         run: pnpm test:runtime
       - name: Verify npm package contents
         run: pnpm pack:check
-      - name: Verify npm authentication
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.SNOWUI_GITHUB_ACTIONS }}
-        run: npm whoami --registry=https://registry.npmjs.org/
-      - name: Publish components
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.SNOWUI_GITHUB_ACTIONS }}
+      - name: Ensure npm CLI supports OIDC trusted publishing
+        run: |
+          npm install -g npm@latest
+          npm --version
+      - name: Publish components via OIDC trusted publisher
         shell: bash
         run: |
           set -euo pipefail
@@ -73,6 +71,5 @@ jobs:
             *) NPM_TAG=latest ;;
           esac
 
-          # catalog、build、pack 检查已在无发布凭据的步骤完成。
-          # 避免发布命令再次以凭据环境运行 prepublishOnly 等生命周期脚本。
-          pnpm publish --ignore-scripts --access public --no-git-checks --tag "$NPM_TAG"
+          # Catalog, build, and pack checks have already run above; skip lifecycle scripts during OIDC publish.
+          npm publish --ignore-scripts --provenance --access public --tag "$NPM_TAG" --registry=https://registry.npmjs.org/
