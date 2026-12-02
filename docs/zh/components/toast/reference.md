@@ -1,11 +1,11 @@
 # Toast
 
-> **版本**: v2.3.4
+> **版本**: v2.3.5
 > **职责**: 用短暂通知反馈操作结果或状态变化，支持图标、操作和富内容，适合保存成功、错误与提醒。
 > **包归属**: `@snowui-design-system/components`
-> **文档修订**: 2026-11-23
+> **文档修订**: 2026-12-02
 
-简单通知默认使用 Frame `singleLine`；rich 通知保留复合多行正文布局，不将整张通知强制为单行。
+默认变体支持多行自动换行并通过 Frame `firstLine` 让内置状态图标与首行文字对齐（仍可显式传入 `singleLine` 保持单行）；rich 通知保留复合多行正文布局。
 
 ## 组件介绍
 
@@ -17,7 +17,7 @@
 用于短暂的操作结果反馈，配合 Toaster 管理展示。通知历史、活动记录使用常驻内容列表，不使用 Toast。
 
 - 调用 toast 发送短暂反馈，由 Toaster 管理队列；独立渲染时页面负责关闭后的移除。
-- as="toast" 可接入宿主点击触发；leading / trailing 组合附属内容，parts 只配置默认关闭按钮。短标签使用继承的 singleLine 与 Text lines={1}；内部有效间距至少4 CSS px，rich 多行正文保持原布局。
+- as="toast" 可接入宿主点击触发；leading / trailing 组合附属内容，parts 只配置默认关闭按钮。默认变体支持多行换行且图标与首行文字对齐（短标签可显式传 singleLine）；内部有效间距至少4 CSS px，rich 多行正文保持原布局。
 
 
 ## 快速开始
@@ -125,7 +125,7 @@ showToast("saved-template");                          // Trigger <Toast template
 | 参数 | 类型 | 默认值 | 说明 |
 | :--- | :--- | :--- | :--- |
 | `positive` | `boolean` | — | 语义判定：`true`=积极(CheckCircle)；`false`=问题(Warning)；不传则不显示内置图标 |
-| `text` | `string` | — | 命令式快捷文案；Toaster 使用 Text 默认单行截断并提供全文提示 |
+| `text` | `string` | — | 命令式快捷文案；支持自动换行并随视口宽度响应式收缩，内置状态图标与首行文字对齐 |
 | `children` | `Snippet` | — | 自定义正文内容；优先级高于 `text` |
 | `leading` | `Snippet` | — | 自定义 Leading 槽 Snippet |
 | `trailing` | `Snippet` | — | 自定义 Trailing 槽（rich 变体常用于放 Button） |

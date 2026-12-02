@@ -1,6 +1,6 @@
 # Toaster API
 
-来源指纹：4f296fe70c111b2a。仅列本组件具名属性；未重新声明的基础能力按继承来源查询。
+来源指纹：d4d82787d35f0cfc。仅列本组件具名属性；未重新声明的基础能力按继承来源查询。
 
 | 关键字 | 类型 | 默认值 | 描述 |
 | --- | --- | --- | --- |
@@ -12,8 +12,8 @@
 | stackMinOpacity | `number` | 0.6 | 堆叠条目的最低透明度下限 |
 | stackDuration | `number` | 300 | 堆叠组合动效时长，单位 ms |
 | stackEasing | `string` | "ease" | 堆叠组合动效缓动 |
-| width | `number \| string` | — | Toast 区域宽度；默认内容自适应，传入后可固定宽度；窄屏自动限制为 `calc(100vw - 2rem)` |
-| parts | `ComponentPartsOf<{ Toast: typeof Toast; Text: typeof Text }>` | — | 统一配置直接生成的 Toast 外观与 text 字符串生成的 Text；Text 默认 lines=1，显式 children 不消费 parts.Text；队列数据、位置和关闭行为由 Toaster 管理，单条通知显式属性优先 |
+| width | `number \| string` | — | Toast 区域宽度；默认 `fit-content`（上限 `30rem`），随页面变窄自动按视口可用宽度（`100vw - 2 * offset`）响应式收缩换行 |
+| parts | `ComponentPartsOf<{ Toast: typeof Toast; Text: typeof Text }>` | — | 统一配置直接生成的 Toast 外观与 text 字符串生成的 Text；Text 默认支持多行换行，显式 children 不消费 parts.Text；队列数据、位置和关闭行为由 Toaster 管理，单条通知显式属性优先 |
 
 [类型与状态](./types.md) · [完整组合说明](./reference.md) · [共享 Frame API](../frame/api.md) · [样式覆盖](./styles.md) · [样式选择顺序](../../guides/styling.md#%E6%A0%B7%E5%BC%8F%E9%80%89%E6%8B%A9%E4%B8%8E%E6%94%B9%E5%86%99%E9%A1%BA%E5%BA%8F)
 

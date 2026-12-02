@@ -1,12 +1,12 @@
 # Toast full reference
 
-Reviewed against Chinese source SHA-256 `948b19b05a64389254768a3332c614903385c9a921507552927d15960cf74593`.
+Reviewed against Chinese source SHA-256 `b606714ade8f452ab39153628d16b345057051f92b771aa3d30a09bbc86c72ae`.
 
 <a id="toast"></a>
 
 # Toast
 
-Simple notifications use Frame singleLine by default. Rich notifications retain their multiline body layout instead of forcing the entire notification onto one line.
+The default variant wraps across lines and uses Frame `firstLine` to align built-in status icons with the first text line (pass `singleLine` explicitly when one-line truncation is desired). Rich notifications retain their multiline body layout.
 
 <a id="组件介绍"></a>
 
@@ -21,7 +21,7 @@ Show brief feedback for actions or status changes, with optional icons, actions,
 Use Toast for short-lived action feedback through Toaster. Keep notification history and activity feeds in persistent content lists.
 
 - Call `toast()` to enqueue feedback; Toaster manages the queue. When rendering Toast independently, the page removes it after close.
-- `as="toast"` binds to a host click trigger. Leading/trailing roles add content; `parts` configures only generated controls. Use inherited `singleLine` with `Text lines={1}` for short labels. Internal content gaps stay at least 4 CSS px; rich multiline content retains its layout.
+- `as="toast"` binds to a host click trigger. Leading/trailing roles add content; `parts` configures only generated controls. The default variant wraps across lines and aligns icons to the first text line (pass `singleLine` explicitly for short labels). Internal content gaps stay at least 4 CSS px; rich multiline content retains its layout.
 
 <a id="快速开始"></a>
 
@@ -138,7 +138,7 @@ showToast("saved-template");                          // Trigger <Toast template
 | Parameter | Type | Default | Description |
 | --- | --- | --- | --- |
 | `positive` | `boolean` | — | `true` shows positive CheckCircle; `false` shows warning icon; omitted shows no generated icon. |
-| `text` | `string` | — | Imperative shorthand text. Toaster renders Text with default one-line truncation and a full-text tooltip. |
+| `text` | `string` | — | Imperative shorthand text; wraps across lines and shrinks responsively with viewport width while aligning the built-in status icon with the first text line. |
 | `children` | `Snippet` | — | Custom body content takes precedence over `text`. |
 | `leading` | `Snippet` | — | Custom Leading Snippet. |
 | `trailing` | `Snippet` | — | Custom Trailing Snippet, often a Button in rich variant. |

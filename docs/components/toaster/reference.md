@@ -1,6 +1,6 @@
 # Toaster full reference
 
-Reviewed against Chinese source SHA-256 `d1cd4d090af1cbe5207a4c2e6af64927dbdbfbeca0896688dd517447dc5f49b8`.
+Reviewed against Chinese source SHA-256 `b9e86676d3dc1fa491d7ad9985df851388d2a928cc2de10cda2770ae6608e765`.
 
 <a id="toaster"></a>
 
@@ -55,8 +55,8 @@ This example shows the recommended basic composition. See the sections below for
 | stackMinOpacity | `number` | `0.6` | Minimum opacity for stacked items |
 | stackDuration | `number` | `300` | Duration of stack transition, in ms |
 | stackEasing | `string` | `"ease"` | Easing for stack transition |
-| width | `number \| string` | — | Width of the Toast region. Content determines width by default; a supplied width fixes it. On narrow screens it is capped at `calc(100vw - 2rem)`. |
-| parts | `ComponentPartsOf<{ Toast: typeof Toast; Text: typeof Text }>` | — | Configure generated Toast appearance and Text labels for text strings. Text defaults to lines=1; explicit children do not read parts.Text. Toaster retains queue data, position, and dismissal behavior; explicit notification Props take priority. |
+| width | `number \| string` | — | Width of the Toast region. Defaults to `fit-content` (capped at `30rem`) and shrinks responsively to wrap within the available viewport width (`100vw - 2 * offset`). |
+| parts | `ComponentPartsOf<{ Toast: typeof Toast; Text: typeof Text }>` | — | Configure generated Toast appearance and Text labels for text strings. Text wraps across lines by default; explicit children do not read parts.Text. Toaster retains queue data, position, and dismissal behavior; explicit notification Props take priority. |
 
 See the base component documentation for inherited capabilities not redeclared here. This table lists only named public Props declared by this component.
 
@@ -70,7 +70,7 @@ See the base component documentation for inherited capabilities not redeclared h
 
 ### Built-in component modes
 
-- `parts.Toast` configures all Toasts directly created by Toaster. `parts.Text` configures only labels generated from text strings, which default to a single line with full-text truncation hints.
+- `parts.Toast` configures all Toasts directly created by Toaster. `parts.Text` configures only labels generated from text strings, which support multiline wrapping and viewport-responsive shrinkage by default.
 - Toaster controls Toast queue data, `position`, close events, and stacking motion; a part cannot override them.
 - Parts apply only to Toasts and text labels created by Toaster. They do not recurse into Toast internals or configure explicit leading, children, or trailing content.
 - Explicit Props on a Toast instance take precedence over `parts.Toast`. Classes merge; styles merge with parts first and the explicit style last.

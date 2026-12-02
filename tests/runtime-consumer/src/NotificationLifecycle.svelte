@@ -56,6 +56,7 @@ function stack() {
     <button onclick={() => dismissAllToasts()}>Package clear notifications</button>
     <output data-testid="package-notification-dismissed">{dismissed}</output>
     <button onclick={() => toast({text:'Complete package notification with a long result 完整通知结果',positive:true,variant:'rich',duration:0,class:'package-long-notification'})}>Package long notification</button>
+    <button onclick={() => toast({text:'Complete package default notification with a long result 默认多行通知',positive:false,duration:0,class:'package-default-long-notification'})}>Package default long notification</button>
     <button onclick={() => toast({children:complexNotification,positive:true,variant:'rich',duration:0,class:'package-explicit-notification'})}>Package complex notification</button>
     <Toaster maxVisible={3} parts={{Text:{class:'package-generated-notification-label'}}}/>
 </section>

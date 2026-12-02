@@ -4,7 +4,7 @@ Display global toast() notifications in six positions with stacking motion and a
 
 
 
-Package: `@snowui-design-system/components`. Import: `import { Toaster } from '@snowui-design-system/components';`. Source fingerprint: `2e41655a2b7db7df78946a73db4adef1884dd5a7f945227215c17b527db63181`.
+Package: `@snowui-design-system/components`. Import: `import { Toaster } from '@snowui-design-system/components';`. Source fingerprint: `7b2a4112e840a55c9990dd3195c9f74803413ea15365e611672e4710d8b368b7`.
 
 ## Usage choices
 

@@ -1,6 +1,12 @@
 # Toast changelog
 
-Reviewed against Chinese source SHA-256 `ce167dd03f67f05fa5535db767d62be0d30ea0ff040d8c7ae252770ca28bd6a2`. For version differences, check the installed package as well.
+Reviewed against Chinese source SHA-256 `a947cf579944151ec49316eed315a3cdae8494ea290209672f1a20e58902446f`. For version differences, check the installed package as well.
+
+<a id="v235-2026-12-02"></a>
+
+### v2.3.5 (2026-12-02)
+
+- Enabled multiline wrapping and Frame `firstLine` by default in the default variant so built-in status icons align with the first line of text, shrinking responsively with viewport width alongside `Toaster`.
 
 <a id="v234-2026-11-23"></a>
 

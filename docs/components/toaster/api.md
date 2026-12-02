@@ -12,8 +12,8 @@ These are named public Props; inherited capabilities belong to their own public 
 | `stackMinOpacity` | `number` | 0.6 | Minimum opacity for a stacked entry. |
 | `stackDuration` | `number` | 300 | Duration of the combined stacking animation, in milliseconds. |
 | `stackEasing` | `string` | "ease" | Easing for the combined stacking animation. |
-| `width` | `number \| string` | — | Width of the Toast region. By default it hugs content; an explicit value can fix the width. On narrow screens it is capped at calc(100vw - 2rem). |
-| `parts` | `ComponentPartsOf<{ Toast: typeof Toast; Text: typeof Text }>` | — | Configure generated Toasts and Text labels for text strings. Text defaults to lines=1; explicit children do not read parts.Text. Toaster owns queue data, position, and dismissal; explicit notification Props take priority. |
+| `width` | `number \| string` | — | Width of the Toast region. Defaults to fit-content (capped at 30rem) and shrinks responsively to wrap within the available viewport width (100vw - 2 * offset). |
+| `parts` | `ComponentPartsOf<{ Toast: typeof Toast; Text: typeof Text }>` | — | Configure generated Toasts and Text labels for text strings. Text wraps across lines by default; explicit children do not read parts.Text. Toaster owns queue data, position, and dismissal; explicit notification Props take priority. |
 
 [Types](./types.md) · [Full reference](./reference.md) · [Styles](./styles.md)
 

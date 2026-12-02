@@ -20,8 +20,8 @@ export const examples = [
     <Toast><Text lines={1}>No Icon</Text></Toast>
 </Frame>`,
         expected: {
-            render: "深色玻璃 pill；md 档字号 14、内置图标 20px；sm 档字号 12、内置图标 16px；positive=true → 绿色 CheckCircle，positive=false → 黄色 Warning；未传 positive 不渲染内置图标",
-            layout: "图标与文字从首屏起复用Frame singleLine，窄宽不拆行；嵌套说明段落保留自身排版。三槽位 row；Leading 内置图标(可选) + Content 文字",
+            render: "深色玻璃通知；md 档字号 14、内置图标 20px；sm 档字号 12、内置图标 16px；positive=true → 绿色 CheckCircle，positive=false → 黄色 Warning；未传 positive 不渲染内置图标",
+            layout: "默认支持多行自动换行并通过 Frame firstLine 让图标与首行文字对齐；三槽位 row；Leading 内置图标(可选) + Content 文字",
         },
         logic: ["Default", "Size", "Positive"],
     },

@@ -1,6 +1,12 @@
 # Toaster changelog
 
-Reviewed against Chinese source SHA-256 `973a6949571651365122244b56d81585b68eb0a4066caf7b5a8645cb1393484b`. For version differences, check the installed package as well.
+Reviewed against Chinese source SHA-256 `c52730c266824ce18f79031a8479557296582432cb701842df740f0d7393d82e`. For version differences, check the installed package as well.
+
+<a id="v104-2026-12-02"></a>
+
+### v1.0.4 (2026-12-02)
+
+- Enabled multiline wrapping, first-line icon alignment, and viewport-responsive width shrinkage for global notifications by default (`fit-content` up to `30rem`, capped within `100vw - 2 * offset` on narrow viewports).
 
 <a id="v103-2026-10-23"></a>
 

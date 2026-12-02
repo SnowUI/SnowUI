@@ -1,9 +1,9 @@
 # Toaster
 
-> **版本**: v1.0.3
+> **版本**: v1.0.4
 > **职责**: 集中展示通过 toast() 触发的全局通知，支持六个屏幕位置、堆叠动效与可见数量控制，让连续反馈保持有序。
 > **包归属**: `@snowui-design-system/components`
-> **文档修订**: 2026-10-22
+> **文档修订**: 2026-12-02
 
 ## 组件介绍
 
@@ -50,8 +50,8 @@
 | stackMinOpacity | `number` | `0.6` | 堆叠条目的最低透明度下限 |
 | stackDuration | `number` | `300` | 堆叠组合动效时长，单位 ms |
 | stackEasing | `string` | `"ease"` | 堆叠组合动效缓动 |
-| width | `number \| string` | — | Toast 区域宽度；默认内容自适应，传入后可固定宽度；窄屏自动限制为 `calc(100vw - 2rem)` |
-| parts | `ComponentPartsOf<{ Toast: typeof Toast; Text: typeof Text }>` | — | 统一配置直接生成的 Toast 外观与 text 字符串生成的 Text；Text 默认 lines=1，显式 children 不消费 parts.Text；队列数据、位置和关闭行为由 Toaster 管理，单条通知显式属性优先 |
+| width | `number \| string` | — | Toast 区域宽度；默认 `fit-content`（上限 `30rem`），随页面变窄自动按视口可用宽度（`100vw - 2 * offset`）响应式收缩换行 |
+| parts | `ComponentPartsOf<{ Toast: typeof Toast; Text: typeof Text }>` | — | 统一配置直接生成的 Toast 外观与 text 字符串生成的 Text；Text 默认支持多行换行，显式 children 不消费 parts.Text；队列数据、位置和关闭行为由 Toaster 管理，单条通知显式属性优先 |
 
 未重新声明的继承能力请查所属基础组件文档；本表只列本组件源码具名公开属性。
 
@@ -61,7 +61,7 @@
 
 ### 内置组件双模式
 
-- `parts.Toast`：统一配置 Toaster 直接生成的全部 Toast；`parts.Text` 只配置 text 字符串生成的标签，默认单行并提供截断全文。
+- `parts.Toast`：统一配置 Toaster 直接生成的全部 Toast；`parts.Text` 只配置 text 字符串生成的标签，默认支持多行换行与视口响应式收缩。
 - Toast 队列数据、position、关闭事件和堆叠动效由 Toaster 控制，不能由 part 覆盖。
 - parts 只作用于 Toaster 直接创建的 Toast 与 text 标签，不递归进入 Toast 内部，也不接管显式 leading / children / trailing。
 - Toast 实例显式 Prop 高于 `parts.Toast`；class 合并，style 按 parts 在前、显式 style 在后合并。

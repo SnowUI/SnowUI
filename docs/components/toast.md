@@ -11,9 +11,9 @@ Package: `@snowui-design-system/components`. Import: `import { Toast } from '@sn
 Use Toast for brief feedback about an action, with Toaster managing display. Use a persistent content list for notification history or activity records rather than Toast.
 
 - Call toast for brief feedback and let Toaster manage the queue. When rendering Toast independently, the page removes it after dismissal.
-- as="toast" can connect a parent click trigger. Compose attachments with leading and trailing roles; parts configures only the default close Button. Use inherited singleLine with Text lines={1} for short labels. Internal gaps keep at least 4 CSS px; rich multiline content retains its layout.
+- as="toast" can connect a parent click trigger. Compose attachments with leading and trailing roles; parts configures only the default close Button. The default variant wraps across lines and aligns icons to the first text line (pass singleLine explicitly for short one-line labels). Internal gaps keep at least 4 CSS px; rich multiline content retains its layout.
 
-Simple notifications use Frame singleLine by default. Rich notifications retain their multiline body layout instead of forcing the entire notification onto one line.
+The default variant wraps across lines and uses Frame firstLine to align built-in status icons with the first text line (pass singleLine explicitly when one-line truncation is desired). Rich notifications retain their multiline body layout.
 
 ## Read as needed
 

@@ -171,11 +171,12 @@
         aria-hidden="true">&#8203;</span
     >
 {:else if mode === "panel"}
-    <!-- Shared capability: Frame.singleLine; contract: docs/standards/LayoutProtocol.md §4.6. Rich notifications retain a multiline body. -->
+    <!-- Shared capability: Frame.firstLine; contract: docs/standards/LayoutProtocol.md. Default notifications wrap across lines with leading icon aligned to the first line. -->
     <Frame
         bind:element={toastElement}
-        singleLine={!isRich}
-        row={isRich}
+        singleLine={rest.singleLine ?? false}
+        row={rest.singleLine ? undefined : true}
+        firstLine={rest.firstLine ?? !isRich}
         whileAppear={GENERIC_SCALE_APPEAR_MOTION}
         id={id}
         data-variant={variant}
@@ -241,6 +242,10 @@
 
         position: relative;
         box-sizing: border-box;
+        max-width: var(--size-full);
+        min-width: 0;
+        white-space: normal;
+        overflow-wrap: anywhere;
         gap: max(4px, var(--snowui-toast-gap-override, var(--snowui-toast-gap)));
         padding:
             var(--snowui-toast-padding-y-override, var(--snowui-toast-padding-y))
@@ -251,7 +256,12 @@
         pointer-events: auto;
     }
 
-    /* ── default 变体(深色 pill) ──────────────────────────────── */
+    /* Keep row-gap at 0 above auto-layout layer when firstLine creates a 2-row (1lh + auto) grid, preventing phantom bottom padding on 1-line toasts. */
+    :global(:where(.snowui-toast[data-first-line="true"]:has(> :is([data-as="leading"], [data-as="trailing"])))) {
+        row-gap: 0;
+    }
+
+    /* ── default 变体(深色玻璃通知，支持多行换行) ───────────────── */
     :global(:where(.snowui-toast-default)) {
         background:
             linear-gradient(
@@ -263,7 +273,6 @@
         -webkit-backdrop-filter: blur(var(--size-10));
         backdrop-filter: blur(var(--size-10));
         color: var(--static-white-100, #ffffff);
-        white-space: nowrap;
     }
 
     /* default sm 档(图标 16 / 字号 12) */
@@ -299,6 +308,9 @@
 
     /* ── 内置图标尺寸 + 语义色(fill weight; 外置 Icon 不受影响) ───── */
     :global(:where(.snowui-toast .snowui-toast-builtin-icon)) {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
         flex: 0 0 auto;
         --snowui-icon-width-override: var(--snowui-toast-icon-size, 1.25rem);
         --snowui-icon-height-override: var(--snowui-toast-icon-size, 1.25rem);

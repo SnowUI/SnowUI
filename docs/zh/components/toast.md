@@ -4,14 +4,14 @@
 
 
 
-包：@snowui-design-system/components；类别：component；运行：全部可免费使用；来源指纹：af077cd873dd50b2
+包：@snowui-design-system/components；类别：component；运行：全部可免费使用；来源指纹：06c8fc8cb8d42f55
 
 ## 使用选择
 
 用于短暂的操作结果反馈，配合 Toaster 管理展示。通知历史、活动记录使用常驻内容列表，不使用 Toast。
 
 - 调用 toast 发送短暂反馈，由 Toaster 管理队列；独立渲染时页面负责关闭后的移除。
-- as="toast" 可接入宿主点击触发；leading / trailing 组合附属内容，parts 只配置默认关闭按钮。短标签使用继承的 singleLine 与 Text lines={1}；内部有效间距至少4 CSS px，rich 多行正文保持原布局。
+- as="toast" 可接入宿主点击触发；leading / trailing 组合附属内容，parts 只配置默认关闭按钮。默认变体支持多行换行且图标与首行文字对齐（短标签可显式传 singleLine）；内部有效间距至少4 CSS px，rich 多行正文保持原布局。
 
 ## Import
 

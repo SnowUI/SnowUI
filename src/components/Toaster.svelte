@@ -289,34 +289,24 @@
             ? Math.max(0, visibleLimit() - indexFromFront)
             : visibleLimit() - indexFromFront + 1;
         const transitionName = item.id.replace(/[^a-zA-Z0-9]/g, "-");
-        const widthStyle =
-            width === undefined ? "" : ` width: ${typeof width === "number" ? `${width}px` : width};`;
         const duration = item.exiting ? EXIT_DURATION_MS : stackDuration;
         const easing = item.exiting ? EXIT_EASING : stackEasing;
-        return `view-transition-name: snowui-toast-${transitionName}; --snowui-toast-stack-translate-y: ${translate}px; --snowui-toast-stack-scale: ${scale}; --snowui-toast-stack-opacity: ${stackOpacity}; --snowui-toast-stack-duration: ${duration}ms; --snowui-toast-stack-easing: ${easing};${pointerStyle}${widthStyle} z-index: ${zIndex};`;
+        return `view-transition-name: snowui-toast-${transitionName}; --snowui-toast-stack-translate-y: ${translate}px; --snowui-toast-stack-scale: ${scale}; --snowui-toast-stack-opacity: ${stackOpacity}; --snowui-toast-stack-duration: ${duration}ms; --snowui-toast-stack-easing: ${easing};${pointerStyle} z-index: ${zIndex};`;
     }
 
     function regionStyle(position: ToastPosition): string {
         const px = `${offset}px`;
-        const resolvedWidth =
-            typeof width === "number"
-                ? `${width}px`
-                : width ?? "max-content";
-        const base = `--toast-width: ${resolvedWidth}; --snowui-toast-exit-offset: ${px};`;
-        switch (position) {
-            case "top":
-                return `${base} top: ${px}; left: ${px}; right: ${px}; width: auto; margin-inline: auto;`;
-            case "top-left":
-                return `${base} top: ${px}; left: ${px};`;
-            case "top-right":
-                return `${base} top: ${px}; right: ${px};`;
-            case "bottom":
-                return `${base} bottom: ${px}; left: ${px}; right: ${px}; width: auto; margin-inline: auto;`;
-            case "bottom-left":
-                return `${base} bottom: ${px}; left: ${px};`;
-            case "bottom-right":
-                return `${base} bottom: ${px}; right: ${px};`;
-        }
+        const explicitWidth =
+            width === undefined
+                ? undefined
+                : typeof width === "number"
+                  ? `${width}px`
+                  : width;
+        const widthVars = explicitWidth
+            ? `--toast-width: ${explicitWidth}; --snowui-toast-max-width: ${explicitWidth};`
+            : `--snowui-toast-max-width: 30rem;`;
+        const base = `--snowui-toast-exit-offset: ${px}; ${widthVars} left: ${px}; right: ${px}; width: auto;`;
+        return position.startsWith("top") ? `${base} top: ${px};` : `${base} bottom: ${px};`;
     }
 </script>
 
@@ -337,7 +327,7 @@
                     {@const stackOpacity = stackOpacityForIndex(indexFromFront)}
                     <!-- Keep the Toast mounted across Appear -> Disappear so CSS stack translate transitions smoothly instead of snapping on remount. -->
                     <Toast
-                        singleLine={item.children ? parts?.Toast?.singleLine : parts?.Toast?.singleLine ?? true}
+                        singleLine={parts?.Toast?.singleLine}
                         class={`snowui-toaster-slot${item.class ? ` ${item.class}` : ""}`}
                         data-frontmost={frontmost && !item.exiting ? "true" : "false"}
                         data-state={state}
@@ -369,7 +359,7 @@
                         {#if item.children}
                             {@render item.children()}
                         {:else if item.text !== undefined}
-                            <Text lines={1} {...parts?.Text}>{item.text}</Text>
+                            <Text {...parts?.Text}>{item.text}</Text>
                         {/if}
                         {#if item.trailing}{@render item.trailing()}{/if}
                     </Toast>
@@ -388,26 +378,20 @@
         z-index: 9999;
     }
 
-    /* 6 个位置区域：列方向堆叠，单条 Toast 居中或贴边 */
+    /* 6 个位置区域：占据左右 offset 之间的可用视口宽度，让单条 Toast 响应式收缩与自动换行 */
     :global(:where(.snowui-toaster-region)) {
         position: absolute;
         display: block;
-        width: var(--toast-width, max-content);
-        max-width: calc(100vw - 2rem);
         pointer-events: none;
-    }
-
-    @media (max-width: 40rem) {
-        :global(:where(.snowui-toaster-region)) {
-            width: calc(100vw - 2rem);
-        }
     }
 
     /* Keep slot positioning above :where(.snowui-toast) regardless of CSS chunk load order (e.g. lazy Toaster + eager Toast). */
     :global(.snowui-toaster-region > :where(.snowui-toaster-slot)) {
         position: absolute;
         pointer-events: auto;
-        width: var(--toast-width, max-content);
+        box-sizing: border-box;
+        width: var(--toast-width, fit-content);
+        max-width: min(var(--snowui-toast-max-width, var(--size-full)), var(--size-full));
         transform-origin: 50% 50%;
         translate: 0 var(--snowui-toast-stack-translate-y, 0);
         scale: var(--snowui-toast-stack-scale, 1);
