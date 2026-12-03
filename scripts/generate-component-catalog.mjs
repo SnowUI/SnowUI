@@ -56,6 +56,10 @@ function collectExports(indexRelative, defaultKind) {
     const resolvedCanonical = metadata.canonical ?? (name === canonical ? name : canonical);
     const documentationRelative = metadata.documentation ?? `docs/components/${slugify(resolvedCanonical)}.md`;
     const documentationPath = path.join(root, documentationRelative);
+    // Maintainer development registers the contract before merge-time public-doc export.
+    // Standalone consumers still require the exported document to exist.
+    const contractPath = path.resolve(siblingDocsContracts, sourceFile.replace(/^src\//, "").replace(/\.svelte$/, ".md"));
+    const hasDocumentationSource = fs.existsSync(documentationPath) || fs.existsSync(contractPath);
     entries.push({
       name,
       canonical: resolvedCanonical,
@@ -66,7 +70,7 @@ function collectExports(indexRelative, defaultKind) {
       productionEntitlement: ["Pro", "Team"],
       kind: sourceFile.includes("/blocks/") ? "block" : defaultKind,
       source: sourceFile,
-      documentation: fs.existsSync(documentationPath) ? documentationRelative : null,
+      documentation: hasDocumentationSource ? documentationRelative : null,
       description: resolveDescription(sourceFile, documentationPath, name, metadata),
       intents: metadata.intents ?? [],
       aliases: metadata.aliases ?? [],

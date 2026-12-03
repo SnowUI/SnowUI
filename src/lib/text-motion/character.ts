@@ -212,6 +212,11 @@ export class TextMotionCharacterElement extends ServerSafeHTMLElement {
         );
     }
 
+    // RollingNumber can stop an in-flight strip without changing the public value.
+    settle() {
+        this.render(false);
+    }
+
     setOptions(options: TextMotionCharacterOptions) {
         if (options.transition) {
             this.transition = {

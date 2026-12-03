@@ -252,6 +252,8 @@ export { default as CopyLink } from "./components/CopyLink.svelte";
 // 全量组件与区块；Frame 保持独立技术身份。
 export { default as FlowText }      from './components/FlowText.svelte'
 export { default as NumberFlow }    from './components/NumberFlow.svelte'
+export { default as RollingNumber } from './components/RollingNumber.svelte'
+export type { RollingNumberValue, RollingNumberTrend, RollingNumberDirection } from './components/RollingNumber.svelte'
 export { default as NumericText }     from './components/NumericText.svelte'
 export { default as ScrambleText }    from './components/ScrambleText.svelte'
 export { default as SlotText }        from './components/SlotText.svelte'

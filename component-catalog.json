@@ -1580,6 +1580,43 @@
       "deprecated": false
     },
     {
+      "name": "RollingNumber",
+      "canonical": "RollingNumber",
+      "package": "@snowui-design-system/components",
+      "import": "import { RollingNumber } from '@snowui-design-system/components';",
+      "runtime": "free-download",
+      "sourceEntitlement": [
+        "Free",
+        "Pro",
+        "Team"
+      ],
+      "productionEntitlement": [
+        "Pro",
+        "Team"
+      ],
+      "kind": "component",
+      "source": "src/components/RollingNumber.svelte",
+      "documentation": "docs/components/rolling-number.md",
+      "description": "Display counters and timers with compact vertical digit strips, soft edges, and natural width transitions.",
+      "intents": [
+        "voice note timer digits",
+        "compact rolling digits"
+      ],
+      "aliases": [],
+      "whenToUse": [
+        "Compact vertical number strips for counters, prices, and recording timers."
+      ],
+      "avoidWhen": [
+        "Use NumberFlow for its existing odometer presence style."
+      ],
+      "related": [
+        "NumberFlow",
+        "NumericText",
+        "FlowText"
+      ],
+      "deprecated": false
+    },
+    {
       "name": "ScrambleText",
       "canonical": "ScrambleText",
       "package": "@snowui-design-system/components",

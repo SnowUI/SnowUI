@@ -649,6 +649,24 @@
     },
     "Tooltip": {
       "description": "Show a short explanation on hover with collision handling and smooth switching."
+    },
+    "RollingNumber": {
+      "description": "Display counters and timers with compact vertical digit strips, soft edges, and natural width transitions.",
+      "intents": [
+        "voice note timer digits",
+        "compact rolling digits"
+      ],
+      "whenToUse": [
+        "Compact vertical number strips for counters, prices, and recording timers."
+      ],
+      "avoidWhen": [
+        "Use NumberFlow for its existing odometer presence style."
+      ],
+      "related": [
+        "NumberFlow",
+        "NumericText",
+        "FlowText"
+      ]
     }
   }
 }
