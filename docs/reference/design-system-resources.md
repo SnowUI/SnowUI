@@ -1,14 +1,14 @@
 # SnowUI design-system resources and relationships
 
-Relationship fingerprint: `e1da90d3820329a6`; component source baseline: `1.2.8`. Regenerate and check this directory, mappings, and source download links whenever the component package version changes. Source fingerprints identify the authoritative source; summary pages may include only consumer-facing excerpts.
+Relationship fingerprint: `c385d27b041ad9f8`; component source baseline: `1.2.8`. Regenerate and check this directory, mappings, and source download links whenever the component package version changes. Source fingerprints identify the authoritative source; summary pages may include only consumer-facing excerpts.
 
 ## Resource directory
 
 | Resource | Responsibility | Authority | Read or obtain | Source fingerprint |
 | --- | --- | --- | --- | --- |
-| Figma component and variable mapping | Maps original file identities, components, and variables to code tokens; relocate in your copy. | verified reference | [Read](./figma-map.md) · [JSON](https://snowui.dev/llms/figma-map.json) | `d755f579d91e41e8` |
+| Figma component and variable mapping | Maps original file identities, components, and variables to code tokens; relocate in your copy. | verified reference | [Read](./figma-map.md) · [JSON](https://snowui.dev/llms/figma-map.json) | `9625dcc84385e0df` |
 | Figma to SnowUI | Translates Figma properties, styles, and variables to public component entries or tokens. | mapping rule | [Read](../guides/figma.md) | `5fa56d0e5ed8558f` |
-| Natural language to SnowUI | Consumer summary for natural language and component selection; see the source document for full guidance. | consumer summary | [Read](../guides/component-selection.md) | `08b604a6e3064cd6` |
+| Natural language to SnowUI | Consumer summary for natural language and component selection; see the source document for full guidance. | consumer summary | [Read](../guides/component-selection.md) | `c7de3cba1b1d8a0e` |
 | Style recommendations | Consumer summary of optional style suggestions; exact values remain in CSS and the design input. | consumer summary | [Read](../guides/styling.md) | `0ed39937b70372c3` |
 | Page utilities CSS | Actual optional page utility declarations; active only when imported by the application. | CSS implementation | [Read](https://snowui.dev/design-system/snowui-utilities.d5a8d46f5bc18b9b.css) | `d5a8d46f5bc18b9b` |
 | Responsive utilities CSS | Actual optional responsive declarations; import separately when needed. | CSS implementation | [Read](https://snowui.dev/design-system/snowui-responsive.55c150e2bf51516d.css) | `55c150e2bf51516d` |

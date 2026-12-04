@@ -1,6 +1,6 @@
 # SnowUILogo full reference
 
-Reviewed against Chinese source SHA-256 `f4d00ca0cc231cc2074df0a2f1a123267ff7eefd4b511e3818319fcdc091a4a1`.
+Reviewed against Chinese source SHA-256 `70606574c9a5849bc2bcc000f378f3bef70358963ffc4cdd0cbfe309ef6be0fa`.
 
 <a id="snowuilogo"></a>
 
@@ -104,7 +104,7 @@ The host link then controls the destination, client routing, `target`, and `rel`
 
 ### Site favicon synchronization rules
 
-- When changing the icon artwork (path, shape, color, gradient, or proportions), update `site/src/lib/assets/favicon.svg` in the same task so the site favicon matches the component’s static icon.
+- When changing the icon artwork (path, shape, color, gradient, or proportions), update `web/src/lib/assets/favicon.svg` in the same task so the site favicon matches the component’s static icon.
 - Keep the favicon transparent and static, without a wordmark, emoji, or animation. Changes limited to hover, rotation, floating, or the wordmark do not require a favicon change.
 - After synchronization, check the favicon link in the Site root layout and its actual browser load. Update derived docs and static asset lists through the Site sync process before submission.
 
@@ -112,7 +112,7 @@ The host link then controls the destination, client routing, `target`, and `rel`
 
 ### Idle dynamic effect
 
-- Idle motion is off by default; enable it with `idleMotion={true}`. The Site homepage controls where and when to enable it (`site/docs/standards/SiteRequirements.md`); the component does not inspect routes or Header state. Hover greetings are independent. Turning idle motion off restores the static mark.
+- Idle motion is off by default; enable it with `idleMotion={true}`. The Site homepage controls where and when to enable it (`web/docs/standards/SiteRequirements.md`); the component does not inspect routes or Header state. Hover greetings are independent. Turning idle motion off restores the static mark.
 
 - The icon rotates clockwise at a constant rate, one revolution every 16 seconds. It also floats vertically on a 5.8-second `cubic-bezier(.45, 0, .55, 1)` cycle, rising by one-seventh of its side length (12px at the Site’s 84px icon size).
 - Both idle animations affect only the icon; the wordmark and hit area stay still. On hover, the outgoing brand icon pauses and the emoji does not rotate or float. On restoration, the mark fades back at its original position and restarts the idle cycle.

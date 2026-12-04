@@ -1,14 +1,14 @@
 # SnowUI 设计系统资料与关系
 
-关系指纹：`e1da90d3820329a6`；组件源码基线：`1.2.8`。组件包版本变更时须重新生成并检查本清单、映射和源码下载链接；来源指纹对应权威源，摘要页面可能只包含面向使用者的节选。
+关系指纹：`c385d27b041ad9f8`；组件源码基线：`1.2.8`。组件包版本变更时须重新生成并检查本清单、映射和源码下载链接；来源指纹对应权威源，摘要页面可能只包含面向使用者的节选。
 
 ## 资料入口
 
 | 资料 | 职责 | 权威等级 | 公开读取或获取 | 来源指纹 |
 | --- | --- | --- | --- | --- |
-| Figma 组件与变量对照 | 原文件身份、组件和变量与代码 Token 对照；副本必须重新定位。 | 已核对的对照资料 | [读取](./figma-map.md) · [JSON](https://snowui.dev/llms/figma-map.json) | `d755f579d91e41e8` |
+| Figma 组件与变量对照 | 原文件身份、组件和变量与代码 Token 对照；副本必须重新定位。 | 已核对的对照资料 | [读取](./figma-map.md) · [JSON](https://snowui.dev/llms/figma-map.json) | `9625dcc84385e0df` |
 | Figma 视觉语义映射 | 将 Figma 属性、样式和变量翻译为公开组件入口或 Token。 | 映射规则 | [读取](../guides/figma.md) | `5fa56d0e5ed8558f` |
-| 口语与组件名称 | 面向使用者的口语意图与组件选择摘要；详细依据以来源文档为准。 | 使用者摘要 | [读取](../guides/component-selection.md) | `08b604a6e3064cd6` |
+| 口语与组件名称 | 面向使用者的口语意图与组件选择摘要；详细依据以来源文档为准。 | 使用者摘要 | [读取](../guides/component-selection.md) | `c7de3cba1b1d8a0e` |
 | 样式推荐 | 面向使用者的非强制样式建议摘要；精确值仍以 CSS 和设计输入为准。 | 使用者摘要 | [读取](../guides/styling.md) | `0ed39937b70372c3` |
 | 页面工具类 CSS | 可选的页面级工具类实际声明；仅在应用显式加载时生效。 | CSS 实际声明 | [读取](https://snowui.dev/design-system/snowui-utilities.d5a8d46f5bc18b9b.css) | `d5a8d46f5bc18b9b` |
 | 响应式工具类 CSS | 可选的响应式工具类实际声明；按需要另行加载。 | CSS 实际声明 | [读取](https://snowui.dev/design-system/snowui-responsive.55c150e2bf51516d.css) | `55c150e2bf51516d` |

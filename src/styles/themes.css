@@ -127,7 +127,9 @@
 }
 
 /* === iOS Dark === */
-[mode='ios'][theme='dark'] {
+/* Descendant form covers StyleButton mirroring mode="ios" onto <body> while theme="dark" lives on <html>. */
+[mode='ios'][theme='dark'],
+[theme='dark'] [mode='ios'] {
     --background-1: #333333FF;
     --background-2: #FFFFFF0A;
     --surface-1: #FFFFFF0A;

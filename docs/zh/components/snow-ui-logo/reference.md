@@ -89,7 +89,7 @@ SnowUILogo 只负责品牌视觉，不内置 `href`、路由或打开方式。�
 
 ### Site favicon 同步规则
 
-- 修改 Logo 的 icon 品牌图形（路径、形状、配色、渐变或图形比例）时，必须在同一任务同步更新 `../../../site/src/lib/assets/favicon.svg`，保证网站图标与组件中的静态 icon 一致。
+- 修改 Logo 的 icon 品牌图形（路径、形状、配色、渐变或图形比例）时，必须在同一任务同步更新 `../../../web/src/lib/assets/favicon.svg`，保证网站图标与组件中的静态 icon 一致。
 - favicon 保留透明背景与静态品牌图形，不包含字标、Emoji 或动效；仅调整 hover、旋转、飘浮等动效，或仅修改字标时，无需改动 favicon。
 - 同步后检查 Site 根布局的 favicon 引用和浏览器实际加载结果；Site 的派生文档与静态资源清单按提交前同步流程更新。
 
