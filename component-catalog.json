@@ -1610,6 +1610,45 @@
         "Use NumberFlow for its existing odometer presence style."
       ],
       "related": [
+        "RollingNumber2",
+        "NumberFlow",
+        "NumericText",
+        "FlowText"
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "RollingNumber2",
+      "canonical": "RollingNumber2",
+      "package": "@snowui-design-system/components",
+      "import": "import { RollingNumber2 } from '@snowui-design-system/components';",
+      "runtime": "free-download",
+      "sourceEntitlement": [
+        "Free",
+        "Pro",
+        "Team"
+      ],
+      "productionEntitlement": [
+        "Pro",
+        "Team"
+      ],
+      "kind": "component",
+      "source": "src/components/RollingNumber2.svelte",
+      "documentation": "docs/components/rolling-number2.md",
+      "description": "Display counters and timers with spring-overshoot vertical reels, 1.15em feathered masks, and synchronized digit transitions.",
+      "intents": [
+        "spring rolling digits",
+        "like counter rolling number"
+      ],
+      "aliases": [],
+      "whenToUse": [
+        "Tactile spring-overshoot digit reels for counters, likes, prices, and timers."
+      ],
+      "avoidWhen": [
+        "Use RollingNumber for compact non-overshooting damped strips, or NumberFlow for odometer presence."
+      ],
+      "related": [
+        "RollingNumber",
         "NumberFlow",
         "NumericText",
         "FlowText"

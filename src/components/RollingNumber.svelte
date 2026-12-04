@@ -20,9 +20,14 @@
 
     registerTextMotionCharacterElement();
 
-    // Only the strip visual is private; character.ts owns diff, layout, color and cleanup.
+    // Only the strip and presence visuals are private; character.ts owns diff, layout, color and cleanup.
     // Contract: RollingNumber / TextMotionSpec.
     const ROLLING_NUMBER_MOTION_DURATION = 300;
+    const ROLLING_NUMBER_STRIP_EASING = "cubic-bezier(0.16, 1, 0.3, 1)";
+    const ROLLING_NUMBER_DIGIT_MASK =
+        "linear-gradient(transparent,black 12%,black 88%,transparent)";
+    const ROLLING_NUMBER_GLYPH_MASK =
+        "linear-gradient(transparent,black 14%,black 86%,transparent)";
     type StripState = {
         source: HTMLSpanElement;
         viewport: HTMLSpanElement;
@@ -31,31 +36,131 @@
         digit: number;
         rows: Map<number, HTMLSpanElement>;
         animation?: Animation;
+        opacityAnimation?: Animation;
         release: () => void;
     };
     const strips = new WeakMap<HTMLElement, StripState>();
+    const glyphCleanups = new WeakMap<HTMLElement, () => void>();
+
+    function createMaskedViewport(height: string, insetInline: string, mask: string) {
+        const viewport = document.createElement("span");
+        viewport.style.cssText = `position:absolute;inset-inline:${insetInline};top:50%;height:${height};transform:translateY(-50%);overflow:hidden;pointer-events:none;-webkit-mask-image:${mask};mask-image:${mask}`;
+        return viewport;
+    }
 
     function animateRollingNumberCharacter(context: TextMotionCharacterAnimationContext) {
-        const { element, isOut, trend, delay, duration, label, previousLabel, onCleanup } = context;
-        if (!/^[0-9]$/.test(label) || isOut || previousLabel === undefined || !/^[0-9]$/.test(previousLabel)) {
-            return element.animate(
-                { opacity: isOut ? [1, 0] : [0, 1] },
-                { duration, delay, easing: "ease-out", fill: "both" },
+        const {
+            element,
+            isOut,
+            trend,
+            delay,
+            duration,
+            label,
+            previousLabel,
+            isNumericArithmetic,
+            onCleanup,
+        } = context;
+        const isDigit = /^[0-9]$/.test(label);
+        const isPairedDigit =
+            !isOut &&
+            isDigit &&
+            previousLabel !== undefined &&
+            /^[0-9]$/.test(previousLabel);
+        const isArithmeticDigitPresence =
+            isDigit &&
+            Boolean(isNumericArithmetic) &&
+            (isOut || previousLabel === undefined);
+
+        // Non-digit characters (letters, symbols) and non-arithmetic text use NumberFlow-style
+        // masked vertical enter/exit (1em along trend) paired with half-duration opacity fade.
+        if (!isPairedDigit && !isArithmeticDigitPresence) {
+            glyphCleanups.get(element)?.();
+            const existingStrip = strips.get(element);
+            if (existingStrip) {
+                existingStrip.animation?.cancel();
+                existingStrip.opacityAnimation?.cancel();
+                existingStrip.release();
+                strips.delete(element);
+            }
+            const source = document.createElement("span");
+            source.textContent = label;
+            source.style.visibility = "hidden";
+            const viewport = createMaskedViewport(
+                "1.5em",
+                "-0.12em",
+                ROLLING_NUMBER_GLYPH_MASK,
             );
+            const glyph = document.createElement("span");
+            glyph.textContent = label;
+            glyph.style.cssText =
+                "position:absolute;inset-inline:0.12em;top:0.25em;height:1em;line-height:1;text-align:center";
+            viewport.append(glyph);
+            element.style.position = "relative";
+            element.replaceChildren(source, viewport);
+
+            const fromY = isOut ? 0 : trend;
+            const toY = isOut ? -trend : 0;
+            const animation = glyph.animate(
+                { transform: [`translateY(${fromY}em)`, `translateY(${toY}em)`] },
+                { duration, delay, easing: ROLLING_NUMBER_STRIP_EASING, fill: "both" },
+            );
+            const opacityAnimation = viewport.animate(
+                { opacity: isOut ? [1, 0] : [0, 1] },
+                { duration: Math.max(1, duration / 2), delay, easing: "ease-out", fill: "both" },
+            );
+            const dispose = () => {
+                animation.onfinish = null;
+                animation.cancel();
+                opacityAnimation.cancel();
+                release();
+                if (glyphCleanups.get(element) !== dispose) return;
+                glyphCleanups.delete(element);
+                if (isOut) {
+                    viewport.style.opacity = "0";
+                    return;
+                }
+                element.textContent = source.textContent;
+                element.style.removeProperty("position");
+            };
+            const release = onCleanup(dispose);
+            glyphCleanups.set(element, dispose);
+            animation.onfinish = dispose;
+            return animation;
         }
+
+        // Arithmetic digits: paired digits roll between values; entering digits roll from 0 to target;
+        // exiting digits roll from current digit back to 0, each with half-duration opacity fade.
+        glyphCleanups.get(element)?.();
+        const isEnteringDigit = !isOut && previousLabel === undefined;
         let state = strips.get(element);
         if (!state) {
             const source = document.createElement("span");
             source.textContent = label;
             source.style.visibility = "hidden";
-            const viewport = document.createElement("span");
-            viewport.style.cssText = "position:absolute;inset-inline:0;top:50%;height:1em;transform:translateY(-50%);overflow:hidden;mask-image:linear-gradient(transparent,black 12%,black 88%,transparent)";
+            const viewport = createMaskedViewport(
+                "1em",
+                "0",
+                ROLLING_NUMBER_DIGIT_MASK,
+            );
             const track = document.createElement("span");
             track.style.cssText = "position:absolute;inset-inline:0;top:0;height:1em;line-height:1";
             viewport.append(track);
             element.style.position = "relative";
             element.replaceChildren(source, viewport);
-            state = { source, viewport, track, target: 0, digit: Number(previousLabel), rows: new Map(), release: () => {} };
+            const initialDigit = isOut
+                ? Number(label)
+                : previousLabel !== undefined
+                  ? Number(previousLabel)
+                  : 0;
+            state = {
+                source,
+                viewport,
+                track,
+                target: 0,
+                digit: initialDigit,
+                rows: new Map(),
+                release: () => {},
+            };
             strips.set(element, state);
         }
         const strip = state;
@@ -73,24 +178,48 @@
         // Sample once on retarget, never on animation frames. Keep visible rows in place.
         const fontSize = parseFloat(getComputedStyle(strip.track).fontSize);
         const transform = getComputedStyle(strip.track).transform;
-        const from = strip.animation && transform !== "none"
+        let from = strip.animation && transform !== "none" && fontSize > 0
             ? -new DOMMatrixReadOnly(transform).m42 / fontSize
             : strip.target;
+        const currentOpacity = strip.opacityAnimation
+            ? parseFloat(getComputedStyle(strip.viewport).opacity)
+            : 1;
         strip.animation?.cancel();
+        strip.opacityAnimation?.cancel();
+        strip.opacityAnimation = undefined;
         strip.release();
-        const next = Number(label);
+
+        const targetDigit = isOut ? 0 : Number(label);
         const semanticDirection = trend * (direction === "reverse" ? -1 : 1);
+        const previousNumber = extractTextMotionNumber(context.previousValue ?? "");
         const nextNumber = extractTextMotionNumber(context.nextValue ?? "");
-        const axis = getTextMotionNumberSign(nextNumber === 0 ? extractTextMotionNumber(context.previousValue ?? "") : nextNumber);
+        const referenceNumber = isOut
+            ? (previousNumber === 0 ? nextNumber : previousNumber)
+            : (nextNumber === 0 ? previousNumber : nextNumber);
+        const axis = getTextMotionNumberSign(referenceNumber);
         const step = semanticDirection * axis;
         const clock = resolveTextMotionTrend(context.previousValue ?? "", context.nextValue ?? "", 0, motionRole).isTimerArithmetic;
-        const suffix = context.characterIndex === undefined ? "" : (context.nextValue ?? "").slice(context.characterIndex + 1);
+        const valueForSuffix = isOut ? (context.previousValue ?? "") : (context.nextValue ?? "");
+        const suffix = context.characterIndex === undefined ? "" : valueForSuffix.slice(context.characterIndex + 1);
         const length = clock && /^\d(?:$|[:：])/.test(suffix) ? 6 : 10;
-        const count = ((next - strip.digit) * step % length + length) % length;
-        for (let index = 1; index <= count; index++) {
-            addRow(strip.target + trend * index, ((strip.digit + step * index) % length + length) % length);
+        const count = ((targetDigit - strip.digit) * step % length + length) % length;
+
+        if (count > 0) {
+            for (let index = 1; index <= count; index++) {
+                addRow(
+                    strip.target + trend * index,
+                    ((strip.digit + step * index) % length + length) % length,
+                );
+            }
+            strip.target += trend * count;
+        } else if (isEnteringDigit) {
+            // Entering "0" still slides 1em along the roll direction so zero-digits enter cleanly.
+            from = strip.target - trend;
+        } else if (isOut) {
+            // Exiting "0" still slides 1em along the exit direction while fading out.
+            strip.target += trend;
         }
-        strip.target += trend * count;
+
         // Bound retained rows during sustained updates, including reversals.
         const low = Math.floor(Math.min(from, strip.target)) - 1;
         const high = Math.ceil(Math.max(from, strip.target)) + 1;
@@ -100,19 +229,43 @@
                 strip.rows.delete(position);
             }
         }
-        strip.digit = next;
-        strip.source.textContent = label;
+        strip.digit = targetDigit;
+        if (!isOut) strip.source.textContent = label;
         const animation = strip.track.animate(
             { transform: [`translateY(${-from}em)`, `translateY(${-strip.target}em)`] },
-            { duration, delay, easing: "cubic-bezier(0.16, 1, 0.3, 1)", fill: "both" },
+            { duration, delay, easing: ROLLING_NUMBER_STRIP_EASING, fill: "both" },
         );
         strip.animation = animation;
+
+        const opacityDuration = Math.max(1, duration / 2);
+        if (isOut) {
+            strip.opacityAnimation = strip.viewport.animate(
+                { opacity: [Number.isFinite(currentOpacity) ? currentOpacity : 1, 0] },
+                { duration: opacityDuration, delay, easing: "ease-out", fill: "both" },
+            );
+        } else if (isEnteringDigit) {
+            strip.opacityAnimation = strip.viewport.animate(
+                { opacity: [0, 1] },
+                { duration: opacityDuration, delay, easing: "ease-out", fill: "both" },
+            );
+        } else if (Number.isFinite(currentOpacity) && currentOpacity < 0.99) {
+            strip.opacityAnimation = strip.viewport.animate(
+                { opacity: [currentOpacity, 1] },
+                { duration: opacityDuration, delay, easing: "ease-out", fill: "both" },
+            );
+        }
+
         const dispose = () => {
             animation.onfinish = null;
             animation.cancel();
+            strip.opacityAnimation?.cancel();
             strip.release();
             if (strips.get(element) !== strip) return;
             strips.delete(element);
+            if (isOut) {
+                strip.viewport.style.opacity = "0";
+                return;
+            }
             element.textContent = strip.source.textContent;
             element.style.removeProperty("position");
         };

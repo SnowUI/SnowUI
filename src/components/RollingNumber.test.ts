@@ -4,7 +4,7 @@ export const examples = [
         "name": "A1: 计数与位数变化",
         "code": "A1\n<Frame Click={{ Idle: \"Active\", Active: \"Idle\" }}>\n    {#snippet children({ currentState })}\n        <Button aria-label=\"Toggle value\" aria-pressed={currentState === \"Active\"}>\n<RollingNumber value={currentState === \"Active\" ? 1000 : 99} class=\"text-32\" />\n        </Button>\n    {/snippet}\n</Frame>",
         "expected": {
-            "render": "99 与 1,000 切换；符号淡入淡出、宽度自然变化。",
+            "render": "99 与 1,000 切换；新增数位从 0 滚入并渐显、删除数位滚回 0 并渐隐，逗号随趋势纵向进退场、宽度自然变化。",
             "interaction": "切换按钮后观察滚动及最终文本；连续切换验证中断接续。"
         },
         "logic": [
@@ -78,6 +78,18 @@ export const examples = [
         "expected": {
             "render": "继承 Frame 角色与排版；混合文本不进行数字推断。",
             "interaction": "切换按钮后观察滚动及最终文本；连续切换验证中断接续。"
+        },
+        "logic": [
+            "TextMotion",
+            "RollingNumber"
+        ]
+    },
+    {
+        "name": "A8: 文字进退场与方向",
+        "code": "A8\n<Frame Click={{ Idle: \"Active\", Active: \"Idle\" }}>\n    {#snippet children({ currentState })}\n        <Button aria-label=\"Toggle value\" aria-pressed={currentState === \"Active\"}>\n<Frame row class=\"gap-16\"><RollingNumber value={currentState === \"Active\" ? \"Code\" : \"Creative\"} motionRole=\"text\" class=\"text-24\" /><RollingNumber value={currentState === \"Active\" ? \"Code\" : \"Creative\"} motionRole=\"text\" direction=\"reverse\" class=\"text-24\" /></Frame>\n        </Button>\n    {/snippet}\n</Frame>",
+        "expected": {
+            "render": "Creative 与 Code 切换时保留相同前后缀，变化文字沿方向在遮罩内纵向进退场并渐显／渐隐，两侧方向相反。",
+            "interaction": "点击切换按钮观察正向与反向的文字进退场与水平 FLIP，连续切换后收口为干净终态。"
         },
         "logic": [
             "TextMotion",
