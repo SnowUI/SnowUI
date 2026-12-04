@@ -1,6 +1,6 @@
 # 将 SnowUI Figma 设计转为页面
 
-来源指纹：ded0e98ab8ad340a。
+来源指纹：aa601b7e1c8d4e63。
 
 ## 开始前确认资料
 

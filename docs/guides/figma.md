@@ -1,6 +1,6 @@
 # Turn a SnowUI Figma Design into a Page
 
-Source fingerprint: `ded0e98ab8ad340a`.
+Source fingerprint: `aa601b7e1c8d4e63`.
 
 <a id="开始前确认资料"></a>
 
