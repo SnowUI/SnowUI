@@ -136,7 +136,7 @@ Segmented 继承 Tab 的复合控件 hover 规则：item 默认不放大，保�
 <script lang="ts">
   import { Button, Icon } from '@snowui-design-system/components';
   import { Segmented } from '@snowui-design-system/components';
-  import { FourLeafClover, Star } from '@snowui-design-system/resource-svelte';
+  import { FourLeafClover, Star } from '@snowui-design-system/resources';
   let value = $state('web');
 </script>
 

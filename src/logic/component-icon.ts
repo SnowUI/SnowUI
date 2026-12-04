@@ -35,7 +35,7 @@ export interface ComponentIconContext {
 
 export const COMPONENT_ICON_CONTEXT_KEY = Symbol("COMPONENT_ICON_CONTEXT_KEY");
 
-// 可选 resource-svelte 子组件的尺寸兼容桥；共享 Symbol 不形成包依赖。
+// Optional @snowui-design-system/resources child size bridge; shared Symbol creates no package dependency.
 export const OPTIONAL_RESOURCE_ICON_CONTEXT_KEY = Symbol.for(
     "@snowui-design-system/resource-icon-context",
 );

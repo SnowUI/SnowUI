@@ -4,7 +4,7 @@ Display SVG icons with consistent sizing and color in buttons, navigation, and c
 
 
 
-Package: `@snowui-design-system/components`. Import: `import { Icon } from '@snowui-design-system/components';`. Source fingerprint: `2a1443f9cb38dbe43d71b4a9a647ecb01dbadb1b8129e10ad5598d2bf13c3ace`.
+Package: `@snowui-design-system/components`. Import: `import { Icon } from '@snowui-design-system/components';`. Source fingerprint: `47b5f5f5d94185b0d702fcba22335593fe65ca9522616b9ea674b36f43e37fca`.
 
 ## Usage choices
 

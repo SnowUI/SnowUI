@@ -1,6 +1,6 @@
 # AccordionItem full reference
 
-Reviewed against Chinese source SHA-256 `03754d432119d73116527d2ec37309aa8466ed0ef9d4d51c90934fcc625b1457`.
+Reviewed against Chinese source SHA-256 `4a1715edcb55ba60f66d1b4b4fba31e7f2be1cf2bee35ace12688d813cfb6c65`.
 
 <a id="accordionitem"></a>
 
@@ -30,7 +30,7 @@ This example shows the recommended basic composition. See the sections below for
 ```svelte
 <script lang="ts">
 	import { Accordion, AccordionItem, Frame, Icon, Link, Text } from '@snowui-design-system/components';
-	import { BookOpen, Code, Package, Palette, ShieldCheck } from '@snowui-design-system/resource-svelte';
+	import { BookOpen, Code, Package, Palette, ShieldCheck } from '@snowui-design-system/resources';
 </script>
 
 <Accordion defaultValue="installation" style="width: min(100%, 36rem);">

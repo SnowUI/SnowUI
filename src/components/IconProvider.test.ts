@@ -31,7 +31,7 @@ export const examples = [
         logic: ["IconProvider", "ExternalMap", "MissingFallback"],
     },
     {
-        name: "IP-03：resource-svelte 可选适配",
+        name: "IP-03：resources 可选适配",
         code: `IP-03
 <IconProvider resolver={createSnowUIComponentIconResolver({ collection: "phosphor", fallbackCollections: ["snowui"] })}>
     <CopyButton text="SnowUI" />
@@ -41,7 +41,7 @@ export const examples = [
             render: "组件内置图标统一使用 phosphor collection，缺失语义再按显式 snowui fallback；移除 Provider 后恢复 Components 默认集合。",
             layout: "切库不改变 Button 和图标尺寸。",
             interaction: "复制与颜色模式切换保持原行为。",
-            performance: "resource-svelte 只作为当前应用显式安装的 resolver adapter。",
+            performance: "@snowui-design-system/resources 只作为当前应用显式安装的 resolver adapter。",
             responsive: "切库不改变响应布局。",
         },
         logic: ["IconProvider", "ResourceSvelteAdapter", "LibrarySwitch"],

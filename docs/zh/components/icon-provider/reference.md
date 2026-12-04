@@ -26,7 +26,7 @@
 ```svelte
 <script lang="ts">
 	import { ColorSchemeButton, CopyButton, IconProvider } from '@snowui-design-system/components';
-	import { createSnowUIComponentIconResolver } from '@snowui-design-system/resource-svelte';
+	import { createSnowUIComponentIconResolver } from '@snowui-design-system/resources';
 	const resolver = createSnowUIComponentIconResolver({ collection: 'phosphor', fallbackCollections: ['snowui'] });
 </script>
 

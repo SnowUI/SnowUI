@@ -1,6 +1,6 @@
 # Segmented full reference
 
-Reviewed against Chinese source SHA-256 `8c102afefe485a819d1e0c862dcd4211c2f60586fdafda014f3d224348f9d5c8`.
+Reviewed against Chinese source SHA-256 `c9507485e0c5d0855237032d790614e3664fcccfeac5a8bb4023ebc1c0d497fb`.
 
 <a id="segmented"></a>
 
@@ -157,7 +157,7 @@ Completely inherit Tab. See [Tab.md §4](../tab/reference.md) for details.
 <script lang="ts">
   import { Button, Icon } from '@snowui-design-system/components';
   import { Segmented } from '@snowui-design-system/components';
-  import { FourLeafClover, Star } from '@snowui-design-system/resource-svelte';
+  import { FourLeafClover, Star } from '@snowui-design-system/resources';
   let value = $state('web');
 </script>
 

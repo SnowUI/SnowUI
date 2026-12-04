@@ -1,6 +1,6 @@
 # CircularChart full reference
 
-Reviewed against Chinese source SHA-256 `1f8166b2c09382bde63f4ba3c769b87558084bdd4e6d005ea0ff27a252b9bbc6`.
+Reviewed against Chinese source SHA-256 `5d1b3dee06fa5f96c47e1b2de56f2ed8a2dad95e8c05ca7b11780ca6606c3ec5`.
 
 <a id="circularchart"></a>
 
@@ -31,7 +31,7 @@ This example shows the recommended basic composition. See the sections below for
 ```svelte
 <script lang="ts">
 	import { Button, Frame, Icon, Text } from '@snowui-design-system/components';
-	import { DotCircle } from '@snowui-design-system/resource-svelte';
+	import { DotCircle } from '@snowui-design-system/resources';
 	import { CircularChart } from '@snowui-design-system/components';
 	// Illustrative SnowUI site visits over the last 30 days; these are not actual statistics.
 	const channels = [

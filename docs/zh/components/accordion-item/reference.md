@@ -26,7 +26,7 @@
 ```svelte
 <script lang="ts">
 	import { Accordion, AccordionItem, Frame, Icon, Link, Text } from '@snowui-design-system/components';
-	import { BookOpen, Code, Package, Palette, ShieldCheck } from '@snowui-design-system/resource-svelte';
+	import { BookOpen, Code, Package, Palette, ShieldCheck } from '@snowui-design-system/resources';
 </script>
 
 <Accordion defaultValue="installation" style="width: min(100%, 36rem);">

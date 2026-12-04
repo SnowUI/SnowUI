@@ -26,7 +26,7 @@
 ```svelte
 <script lang="ts">
 	import { Avatar, AvatarGroup } from '@snowui-design-system/components';
-	import { Avatar3d04, AvatarAbstract02, AvatarAbstract04, AvatarByewind, AvatarFemale04, AvatarFemale06, AvatarMale03, AvatarMale05 } from '@snowui-design-system/resource-svelte';
+	import { Avatar3d04, AvatarAbstract02, AvatarAbstract04, AvatarByewind, AvatarFemale04, AvatarFemale06, AvatarMale03, AvatarMale05 } from '@snowui-design-system/resources';
 </script>
 
 <AvatarGroup size={40} layout="row" max={4}>

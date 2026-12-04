@@ -1,6 +1,6 @@
 # GaugeChart full reference
 
-Reviewed against Chinese source SHA-256 `ef0341e3c2403f2a128b65ce4bbd8ddf92c81f9e04f2ecbde34e92527d434fe3`.
+Reviewed against Chinese source SHA-256 `054e2c70f7b7d3f15f38138870a8923b9c8151102f827205db25aa3de2af4aac`.
 
 <a id="gaugechart"></a>
 
@@ -31,7 +31,7 @@ This example shows the recommended basic composition. See the sections below for
 ```svelte
 <script lang="ts">
 	import { Button, Frame, Icon, Text } from '@snowui-design-system/components';
-	import { DotCircle } from '@snowui-design-system/resource-svelte';
+	import { DotCircle } from '@snowui-design-system/resources';
 	import { GaugeChart } from '@snowui-design-system/components';
 	// Sample data for this week’s documentation review.
 	const channels = [

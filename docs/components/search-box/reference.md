@@ -1,6 +1,6 @@
 # SearchBox full reference
 
-Reviewed against Chinese source SHA-256 `0cadc87c3e9bc488ea809fcec17e8d607fbb3ff63ee05e4ff7426c66f9c0533e`.
+Reviewed against Chinese source SHA-256 `72ffb714304bb8731316aae6156372e16b3f29b9a076fc37cab786ea544b41a6`.
 
 <a id="searchbox"></a>
 
@@ -32,7 +32,7 @@ This example shows the recommended basic composition. See the sections below for
 <script lang="ts">
 	import { SearchBox } from '@snowui-design-system/components';
 	import { Kbd, Popover, SearchInput, MenuItem, Icon, Avatar } from '@snowui-design-system/components';
-	import { MagnifyingGlass, AvatarByewind } from '@snowui-design-system/resource-svelte';
+	import { MagnifyingGlass, AvatarByewind } from '@snowui-design-system/resources';
 </script>
 
 <Popover template id="search-box-usage-popup" size="md" closeOnSelect={false} style="width: 20rem;">

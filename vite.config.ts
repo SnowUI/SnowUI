@@ -25,7 +25,7 @@ import PasswordStrengthController from "/src/test/PasswordStrengthController.sve
 import { Field, TableToolbar, FlowText, NumberFlow, RollingNumber, RollingNumber2, NumericText, BlurText, ScrambleText, SlotText, GradientMotion, ImageViewer, SidePanel, Sidebar, SidebarSection, SidebarItem, SearchBox, SearchPopup, CircularChart, GaugeChart, ChartGroup, LineChart, BarChart, Tab, Segmented, Toast, Toaster, DataTable, toast, dismissToast, dismissAllToasts, initMotion, getMotion } from "@snowui-design-system/components";
 import { fade, fly, slide } from "svelte/transition";
 
-import * as Resource from "@snowui-design-system/resource-svelte";
+import * as Resource from "@snowui-design-system/resources";
 import {
   Icon as ResourceIcon,
   createSnowUIComponentIconResolver,
@@ -59,7 +59,7 @@ import {
   Clock,
   XCircle,
   AvatarByewind,
-} from "@snowui-design-system/resource-svelte";`
+} from "@snowui-design-system/resources";`
 
 const testPrelude = sandboxPrelude
 
@@ -201,11 +201,13 @@ function deleteExampleInFile(filePath: string, exampleName: string) {
 
 export default defineConfig({
   resolve: {
-    alias: {
-      // Test 资源组件和图片均读取同级项目，不读取已安装资源包。
-      '@snowui-design-system/resource-svelte': path.resolve(__dirname, '../resource-svelte/src'),
-      '@snowui-design-system/resource-base': path.resolve(__dirname, '../resource-base'),
-    }
+    alias: [
+      // Test resource components and assets both resolve to the sibling resources package.
+      { find: /^@snowui-design-system\/resources$/, replacement: path.resolve(__dirname, '../resources/src/index.ts') },
+      { find: '@snowui-design-system/resources/assets', replacement: path.resolve(__dirname, '../resources/assets') },
+      { find: '@snowui-design-system/resources/metadata', replacement: path.resolve(__dirname, '../resources/src/metadata/index.ts') },
+      { find: '@snowui-design-system/resources', replacement: path.resolve(__dirname, '../resources/src') },
+    ]
   },
   plugins: [
     svelte(),

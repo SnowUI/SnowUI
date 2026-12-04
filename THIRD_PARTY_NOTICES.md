@@ -8,7 +8,7 @@ During a public npm Registry review on 2026-10-31, eight historical pre-1.0 vers
 
 ## Phosphor Icons (Built-in Functional Icon Snapshots; MIT)
 
-Portions of the built-in functional icons bundled with this package are generated from the Phosphor collection in `@snowui-design-system/resource-svelte@1.0.29` and marked with `sourceCollection: "phosphor"` in `src/internal/component-icon/builtin-icon-data.ts`. Upstream project: [Phosphor Icons](https://github.com/phosphor-icons/core). The MIT notice below applies to those icon graphics and does not alter the license governing SnowUI's own code and graphics.
+Portions of the built-in functional icons bundled with this package are generated from the Phosphor collection in `@snowui-design-system/resources` and marked with `sourceCollection: "phosphor"` in `src/internal/component-icon/builtin-icon-data.ts`. Upstream project: [Phosphor Icons](https://github.com/phosphor-icons/core). The MIT notice below applies to those icon graphics and does not alter the license governing SnowUI's own code and graphics.
 
 MIT License
 

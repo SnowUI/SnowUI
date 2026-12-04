@@ -4,7 +4,7 @@ Display images and placeholders with badges, actions, and preview entry points.
 
 
 
-Package: `@snowui-design-system/components`. Import: `import { Image } from '@snowui-design-system/components';`. Source fingerprint: `1f2975700ea47e8923dbde83ab4a801a42a10ebeda80d8050cb9adac5dad22aa`.
+Package: `@snowui-design-system/components`. Import: `import { Image } from '@snowui-design-system/components';`. Source fingerprint: `2ce491cbca6f5e7283d21e831a10a237b5dd29029c73f197c9fcb6fb98d7ff8a`.
 
 ## Usage choices
 

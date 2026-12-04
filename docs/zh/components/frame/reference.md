@@ -194,7 +194,7 @@
 ```svelte
 <script lang="ts">
 	import { Frame, Icon, Text } from '@snowui-design-system/components';
-	import { Calendar } from '@snowui-design-system/resource-svelte';
+	import { Calendar } from '@snowui-design-system/resources';
 </script>
 
 <Frame singleLine style="width: 12rem;">

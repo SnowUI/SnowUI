@@ -1,6 +1,6 @@
 # Frame full reference
 
-Reviewed against Chinese source SHA-256 `39f237cf7540b317081064b954e4b05fffcdc3e22718285e175f25a832e1381b`.
+Reviewed against Chinese source SHA-256 `13b53c65dcc870a1cf8855c555ac6ccf2b5b23d03c56ae21b0aba15672447265`.
 
 <a id="frame"></a>
 
@@ -204,7 +204,7 @@ Primary layout model: **slot host layout**. Declaring `row` or `column` with `en
 ```svelte
 <script lang="ts">
 	import { Frame, Icon, Text } from '@snowui-design-system/components';
-	import { Calendar } from '@snowui-design-system/resource-svelte';
+	import { Calendar } from '@snowui-design-system/resources';
 </script>
 
 <Frame singleLine style="width: 12rem;">

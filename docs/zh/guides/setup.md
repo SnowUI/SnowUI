@@ -10,7 +10,7 @@
 | 已连接一个经过验证的 SnowUI 渲染工具 | 从工具发现实际支持版本／组件／素材及动作；调用其渲染入口，不在消息里现场 npm 安装 |
 | 只能阅读和回答，没有安装或内嵌界面能力 | 如实说明未执行配置；给出所需步骤或代码，不能声称已安装或输出了可交互组件 |
 
-不要为了使用某个图标改写现有框架、依赖管理器或应用结构。官方组件包需要 Svelte 5；resource-svelte 本身兼容的框架范围不等于组件包也兼容。已有非 Svelte 环境先说明必要适配，不通过改 import 冒充兼容。新建环境时采用当前宿主支持的 Svelte 工具链并核对 Node／构建工具要求，保留锁文件；不要覆盖用户已有文件或配置全局环境。
+不要为了使用某个图标改写现有框架、依赖管理器或应用结构。官方组件包需要 Svelte 5；`@snowui-design-system/resources` 本身兼容的框架范围不等于组件包也兼容。已有非 Svelte 环境先说明必要适配，不通过改 import 冒充兼容。新建环境时采用当前宿主支持的 Svelte 工具链并核对 Node／构建工具要求，保留锁文件；不要覆盖用户已有文件或配置全局环境。
 
 ## 按需查询组件资料
 
@@ -20,19 +20,19 @@ CLI 下载后可用 `node snowui.mjs --help` 查看 search、docs、examples、s
 
 ## 下载与安装
 
-当前网站采用的精确版本为 Components `1.2.8`、Resource Svelte `1.0.35`。它们是已核对的安装基线，不宣称 npm latest 指向这个组合。采用时再次读取 [机器配置](https://snowui.dev/llms/setup.json) 并核对 Registry 中精确版本可取得，已有兼容版本时先复用，不无条件升级。
+当前网站采用的精确版本为 Components `1.2.8`、Resources `1.0.0`。它们是已核对的安装基线，不宣称 npm latest 指向这个组合。采用时再次读取 [机器配置](https://snowui.dev/llms/setup.json) 并核对 Registry 中精确版本可取得，已有兼容版本时先复用，不无条件升级。
 
 沿用现有包管理器，二选一：
 
 ```sh
-pnpm add --save-exact @snowui-design-system/components@1.2.8 @snowui-design-system/resource-svelte@1.0.35
+pnpm add --save-exact @snowui-design-system/components@1.2.8 @snowui-design-system/resources@1.0.0
 ```
 
 ```sh
-npm install --save-exact @snowui-design-system/components@1.2.8 @snowui-design-system/resource-svelte@1.0.35
+npm install --save-exact @snowui-design-system/components@1.2.8 @snowui-design-system/resources@1.0.0
 ```
 
-npm／pnpm 会下载运行包；`resource-base` 由 resource-svelte 的依赖自动安装。注意已安装的 `node_modules/@snowui-design-system/components` 内含编译产物 `dist/`、`component-catalog.json` 与 `AGENTS.md`，不含 `src/` 或 `docs/`（切勿在 `node_modules` 中寻找 `.md` 组件源码文档；组件详情请通过上方 `/mcp`、`/snowui.mjs` 或 `/llms.txt` 查询）。不要引用维护者本机目录，也不要把 GitHub 临时源码或本地兄弟目录当作用户的发布依赖。需要源码或离线公开文档时，从 [官方 GitHub 仓库](https://github.com/SnowUI/SnowUI) 获取对应版本与校验文件（公开文档位于仓库内 `docs/zh/README.md` 与 `docs/README.md`），阅读归档内构建说明并单独核对依赖。
+npm／pnpm 会下载运行包；`@snowui-design-system/resources` 同包内置全部 Svelte 图标／素材组件及 `./assets/*` 原图。注意已安装的 `node_modules/@snowui-design-system/components` 内含编译产物 `dist/`、`component-catalog.json` 与 `AGENTS.md`，不含 `src/` 或 `docs/`（切勿在 `node_modules` 中寻找 `.md` 组件源码文档；组件详情请通过上方 `/mcp`、`/snowui.mjs` 或 `/llms.txt` 查询）。不要引用维护者本机目录，也不要把 GitHub 临时源码或本地兄弟目录当作用户的发布依赖。需要源码或离线公开文档时，从 [官方 GitHub 仓库](https://github.com/SnowUI/SnowUI) 获取对应版本与校验文件（公开文档位于仓库内 `docs/zh/README.md` 与 `docs/README.md`），阅读归档内构建说明并单独核对依赖。
 
 应用入口加载一次组件包样式，组件视觉不要求另装 Site 的全局样式：
 
@@ -49,7 +49,7 @@ import '@snowui-design-system/components/styles'; // @license SnowUI-Commercial-
 ```svelte
 <script lang="ts">
   import { Button } from '@snowui-design-system/components';
-  import { AvatarByewind, FourLeafClover, Gradient01 } from '@snowui-design-system/resource-svelte';
+  import { AvatarByewind, FourLeafClover, Gradient01 } from '@snowui-design-system/resources';
   let count = $state(0);
 </script>
 
@@ -59,9 +59,9 @@ import '@snowui-design-system/components/styles'; // @license SnowUI-Commercial-
 <Button onclick={() => count++}>已点击 {count} 次</Button>
 ```
 
-Svelte 构建器须解析素材包对 Base 图片／SVG 的导入，检查最终 URL、MIME 与实际加载；不能把 `.svelte` 文件当成浏览器原生模块直接运行。消息宿主不能请求外部素材时，按允许方式将所需资源打入产物或使用已获准资源域；仍不允许时保持未支持。不要为了通过演示关闭 CSP 或绕过宿主限制。
+Svelte 构建器须解析 `@snowui-design-system/resources` 包内图片／SVG 的导入，检查最终 URL、MIME 与实际加载；不能把 `.svelte` 文件当成浏览器原生模块直接运行。消息宿主不能请求外部素材时，按允许方式将所需资源打入产物或使用已获准资源域；仍不允许时保持未支持。不要为了通过演示关闭 CSP 或绕过宿主限制。
 
-直接素材可用具名导入。若还要统一切换组件内置功能图标，使用 resource-svelte 的 `createSnowUIComponentIconResolver` 并传给 Components 的 `IconProvider`；两个包的同名 Icon／Provider 必须用别名区分。它是可选增强，组件自带默认功能图标，不为安装素材自动加载所有图标库。
+直接素材可用具名导入。若还要统一切换组件内置功能图标，使用 `@snowui-design-system/resources` 的 `createSnowUIComponentIconResolver` 并传给 Components 的 `IconProvider`；两个包的同名 Icon／Provider 必须用别名区分。它是可选增强，组件自带默认功能图标，不为安装素材自动加载所有图标库。
 
 ## 最小完成检查
 

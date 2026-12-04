@@ -1,6 +1,6 @@
 # AvatarGroup full reference
 
-Reviewed against Chinese source SHA-256 `3ef2eaed7ce356678866a82378c34e0c061ded9964e8c1b2b11647ebea228d37`.
+Reviewed against Chinese source SHA-256 `a6b96bf7354d0737c0f7110a0bf0154ed40bf349e9aee0bb16a94b35af94038a`.
 
 <a id="avatargroup"></a>
 
@@ -30,7 +30,7 @@ This example shows the recommended basic composition. See the following sections
 ```svelte
 <script lang="ts">
 	import { Avatar, AvatarGroup } from '@snowui-design-system/components';
-	import { Avatar3d04, AvatarAbstract02, AvatarAbstract04, AvatarByewind, AvatarFemale04, AvatarFemale06, AvatarMale03, AvatarMale05 } from '@snowui-design-system/resource-svelte';
+	import { Avatar3d04, AvatarAbstract02, AvatarAbstract04, AvatarByewind, AvatarFemale04, AvatarFemale06, AvatarMale03, AvatarMale05 } from '@snowui-design-system/resources';
 </script>
 
 <AvatarGroup size={40} layout="row" max={4}>

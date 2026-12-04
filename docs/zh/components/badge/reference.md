@@ -25,7 +25,7 @@
 ```svelte
 <script lang="ts">
 	import { Avatar, Badge } from '@snowui-design-system/components';
-	import { AvatarAbstract03 } from '@snowui-design-system/resource-svelte';
+	import { AvatarAbstract03 } from '@snowui-design-system/resources';
 </script>
 
 <div style="display: flex; align-items: center; flex-wrap: wrap; gap: var(--gap-4) var(--gap-3);">

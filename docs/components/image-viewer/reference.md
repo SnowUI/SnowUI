@@ -1,6 +1,6 @@
 # ImageViewer full reference
 
-Reviewed against Chinese source SHA-256 `db5174b73ed5d66d3a845bc57bbd68d3be6056a25fd2d8c65f79f61330cdb8c7`.
+Reviewed against Chinese source SHA-256 `8e84ccaafbf2655eec6dfa0cbf636718c1dc5ed93fcdefdd482fd862a91ee4e0`.
 
 <a id="imageviewer"></a>
 
@@ -31,9 +31,9 @@ This example shows the recommended basic composition. See the sections below for
 <script lang="ts">
 	import { Button, Image, ImageGroup } from '@snowui-design-system/components';
 	import { ImageViewer } from '@snowui-design-system/components';
-	import cover01 from '@snowui-design-system/resource-base/assets/backgrounds/gradient-01-1024.jpg';
-	import cover02 from '@snowui-design-system/resource-base/assets/backgrounds/gradient-02-1024.jpg';
-	import cover03 from '@snowui-design-system/resource-base/assets/backgrounds/gradient-03-1024.jpg';
+	import cover01 from '@snowui-design-system/resources/assets/backgrounds/gradient-01-1024.jpg';
+	import cover02 from '@snowui-design-system/resources/assets/backgrounds/gradient-02-1024.jpg';
+	import cover03 from '@snowui-design-system/resources/assets/backgrounds/gradient-03-1024.jpg';
 </script>
 
 <ImageGroup size={80}>
@@ -204,8 +204,8 @@ Main layout model: composite management layout.
 
 - **Page-level automatic mode (recommended)**: Omitting `open / items / index` registers a shared page preview service (only the first registered owner responds and mounts to `document.body`, handing over automatically on unmount). `Image` and `ImageGroup` instances without an explicit `previewMode` connect automatically, with grouped images gaining previous/next navigation.
 - **Manual controlled mode**: Passing `open / items / index` explicitly disables page-wide click interception for externally controlled preview state.
-- **Native and resource image integration**: In automatic mode, native `<img data-snowui-image-viewer-mode="viewer" />` elements and `resource-svelte` image components forwarding that attribute open in the Viewer (`"window"` opens a new tab); wrapping them in `[data-snowui-image-viewer-scope]` groups items in DOM order.
-- **Media presentation and safe margins**: Media is centered and scaled with `object-fit: contain` inside a `10%` viewport margin (`80vw x 80vh`), with control buttons inset `3%` from screen edges. Supports image URLs, `resource-svelte` components, and video URLs (`mp4 / webm / ogg / mov / m4v` with `autoplay + muted + playsinline + loop`), prefetching adjacent string image URLs once per open session.
+- **Native and resource image integration**: In automatic mode, native `<img data-snowui-image-viewer-mode="viewer" />` elements and `resources` image components forwarding that attribute open in the Viewer (`"window"` opens a new tab); wrapping them in `[data-snowui-image-viewer-scope]` groups items in DOM order.
+- **Media presentation and safe margins**: Media is centered and scaled with `object-fit: contain` inside a `10%` viewport margin (`80vw x 80vh`), with control buttons inset `3%` from screen edges. Supports image URLs, `resources` components, and video URLs (`mp4 / webm / ogg / mov / m4v` with `autoplay + muted + playsinline + loop`), prefetching adjacent string image URLs once per open session.
 - **Dismissal, keyboard, and backdrop**: `dismissMode="backdrop"` (default) hides the close button and closes on clicks outside media and controls; `dismissMode="button"` shows the close button and ignores outside clicks. Automatic mode supports `Escape` to close, `A / W / ArrowLeft / ArrowUp` for previous, and `S / D / ArrowRight / ArrowDown` for next (stopping at ends without wrapping). Backdrop visuals are controlled independently via `backdrop`.
 
 [Styles](./styles.md) · [Types](./types.md) · [API](./api.md)

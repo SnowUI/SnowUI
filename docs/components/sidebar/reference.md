@@ -1,6 +1,6 @@
 # Sidebar full reference
 
-Reviewed against Chinese source SHA-256 `575d6ef4a3cc3391aa1e6ee7e63e0515771b9dd2419d15f41133f95250421aee`.
+Reviewed against Chinese source SHA-256 `aefc81a73a1d8ed8e693bc25432b38e608f92832bdae2cc13d71157c2737b41f`.
 
 <a id="sidebar"></a>
 
@@ -31,7 +31,7 @@ This example shows the recommended basic composition. See the sections below for
 ```svelte
 <script lang="ts">
 	import { Avatar, Button, Icon, Separator } from '@snowui-design-system/components';
-	import { AvatarByewind, Github } from '@snowui-design-system/resource-svelte';
+	import { AvatarByewind, Github } from '@snowui-design-system/resources';
 	import { Sidebar, SidebarItem, SidebarSection } from '@snowui-design-system/components';
 	let collapsed = $state(false);
 	let activeItemId = $state('components');

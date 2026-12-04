@@ -313,7 +313,7 @@
       <span class="snowui-logo-idle-float">
       <span class="snowui-logo-idle-spin">
       <svg class="snowui-snow-ui-logo-svg" width="256" height="256" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <!-- Brand vector snapshot synced from resource-base/assets/logos/snow-logo.svg; preserved when not hovered. -->
+      <!-- Brand vector snapshot synced from resources/assets/logos/snow-logo.svg; preserved when not hovered. -->
       <g class="snowui-snow-ui-logo-color">
         <path
           d="M16 0C18.3396 0 20.3448 1.42684 21.1947 3.45804C23.2322 2.62245 25.6594 3.03141 27.3139 4.68591C28.9684 6.34042 29.3771 8.76748 28.5415 10.8048C30.573 11.6547 32 13.6602 32 16C32 18.3397 30.573 20.3448 28.5417 21.1947C29.3771 23.2321 28.9682 25.6591 27.3138 27.3135C25.6593 28.9679 23.2323 29.3767 21.1949 28.5412C20.3451 30.5728 18.3399 32 16 32C13.6602 32 11.6547 30.5729 10.8048 28.5414C8.76756 29.3767 6.34071 28.9678 4.68634 27.3135C3.03198 25.6591 2.62287 23.2321 3.45819 21.1947C1.42692 20.3448 2.22667e-07 18.3397 0 16C1.11332e-07 13.6603 1.42695 11.6549 3.45833 10.805C2.62282 8.76756 3.03173 6.34038 4.6862 4.68591C6.34065 3.03146 8.76775 2.62258 10.8051 3.45804C11.6551 1.42682 13.6604 0 16 0Z"

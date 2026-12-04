@@ -148,7 +148,7 @@ Tab indicator 的具体时序以 `TAB_INDICATOR_MOTION` 为准；`TAB_INDICATOR_
 <script lang="ts">
   import { Button, Icon, Text } from '@snowui-design-system/components';
   import { Tab } from '@snowui-design-system/components';
-  import { FourLeafClover, Star } from '@snowui-design-system/resource-svelte';
+  import { FourLeafClover, Star } from '@snowui-design-system/resources';
   let value = $state('web');
 </script>
 

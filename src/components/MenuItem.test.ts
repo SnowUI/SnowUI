@@ -4,7 +4,7 @@
  *
  * 覆盖：MenuItem 在 Popover size="sm"(原 QuickAction 场景,独立 Props)
  * 与 Listbox(context 驱动)两种场景下的所有能力。
- * Icon 均为外置图标,使用 resource-svelte 标准素材。
+ * Icon 均为外置图标,使用 @snowui-design-system/resources 标准素材。
  */
 export const examples = [
     {

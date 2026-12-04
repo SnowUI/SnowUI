@@ -1,6 +1,6 @@
 # ImageGroup full reference
 
-Reviewed against Chinese source SHA-256 `b8e1598c87a224cc62af2aee207bae56df52b4647517eb596904e44f9a09f9a3`.
+Reviewed against Chinese source SHA-256 `bbdb848b11bcbdad09e0ad4ba7890a963623bedfaf9cf0c62fff5edcb3114416`.
 
 <a id="imagegroup"></a>
 
@@ -31,10 +31,10 @@ This example shows the recommended basic composition. See the following sections
 <script lang="ts">
 	import { Image, ImageGroup } from '@snowui-design-system/components';
 	import { ImageViewer } from '@snowui-design-system/components';
-	import cover01 from '@snowui-design-system/resource-base/assets/backgrounds/gradient-01-1024.jpg';
-	import cover02 from '@snowui-design-system/resource-base/assets/backgrounds/gradient-02-1024.jpg';
-	import cover03 from '@snowui-design-system/resource-base/assets/backgrounds/gradient-03-1024.jpg';
-	import cover04 from '@snowui-design-system/resource-base/assets/backgrounds/gradient-04-1024.jpg';
+	import cover01 from '@snowui-design-system/resources/assets/backgrounds/gradient-01-1024.jpg';
+	import cover02 from '@snowui-design-system/resources/assets/backgrounds/gradient-02-1024.jpg';
+	import cover03 from '@snowui-design-system/resources/assets/backgrounds/gradient-03-1024.jpg';
+	import cover04 from '@snowui-design-system/resources/assets/backgrounds/gradient-04-1024.jpg';
 </script>
 
 <ImageGroup size={80} style="flex-wrap: wrap; max-width: 100%;">

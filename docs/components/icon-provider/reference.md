@@ -1,6 +1,6 @@
 # IconProvider full reference
 
-Reviewed against Chinese source SHA-256 `8b1bfb6a8cb8085657699c4e9f1427a2b5af7ecb4acd6d5c6b050bb13245b777`.
+Reviewed against Chinese source SHA-256 `ee7711b06c9900c1cea9c69832e33a002a2e3922d48219ed92dd81a41dff274f`.
 
 <a id="iconprovider"></a>
 
@@ -30,7 +30,7 @@ This example shows the recommended basic composition. See the sections below for
 ```svelte
 <script lang="ts">
 	import { ColorSchemeButton, CopyButton, IconProvider } from '@snowui-design-system/components';
-	import { createSnowUIComponentIconResolver } from '@snowui-design-system/resource-svelte';
+	import { createSnowUIComponentIconResolver } from '@snowui-design-system/resources';
 	const resolver = createSnowUIComponentIconResolver({ collection: 'phosphor', fallbackCollections: ['snowui'] });
 </script>
 

@@ -39,9 +39,9 @@ importers:
       '@replit/codemirror-lang-svelte':
         specifier: ^6.0.0
         version: 6.0.0(@codemirror/autocomplete@6.20.3)(@codemirror/lang-css@6.3.1)(@codemirror/lang-html@6.4.11)(@codemirror/lang-javascript@6.2.5)(@codemirror/language@6.12.4)(@codemirror/state@6.7.1)(@codemirror/view@6.43.6)(@lezer/common@1.5.2)(@lezer/highlight@1.2.3)(@lezer/javascript@1.5.4)(@lezer/lr@1.4.10)
-      '@snowui-design-system/resource-svelte':
-        specifier: 1.0.29
-        version: 1.0.29(svelte@5.56.4)
+      '@snowui-design-system/resources':
+        specifier: 1.0.0
+        version: 1.0.0(svelte@5.56.4)
       '@sveltejs/package':
         specifier: ^3.0.0
         version: 3.0.0(svelte@5.56.4)(typescript@5.9.3)
@@ -276,11 +276,8 @@ packages:
   '@rolldown/pluginutils@1.0.1':
     resolution: {integrity: sha512-2j9bGt5Jh8hj+vPtgzPtl72j0yRxHAyumoo6TNfAjsLB04UtpSvPbPcDcBMxz7n+9CYB0c1GxQFxYRg2jimqGw==}
 
-  '@snowui-design-system/resource-base@1.0.28':
-    resolution: {integrity: sha512-IEmNXkmGHfGonbOAHVpUjOjJL+UvBeOQOg1yYbERGDqHLj7dtN5JHquLAwqw704EwVi/bkL+1KTUrRYYQm0VyA==}
-
-  '@snowui-design-system/resource-svelte@1.0.29':
-    resolution: {integrity: sha512-zAbxfa/MyoZnGiOLqMTeCmM45veNuOrzwwMTzLHHrNaJrB73brHIUiUGaiEWCZd+mGw+sv/qSMwydn8Psm1G2w==}
+  '@snowui-design-system/resources@1.0.0':
+    resolution: {integrity: sha512-g4PyNml9R5N9cBXtTls1DNOSXeA86drmR0yS6j6ZLtohFJ9DZ42vlxFF+4vwO7dbpR4pDT/8xsTHWGxmyDJr/g==}
     peerDependencies:
       svelte: ^4.0.0 || ^5.0.0
 
@@ -886,11 +883,8 @@ snapshots:
 
   '@rolldown/pluginutils@1.0.1': {}
 
-  '@snowui-design-system/resource-base@1.0.28': {}
-
-  '@snowui-design-system/resource-svelte@1.0.29(svelte@5.56.4)':
+  '@snowui-design-system/resources@1.0.0(svelte@5.56.4)':
     dependencies:
-      '@snowui-design-system/resource-base': 1.0.28
       svelte: 5.56.4
 
   '@sveltejs/acorn-typescript@1.0.11(acorn@8.17.0)':

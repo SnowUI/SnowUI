@@ -1,6 +1,6 @@
 # Image full reference
 
-Reviewed against Chinese source SHA-256 `b4524904a46d2a12ae0c610c186bec61519f57d52277e5a3d8d40c086e8fffce`.
+Reviewed against Chinese source SHA-256 `f9af9ad8e5022fb0d6fe7de1192b95aea9f87aaabc71ba0d583629bf6dd1b976`.
 
 <a id="image"></a>
 
@@ -31,7 +31,7 @@ This example shows the recommended basic composition. See the following sections
 <script lang="ts">
 	import { Image } from '@snowui-design-system/components';
 	import { ImageViewer } from '@snowui-design-system/components';
-	import cover01 from '@snowui-design-system/resource-base/assets/backgrounds/gradient-01-1024.jpg';
+	import cover01 from '@snowui-design-system/resources/assets/backgrounds/gradient-01-1024.jpg';
 </script>
 
 <Image src={cover01} alt="SnowUI gradient resource 1" size={80} />
@@ -44,7 +44,7 @@ This example shows the recommended basic composition. See the following sections
 
 | Keyword | Type | Default | Description |
 | --- | --- | --- | --- |
-| src | `string \| Component` | — | Picture/video URL, or `resource-svelte` picture component |
+| src | `string \| Component` | — | Picture/video URL, or `resources` picture component |
 | size | `ImageSize` | — | Picture size. Automatically inherit the size context provided by `ImageGroup` when it is not explicitly set. |
 | alt | `string` | — | Alternative text for the image. |
 | mediaLoading | `MediaLoading` | Inherited or `"lazy"` | Native loading policy for string image URLs. An explicit value overrides the nearest `provideMediaLoading()` default. Separate from Frame visual `loading`. |
@@ -124,7 +124,7 @@ Main layout model: intrinsic atomic layout.
 
 ### Intelligent behavior
 
-1. **Media support**: `src` accepts an image URL, video URL, or `resource-svelte` image component.
+1. **Media support**: `src` accepts an image URL, video URL, or `resources` image component.
 2. **Default placeholder**: Without media, show one `--black-4` background and no additional text.
 3. **Size-to-radius mapping**: `size` selects fixed corner radii: `12/16/20→4px`, `24/28/32→8px`, `40/48→12px`, `56→16px`, `64/72/80→20px`.
 4. **Role-based composition**: A child with `as="badge"` positions at the upper right; `as="icon"` centers. Image positions them without controlling child size.

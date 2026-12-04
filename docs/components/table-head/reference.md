@@ -1,6 +1,6 @@
 # TableHead full reference
 
-Reviewed against Chinese source SHA-256 `f849b0388ce23249c387bcb91db7b889d9106a5124962f24c41a37481a158e28`.
+Reviewed against Chinese source SHA-256 `43e64e5af2368d0f2b8eadeeff581f81f65f9a5825acce53fb18568560cb7608`.
 
 <a id="tablehead"></a>
 
@@ -83,7 +83,7 @@ Table and DataTable share TableHead. `children` is the title slot; no extra icon
 ```svelte
 <script lang="ts">
     import { TableHead, Chip } from '@snowui-design-system/components';
-    import { CurrencyDollar } from '@snowui-design-system/resource-svelte';
+    import { CurrencyDollar } from '@snowui-design-system/resources';
 </script>
 
 <TableHead columnId="amount" label="Amount in USD" align="end" title="Amount in USD">

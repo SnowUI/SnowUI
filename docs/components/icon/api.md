@@ -5,7 +5,7 @@ These are named public Props; inherited capabilities belong to their own public 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `src` | `string` | — | Image URL for the icon. |
-| `icon` | `Component<any>` | — | resource-svelte icon component rendered directly. |
+| `icon` | `Component<any>` | — | resources icon component rendered directly. |
 | `stateIcon` | `StateValueMap<Component<any> \| null>` | — | Resolve an icon from the nearest parent Frame currentState. When the state has no match, fall back to Idle, then icon, src, or children. Hide Icon when the state value is null. |
 | `size` | `IconSize` | — | Icon size. When omitted, inherits size context from the parent Frame. |
 | `background` | `boolean` | false | Whether to show a background. |

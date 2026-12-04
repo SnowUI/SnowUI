@@ -1,11 +1,11 @@
 # Icon API
 
-来源指纹：1216a8993e89d40e。仅列本组件具名属性；未重新声明的基础能力按继承来源查询。
+来源指纹：18b686b09a8e368a。仅列本组件具名属性；未重新声明的基础能力按继承来源查询。
 
 | 关键字 | 类型 | 默认值 | 描述 |
 | --- | --- | --- | --- |
 | src | `string` | — | 图标图片 URL |
-| icon | `Component<any>` | — | 直接渲染 resource-svelte 图标组件。 |
+| icon | `Component<any>` | — | 直接渲染 resources 图标组件。 |
 | stateIcon | `StateValueMap<Component<any> \| null>` | — | 根据最近父级 Frame 的 `currentState` 解析图标。未命中当前状态时回退 `Idle`，再回退 `icon` / `src` / children；状态值为 `null` 时隐藏 Icon。 |
 | size | `IconSize` | — | 图标尺寸。未显式设置时，自动继承父级 `Frame` 提供尺寸上下文。 |
 | background | `boolean` | false | 是否显示背景 |

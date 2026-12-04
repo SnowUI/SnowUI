@@ -1,6 +1,6 @@
 # DataTable full reference
 
-Reviewed against Chinese source SHA-256 `5a86ed2bef57fd8ef2bc734bd46aba86930d89dbc7c4c91dd68c7631fa6b6115`.
+Reviewed against Chinese source SHA-256 `3534559a5cb6311d39eee5dd0c81a9a26f52a20c5b9d73a58d7dbb3489ff7c5e`.
 
 <a id="datatable"></a>
 
@@ -33,7 +33,7 @@ This example shows the recommended basic composition. See the sections below for
 	import type { Snippet } from 'svelte';
 	import { Avatar, Button, Chip, formatDate, Frame, Pagination, Switch, Table, TableBody, TableCell, TableHead, TableHeader, TableRow, type TableSortState } from '@snowui-design-system/components';
 	import { DataTable, TableToolbar, type DataTableLoadMoreRequest, type DataTableRenderState } from '@snowui-design-system/components';
-	import { Apple, AvatarFemale01, AvatarFemale02, AvatarFemale03, AvatarMale01, AvatarMale02, Facebook, FigmaA, Google, Gradient01, MagicWand, Medium, Perplexity, Question, Slack, SnowLogo, SortAscending, Calendar, ThreeDots } from '@snowui-design-system/resource-svelte';
+	import { Apple, AvatarFemale01, AvatarFemale02, AvatarFemale03, AvatarMale01, AvatarMale02, Facebook, FigmaA, Google, Gradient01, MagicWand, Medium, Perplexity, Question, Slack, SnowLogo, SortAscending, Calendar, ThreeDots } from '@snowui-design-system/resources';
 	import { OverflowActions, OverflowAction } from '@snowui-design-system/components';
 	const DEMO_NOW = new Date("2026-06-19T04:00:00Z");
 	const minute = 60 * 1000;

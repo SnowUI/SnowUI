@@ -1,6 +1,6 @@
 # Badge full reference
 
-Reviewed against Chinese source SHA-256 `7b4087330f09697747735a7a4522481ea30491ebdb22714ca87c7e9148901565`.
+Reviewed against Chinese source SHA-256 `0adb7c0eb1111c148726d9fdfc966ed7005a58df6370cddeb0790c48b3721855`.
 
 <a id="badge"></a>
 
@@ -30,7 +30,7 @@ This example shows the recommended basic composition. See the following sections
 ```svelte
 <script lang="ts">
 	import { Avatar, Badge } from '@snowui-design-system/components';
-	import { AvatarAbstract03 } from '@snowui-design-system/resource-svelte';
+	import { AvatarAbstract03 } from '@snowui-design-system/resources';
 </script>
 
 <div style="display: flex; align-items: center; flex-wrap: wrap; gap: var(--gap-4) var(--gap-3);">

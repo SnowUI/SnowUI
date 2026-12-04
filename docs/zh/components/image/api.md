@@ -1,10 +1,10 @@
 # Image API
 
-来源指纹：94cbb77874e0683a。仅列本组件具名属性；未重新声明的基础能力按继承来源查询。
+来源指纹：c8177e1420091785。仅列本组件具名属性；未重新声明的基础能力按继承来源查询。
 
 | 关键字 | 类型 | 默认值 | 描述 |
 | --- | --- | --- | --- |
-| src | `string \| Component` | — | 图片 / 视频 URL，或 `resource-svelte` 图片组件 |
+| src | `string \| Component` | — | 图片 / 视频 URL，或 `resources` 图片组件 |
 | size | `ImageSize` | — | 图片尺寸。未显式设置时自动继承 `ImageGroup` 提供的尺寸上下文。 |
 | alt | `string` | — | 图片替代文本 |
 | mediaLoading | `MediaLoading` | — | 字符串图片的原生加载策略；显式值优先于最近的 `provideMediaLoading()` 默认值。与 Frame 的视觉 `loading` 无关。 |

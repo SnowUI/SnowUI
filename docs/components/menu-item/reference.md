@@ -1,6 +1,6 @@
 # MenuItem full reference
 
-Reviewed against Chinese source SHA-256 `5700e75dbbaa9eb90f76094d00ca40a23d4a310ee10b9a3a694ad15ce3145a51`.
+Reviewed against Chinese source SHA-256 `e5334a428f9788488281178a9db7c3956a06e53bed3778a52d772456354ee59b`.
 
 <a id="menuitem"></a>
 
@@ -31,7 +31,7 @@ This example shows the recommended basic composition. See the sections below for
 ```svelte
 <script lang="ts">
 	import { MenuItem, Popover, Icon, Text } from '@snowui-design-system/components';
-	import { Copy, Check, ArrowCounterClockwise, Upload } from '@snowui-design-system/resource-svelte';
+	import { Copy, Check, ArrowCounterClockwise, Upload } from '@snowui-design-system/resources';
 </script>
 
 <Popover size="sm" style="width: min(100%, 22rem);">

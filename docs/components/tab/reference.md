@@ -1,6 +1,6 @@
 # Tab full reference
 
-Reviewed against Chinese source SHA-256 `37817ee78a3c07f9910f41efa8399627882eb885f34ef8f1f2595ec9c48e36fe`.
+Reviewed against Chinese source SHA-256 `7a9afff0cb44914416cdae46344ce94316059a4913adca0ca90b9e1485c0ebd4`.
 
 <a id="tab"></a>
 
@@ -180,7 +180,7 @@ For details, please refer to LayoutProtocol.md §12.3.
 <script lang="ts">
   import { Button, Icon, Text } from '@snowui-design-system/components';
   import { Tab } from '@snowui-design-system/components';
-  import { FourLeafClover, Star } from '@snowui-design-system/resource-svelte';
+  import { FourLeafClover, Star } from '@snowui-design-system/resources';
   let value = $state('web');
 </script>
 

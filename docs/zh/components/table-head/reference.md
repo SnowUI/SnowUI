@@ -74,7 +74,7 @@ Table 与 DataTable 共用 TableHead，`children` 本身就是标题插槽，无
 ```svelte
 <script lang="ts">
     import { TableHead, Chip } from '@snowui-design-system/components';
-    import { CurrencyDollar } from '@snowui-design-system/resource-svelte';
+    import { CurrencyDollar } from '@snowui-design-system/resources';
 </script>
 
 <TableHead columnId="amount" label="Amount in USD" align="end" title="Amount in USD">

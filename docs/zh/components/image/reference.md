@@ -27,7 +27,7 @@
 <script lang="ts">
 	import { Image } from '@snowui-design-system/components';
 	import { ImageViewer } from '@snowui-design-system/components';
-	import cover01 from '@snowui-design-system/resource-base/assets/backgrounds/gradient-01-1024.jpg';
+	import cover01 from '@snowui-design-system/resources/assets/backgrounds/gradient-01-1024.jpg';
 </script>
 
 <Image src={cover01} alt="SnowUI gradient resource 1" size={80} />
@@ -39,7 +39,7 @@
 
 | 关键字 | 类型 | 默认值 | 描述 |
 | --- | --- | --- | --- |
-| src | `string \| Component` | — | 图片 / 视频 URL，或 `resource-svelte` 图片组件 |
+| src | `string \| Component` | — | 图片 / 视频 URL，或 `resources` 图片组件 |
 | size | `ImageSize` | — | 图片尺寸。未显式设置时自动继承 `ImageGroup` 提供的尺寸上下文。 |
 | alt | `string` | — | 图片替代文本 |
 | mediaLoading | `MediaLoading` | 继承或 `"lazy"` | 字符串图片的原生加载策略；显式值优先于最近的 `provideMediaLoading()` 默认值。与 Frame 的视觉 `loading` 无关。 |
@@ -109,7 +109,7 @@
 
 ### 智能行为
 
-1. **素材兼容**: `src` 同时支持字符串图片地址、字符串视频地址与 `resource-svelte` 图片组件。
+1. **素材兼容**: `src` 同时支持字符串图片地址、字符串视频地址与 `resources` 图片组件。
 2. **默认占位**: 未传素材时展示单一 `--black-4` 占位背景，不输出额外文案。
 3. **尺寸圆角联动**: `size` 会同步驱动固定圆角档位，`12/16/20→4px`，`24/28/32→8px`，`40/48→12px`，`56→16px`，`64/72/80→20px`。
 4. **角色化组合**: 子组件声明 `as="badge"` 时自动定位到右上角；声明 `as="icon"` 时自动居中，但 `Image` 只负责定位，不接管子组件尺寸。

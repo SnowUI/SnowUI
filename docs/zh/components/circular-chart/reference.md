@@ -27,7 +27,7 @@
 ```svelte
 <script lang="ts">
 	import { Button, Frame, Icon, Text } from '@snowui-design-system/components';
-	import { DotCircle } from '@snowui-design-system/resource-svelte';
+	import { DotCircle } from '@snowui-design-system/resources';
 	import { CircularChart } from '@snowui-design-system/components';
 	// Illustrative SnowUI site visits over the last 30 days; these are not actual statistics.
 	const channels = [

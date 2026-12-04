@@ -4,7 +4,7 @@
 
 
 
-包：@snowui-design-system/components；类别：component；运行：全部可免费使用；来源指纹：c879f78c54a6b6b0
+包：@snowui-design-system/components；类别：component；运行：全部可免费使用；来源指纹：2747d6776ce3e50a
 
 ## 使用选择
 

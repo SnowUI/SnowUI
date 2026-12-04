@@ -26,7 +26,7 @@
 ```svelte
 <script lang="ts">
 	import { Button, ButtonGroup } from '@snowui-design-system/components';
-	import { BookOpen, FigmaLogo, GithubLogo } from '@snowui-design-system/resource-svelte';
+	import { BookOpen, FigmaLogo, GithubLogo } from '@snowui-design-system/resources';
 </script>
 
 <ButtonGroup aria-label="Button component resources">

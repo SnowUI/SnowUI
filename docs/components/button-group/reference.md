@@ -1,6 +1,6 @@
 # ButtonGroup full reference
 
-Reviewed against Chinese source SHA-256 `6c458d4df4a3c570d1e931d3d91300d5eb04ec03abba90e441420d607a8fffa9`.
+Reviewed against Chinese source SHA-256 `167a3655d8bb8f69f93d831118851c1ef6b2158284bec8b34f6178fa54fddd05`.
 
 <a id="buttongroup"></a>
 
@@ -30,7 +30,7 @@ This example shows the recommended basic composition. See the sections below for
 ```svelte
 <script lang="ts">
 	import { Button, ButtonGroup } from '@snowui-design-system/components';
-	import { BookOpen, FigmaLogo, GithubLogo } from '@snowui-design-system/resource-svelte';
+	import { BookOpen, FigmaLogo, GithubLogo } from '@snowui-design-system/resources';
 </script>
 
 <ButtonGroup aria-label="Button component resources">

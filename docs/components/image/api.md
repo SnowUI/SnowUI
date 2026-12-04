@@ -4,7 +4,7 @@ These are named public Props; inherited capabilities belong to their own public 
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `src` | `string \| Component` | — | Image or video URL, or a resource-svelte image component. |
+| `src` | `string \| Component` | — | Image or video URL, or a resources image component. |
 | `size` | `ImageSize` | — | Image size. When omitted, inherits size context from ImageGroup automatically. |
 | `alt` | `string` | — | Alternative text for the image. |
 | `mediaLoading` | `MediaLoading` | — | Native loading policy for string image URLs. Explicit values override the nearest provideMediaLoading() default; the fallback is lazy. Separate from Frame visual loading. |

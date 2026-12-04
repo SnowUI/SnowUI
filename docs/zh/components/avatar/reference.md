@@ -26,7 +26,7 @@
 ```svelte
 <script lang="ts">
 	import { Avatar } from '@snowui-design-system/components';
-	import { AvatarByewind, SnowLogo } from '@snowui-design-system/resource-svelte';
+	import { AvatarByewind, SnowLogo } from '@snowui-design-system/resources';
 </script>
 
 <div style="display: flex; align-items: center; flex-wrap: wrap; gap: var(--gap-4) var(--gap-3);">

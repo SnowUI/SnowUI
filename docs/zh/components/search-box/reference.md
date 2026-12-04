@@ -28,7 +28,7 @@
 <script lang="ts">
 	import { SearchBox } from '@snowui-design-system/components';
 	import { Kbd, Popover, SearchInput, MenuItem, Icon, Avatar } from '@snowui-design-system/components';
-	import { MagnifyingGlass, AvatarByewind } from '@snowui-design-system/resource-svelte';
+	import { MagnifyingGlass, AvatarByewind } from '@snowui-design-system/resources';
 </script>
 
 <Popover template id="search-box-usage-popup" size="md" closeOnSelect={false} style="width: 20rem;">

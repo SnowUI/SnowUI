@@ -27,7 +27,7 @@
 ```svelte
 <script lang="ts">
 	import { Avatar, Button, Icon, Separator } from '@snowui-design-system/components';
-	import { AvatarByewind, Github } from '@snowui-design-system/resource-svelte';
+	import { AvatarByewind, Github } from '@snowui-design-system/resources';
 	import { Sidebar, SidebarItem, SidebarSection } from '@snowui-design-system/components';
 	let collapsed = $state(false);
 	let activeItemId = $state('components');

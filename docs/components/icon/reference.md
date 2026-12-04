@@ -1,6 +1,6 @@
 # Icon full reference
 
-Reviewed against Chinese source SHA-256 `6d94ceb86532232611d2b5c5d283ad6703a4149f8baf6ab83fdb10a626728402`.
+Reviewed against Chinese source SHA-256 `9014b0355f7c5994f1e310273db1c0840085ff65ef25a9b5262e02e3bcf0f039`.
 
 <a id="icon"></a>
 
@@ -31,7 +31,7 @@ This example shows the recommended basic composition. See the sections below for
 ```svelte
 <script lang="ts">
 	import { Icon } from '@snowui-design-system/components';
-	import { IconSet } from '@snowui-design-system/resource-svelte';
+	import { IconSet } from '@snowui-design-system/resources';
 	const sizes = [12, 16, 20, 24, 28, 32, 40, 48, 80] as const;
 </script>
 
@@ -49,7 +49,7 @@ This example shows the recommended basic composition. See the sections below for
 | Keyword | Type | Default | Description |
 | --- | --- | --- | --- |
 | src | `string` | — | Icon picture URL |
-| icon | `Component<any>` | — | Directly render the resource-svelte icon component. |
+| icon | `Component<any>` | — | Directly render the resources icon component. |
 | stateIcon | `StateValueMap<Component<any> \| null>` | — | Resolve the icon from the nearest parent Frame’s `currentState`. Fall back to `Idle`, then to `icon`, `src`, or `children`. |
 | size | `IconSize` | — | Icon size. When not explicitly set, it automatically inherits the parent `Frame` to provide the size context. |
 | background | `boolean` | `false` | Whether to display the background |

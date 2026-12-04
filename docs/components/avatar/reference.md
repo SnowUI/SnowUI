@@ -1,6 +1,6 @@
 # Avatar full reference
 
-Reviewed against Chinese source SHA-256 `16cb7f9d1990b6cc61ff36ee5c1c3889fc6204291fade4416b1bf5549c6d24a1`.
+Reviewed against Chinese source SHA-256 `c40a4b2f81d20ca864fa57858d2494142873e18cf3717f64781ac24ab1ee3743`.
 
 <a id="avatar"></a>
 
@@ -30,7 +30,7 @@ This example shows the recommended basic composition. See the following sections
 ```svelte
 <script lang="ts">
 	import { Avatar } from '@snowui-design-system/components';
-	import { AvatarByewind, SnowLogo } from '@snowui-design-system/resource-svelte';
+	import { AvatarByewind, SnowLogo } from '@snowui-design-system/resources';
 </script>
 
 <div style="display: flex; align-items: center; flex-wrap: wrap; gap: var(--gap-4) var(--gap-3);">

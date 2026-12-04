@@ -27,7 +27,7 @@
 ```svelte
 <script lang="ts">
 	import { MenuItem, Popover, Icon, Text } from '@snowui-design-system/components';
-	import { Copy, Check, ArrowCounterClockwise, Upload } from '@snowui-design-system/resource-svelte';
+	import { Copy, Check, ArrowCounterClockwise, Upload } from '@snowui-design-system/resources';
 </script>
 
 <Popover size="sm" style="width: min(100%, 22rem);">
