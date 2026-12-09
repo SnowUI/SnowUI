@@ -13,6 +13,7 @@
 <script lang="ts">
     import { onDestroy, onMount, tick, type Snippet } from "svelte";
     import Frame, { type FrameProps } from "./Frame.svelte";
+    import Skeleton from "./Skeleton.svelte";
     import { useOverlayScrollbar } from "../lib/overlay-scrollbar.svelte";
     import { resizeManager } from "../logic/observer.svelte";
 
@@ -26,6 +27,7 @@
         active?: boolean;
         interactive?: boolean;
         scrollable?: boolean;
+        loading?: boolean;
         children?: Snippet;
         [key: string]: any;
     }
@@ -40,6 +42,7 @@
         active = false,
         interactive = false,
         scrollable = true,
+        loading = false,
         disabled = false,
         pinOffset = 12,
         class: userClass = "",
@@ -210,6 +213,7 @@
     });
 </script>
 
+{#snippet cardFrame()}
 <Frame
     bind:element={rootElement}
     row={isRow}
@@ -243,6 +247,7 @@
     enableScaleObserver={enableScaleObserver}
     enableDefaultMotion={enableDefaultMotion}
     {...rest}
+    loading={false}
 >
     <div
         bind:this={viewportElement}
@@ -274,6 +279,15 @@
         </div>
     {/if}
 </Frame>
+{/snippet}
+
+{#if loading}
+    <Skeleton group loading={true} width={resolvedContentWidth === "fill" ? "100%" : undefined} renderHints={cardRenderHints}>
+        {@render cardFrame()}
+    </Skeleton>
+{:else}
+    {@render cardFrame()}
+{/if}
 
 <style>
     :global(:where(.snowui-card)) {

@@ -4,7 +4,7 @@ Present related content on a consistent card surface with flexible text, media, 
 
 
 
-Package: `@snowui-design-system/components`. Import: `import { Card } from '@snowui-design-system/components';`. Source fingerprint: `5952da2d09b2f02fab4d477c35a209b29113644d15b37a7b43e17a8197baac0c`.
+Package: `@snowui-design-system/components`. Import: `import { Card } from '@snowui-design-system/components';`. Source fingerprint: `dd32f841e0f282dd41b798c5a0daa578b827886dad8b55503009adfa879dce44`.
 
 ## Usage choices
 

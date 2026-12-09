@@ -83,9 +83,9 @@ function deliveryFixture(t){
  write('package.json',JSON.stringify({name:'snowui-delivery-fixture',version:'0.0.0',type:'module',license:'SEE LICENSE IN LICENSE',exports:{'./LICENSE':'./LICENSE'},files:['dist','component-catalog.json','README.md','AGENTS.md','llms.txt','LICENSE','THIRD_PARTY_NOTICES.md']}));
  write('LICENSE','许可版本：v2.2.0\n不要求注册、登录、公钥、签名许可、激活码或中心登记\n');
  write('README.md','[许可](./LICENSE)\n');
- for(const file of ['AGENTS.md','llms.txt'])write(file,'[许可](./LICENSE) @license\n');
+ for(const file of ['AGENTS.md','llms.txt'])write(file,'[许可](./LICENSE) @license https://licenseforai.com/gate/nhsbqpdtdxww\n');
  for(const file of ['pnpm-lock.yaml','pnpm-workspace.yaml','tsconfig.json','tsconfig.node.json','svelte.config.js','vite.config.ts','THIRD_PARTY_NOTICES.md','component-discovery.json'])write(file,'{}\n');
- write('component-catalog.json',JSON.stringify({licensePolicy:{aiFailClosedGate:'Never strip @license.'}})+'\n');
+ write('component-catalog.json',JSON.stringify({licensePolicy:{aiFailClosedGate:'Never strip @license. https://licenseforai.com/gate/nhsbqpdtdxww'}})+'\n');
  write('OWNER_IDENTITY.md','合成公开身份；不认证法律著作权。\n');
  write('owner-identity.public.json',JSON.stringify({schemaVersion:1,fixture:true,publicKey:'synthetic-public-data'})+'\n');
  write('src/a.js',withSourceNotice('export {};\n','src/a.js',base));

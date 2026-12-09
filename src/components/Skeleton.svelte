@@ -40,7 +40,7 @@
 </script>
 
 <script lang="ts">
-    import type { Snippet } from "svelte";
+    import { getContext, setContext, type Snippet } from "svelte";
     import type { RenderHints as FrameRenderHints } from "../logic/frame-types";
     import {
         ResponsiveController,
@@ -88,6 +88,20 @@
     let skeletonElement = $state<HTMLElement | undefined>(undefined);
     let responsiveController = $state<ResponsiveController | undefined>(undefined);
 
+    const SKELETON_ANCESTOR_KEY = Symbol.for("snowui.skeleton.ancestor");
+    type SkeletonAncestorContext = { readonly active: boolean };
+    const parentSkeleton = getContext<SkeletonAncestorContext | undefined>(
+        SKELETON_ANCESTOR_KEY,
+    );
+    const effectiveLoading = $derived(
+        loading && !(parentSkeleton?.active ?? false),
+    );
+    setContext<SkeletonAncestorContext>(SKELETON_ANCESTOR_KEY, {
+        get active() {
+            return Boolean(parentSkeleton?.active || loading);
+        },
+    });
+
     $effect(() => {
         if (!responsive) return;
         const ctrl = (responsiveController ??= new ResponsiveController(responsive));
@@ -106,7 +120,7 @@
         (responsive ? responsiveController?.props?.height : undefined) ?? height,
     );
     const layout = $derived(
-        !group && loading
+        !group && effectiveLoading
             ? resolveSkeletonLayout({
                   componentClass,
                   renderHints,
@@ -134,7 +148,7 @@
     );
 
     const containerClass = $derived.by(() => {
-        if (group || !loading) return "";
+        if (group || !effectiveLoading) return "";
         return [
             "snowui-skeleton-layout",
             `snowui-skeleton-layout-${layout.key}`,
@@ -147,7 +161,7 @@
     });
 
     const containerStyle = $derived.by(() => {
-        if (group || !loading) return undefined;
+        if (group || !effectiveLoading) return undefined;
         if (layout.items.length === 1) {
             // Percentage hints need a containing block inside flex hosts.
             const item = layout.items[0];
@@ -210,22 +224,22 @@
         class={`snowui-skeleton-group ${className}`}
         style={groupStyle}
         data-skeleton-group="true"
-        data-skeleton-active={loading ? "true" : undefined}
+        data-skeleton-active={effectiveLoading ? "true" : undefined}
         data-skeleton-registered="true"
         data-render-hint-variant="rect"
         data-render-hint-width={toCssLength(responsiveWidth ?? renderHints?.width)}
         data-render-hint-height={toCssLength(responsiveHeight ?? renderHints?.height)}
         data-render-hint-radius={toCssLength(renderHints?.radius)}
-        aria-busy={loading}
+        aria-busy={effectiveLoading}
     >
-        <div class="snowui-skeleton-group-content" inert={loading} aria-hidden={loading ? "true" : undefined}>
+        <div class="snowui-skeleton-group-content" inert={effectiveLoading} aria-hidden={effectiveLoading ? "true" : undefined}>
             {#if children}{@render children()}{/if}
         </div>
-        {#if loading}
+        {#if effectiveLoading}
             <div class="snowui-skeleton snowui-skeleton-group-surface snowui-rounded-rectangle" data-slot="skeleton" aria-hidden="true"></div>
         {/if}
     </div>
-{:else if loading}
+{:else if effectiveLoading}
     <div
         {...rest}
         bind:this={skeletonElement}

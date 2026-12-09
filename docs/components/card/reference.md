@@ -1,6 +1,6 @@
 # Card full reference
 
-Reviewed against Chinese source SHA-256 `16ea03a4fd39f64201b0ae6dc6dcdf0ac11fff490161bd2367564cfe182c5d1c`.
+Reviewed against Chinese source SHA-256 `7ddb14f38f831296e776959dfd911f58dcc52a4821884a29016ec344075e657b`.
 
 <a id="card"></a>
 
@@ -58,6 +58,7 @@ This example shows the recommended basic composition. See the sections below for
 | active | `boolean` | `false` | Whether to use the active state appearance |
 | interactive | `boolean` | `false` | Adds interactive appearance, a pointer cursor, and a hover border. The caller remains responsible for click effects; Card does not navigate, select, or add button keyboard behavior automatically. |
 | scrollable | `boolean` | `true` | Enables internal scrolling when content overflows. Without a height constraint, content expands the Card naturally. |
+| loading | `boolean` | `false` | Display the entire card as one skeleton while preserving its content layout. |
 | children | `Snippet` | — | Any custom content |
 
 See the base component documentation for inherited capabilities not redeclared here. This table lists only named public Props declared by this component.

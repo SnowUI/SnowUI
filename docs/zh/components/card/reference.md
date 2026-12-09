@@ -53,6 +53,7 @@
 | active | `boolean` | `false` | 是否使用激活态外观 |
 | interactive | `boolean` | `false` | 使容器具备交互外观、指针和 hover 边框；点击副作用仍由调用方事件负责，不自动导航、选择或生成按钮键盘行为。 |
 | scrollable | `boolean` | `true` | 内容溢出时是否启用内部滚动；无高度约束时内容自然撑高 |
+| loading | `boolean` | `false` | 加载时将整张卡片显示为一层骨架，保留内容布局。 |
 | children | `Snippet` | — | 任意自定义内容 |
 
 未重新声明的继承能力请查所属基础组件文档；本表只列本组件源码具名公开属性。

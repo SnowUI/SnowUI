@@ -13,6 +13,7 @@ These are named public Props; inherited capabilities belong to their own public 
 | `active` | `boolean` | false | Apply active appearance. |
 | `interactive` | `boolean` | false | Add interactive appearance, pointer cursor, and hover border. The consumer still owns click effects; it does not navigate, select, or add button keyboard behavior automatically. |
 | `scrollable` | `boolean` | true | Enable internal scrolling when content overflows. Without a height constraint, content grows naturally. |
+| `loading` | `boolean` | false | Display the entire card as one skeleton while preserving its content layout. |
 | `children` | `Snippet` | — | Any custom content. |
 
 [Types](./types.md) · [Full reference](./reference.md) · [Styles](./styles.md)
