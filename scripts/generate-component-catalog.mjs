@@ -15,8 +15,6 @@ const ownerPublicPath = path.join(root, "owner-identity.public.json");
 const ownerPublic = fs.existsSync(ownerPublicPath) ? JSON.parse(fs.readFileSync(ownerPublicPath, "utf8")) : null;
 const outputPath = path.join(root, "component-catalog.json");
 const hanPattern = /[\u3400-\u9fff]/u;
-// Candidate components deferred from public docs export until their product decision settles.
-const deferredPublicDocComponents = new Set(["RollingNumber", "RollingNumber2"]);
 
 function slugify(value) {
   return value
@@ -26,12 +24,12 @@ function slugify(value) {
     .toLowerCase();
 }
 
-function resolveDescription(sourceFile, publicDocPath, name, metadata, isDeferredPublicDoc) {
+function resolveDescription(sourceFile, publicDocPath, name, metadata) {
   // When running in the full maintainer workspace, also validate the authoritative contract introduction.
   if (fs.existsSync(siblingDocsContracts)) {
     const contractPath = path.resolve(root, "../docs", sourceFile.replace(/^src\//, "contracts/").replace(/\.svelte$/, ".md"));
     readComponentIntroduction(fs.readFileSync(contractPath, "utf8"), name);
-  } else if (!isDeferredPublicDoc && (!fs.existsSync(publicDocPath) || !fs.readFileSync(publicDocPath, "utf8").trim())) {
+  } else if (!fs.existsSync(publicDocPath) || !fs.readFileSync(publicDocPath, "utf8").trim()) {
     throw new Error(`${name}: missing public component documentation at ${path.relative(root, publicDocPath)}`);
   }
   const english = metadata.description?.trim();
@@ -60,9 +58,8 @@ function collectExports(indexRelative, defaultKind) {
     const documentationPath = path.join(root, documentationRelative);
     // Maintainer development registers the contract before merge-time public-doc export.
     // Standalone consumers still require the exported document to exist.
-    const isDeferredPublicDoc = deferredPublicDocComponents.has(resolvedCanonical);
     const contractPath = path.resolve(siblingDocsContracts, sourceFile.replace(/^src\//, "").replace(/\.svelte$/, ".md"));
-    const hasDocumentationSource = fs.existsSync(documentationPath) || fs.existsSync(contractPath) || isDeferredPublicDoc;
+    const hasDocumentationSource = fs.existsSync(documentationPath) || fs.existsSync(contractPath);
     entries.push({
       name,
       canonical: resolvedCanonical,
@@ -74,7 +71,7 @@ function collectExports(indexRelative, defaultKind) {
       kind: sourceFile.includes("/blocks/") ? "block" : defaultKind,
       source: sourceFile,
       documentation: hasDocumentationSource ? documentationRelative : null,
-      description: resolveDescription(sourceFile, documentationPath, name, metadata, isDeferredPublicDoc),
+      description: resolveDescription(sourceFile, documentationPath, name, metadata),
       intents: metadata.intents ?? [],
       aliases: metadata.aliases ?? [],
       whenToUse: metadata.whenToUse ?? null,

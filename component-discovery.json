@@ -649,44 +649,6 @@
     },
     "Tooltip": {
       "description": "Show a short explanation on hover with collision handling and smooth switching."
-    },
-    "RollingNumber": {
-      "description": "Display counters and timers with compact vertical digit strips, soft edges, and natural width transitions.",
-      "intents": [
-        "voice note timer digits",
-        "compact rolling digits"
-      ],
-      "whenToUse": [
-        "Compact vertical number strips for counters, prices, and recording timers."
-      ],
-      "avoidWhen": [
-        "Use NumberFlow for its existing odometer presence style."
-      ],
-      "related": [
-        "RollingNumber2",
-        "NumberFlow",
-        "NumericText",
-        "FlowText"
-      ]
-    },
-    "RollingNumber2": {
-      "description": "Display counters and timers with spring-overshoot vertical reels, 1.15em feathered masks, and synchronized digit transitions.",
-      "intents": [
-        "spring rolling digits",
-        "like counter rolling number"
-      ],
-      "whenToUse": [
-        "Tactile spring-overshoot digit reels for counters, likes, prices, and timers."
-      ],
-      "avoidWhen": [
-        "Use RollingNumber for compact non-overshooting damped strips, or NumberFlow for odometer presence."
-      ],
-      "related": [
-        "RollingNumber",
-        "NumberFlow",
-        "NumericText",
-        "FlowText"
-      ]
     }
   }
 }
