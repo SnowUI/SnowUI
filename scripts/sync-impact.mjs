@@ -456,7 +456,7 @@ function collectDirtyFiles(rootDir, gitRepos) {
     const dir = repo === '.' ? rootDir : path.join(rootDir, repo);
     let out = '';
     try {
-      out = execFileSync('git', ['-c', 'core.quotepath=false', '-C', dir, 'status', '--porcelain', '--untracked-files=normal'], {
+      out = execFileSync('git', ['-c', 'core.quotepath=false', '-C', dir, 'status', '--porcelain', '--untracked-files=all'], {
         encoding: 'utf8',
         stdio: ['ignore', 'pipe', 'ignore'],
       });
