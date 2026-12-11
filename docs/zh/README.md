@@ -18,10 +18,10 @@
 
 ## 快速开始
 
-当前已核对安装基线：`@snowui-design-system/components@1.2.10` 与 `@snowui-design-system/resources@1.0.0`。
+当前已核对安装基线：`@snowui-design-system/components@1.2.11` 与 `@snowui-design-system/resources@1.0.2`。
 
 ```sh
-pnpm add --save-exact @snowui-design-system/components@1.2.10 @snowui-design-system/resources@1.0.0
+pnpm add --save-exact @snowui-design-system/components@1.2.11 @snowui-design-system/resources@1.0.2
 ```
 
 在应用入口只加载一次组件包样式：
