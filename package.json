@@ -94,7 +94,8 @@
     "LICENSE",
     "THIRD_PARTY_NOTICES.md",
     "AGENTS.md",
-    "llms.txt"
+    "llms.txt",
+    "skills"
   ],
   "scripts": {
     "dev": "vite",

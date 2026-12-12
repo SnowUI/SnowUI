@@ -14,7 +14,7 @@
 
 ## 按需查询组件资料
 
-网站提供资料查询 MCP `/mcp`（Streamable HTTP JSON）及 Node.js 22+ 单文件 CLI `/snowui.mjs`。使用部署站点上的对应入口；端点尚不可用时，继续读取本指南、`/llms.txt` 与组件公开 HTTPS 文档。它们提供组件搜索、API、示例和安装指引，不提供消息内 UI 渲染或账户操作；渲染工具的 `connectionUrl` 与资料查询端点是不同能力。
+网站提供资料查询 MCP `/mcp`（Streamable HTTP JSON）、可安装的 Agent Skill `/skills/snowui/SKILL.md`（`npx skills add SnowUI/SnowUI`）及 Node.js 22+ 单文件 CLI `/snowui.mjs`。使用部署站点上的对应入口；端点尚不可用时，继续读取本指南、`/llms.txt` 与组件公开 HTTPS 文档。它们提供组件搜索、API、示例和安装指引，不提供消息内 UI 渲染或账户操作；渲染工具的 `connectionUrl` 与资料查询端点是不同能力。
 
 CLI 下载后可用 `node snowui.mjs --help` 查看 search、docs、examples、setup、init、doctor 和 mcp 命令。init 默认只展示拟修改内容，`--apply` 才写现有 Svelte 5 项目，`--install` 才安装依赖。查询返回当前部署的资料指纹与版本，不可用版本会被拒绝；缓存过的提示词不会自动更新。没有终端或 MCP 连接能力的宿主使用公开文档，不宣称该宿主已验证。
 

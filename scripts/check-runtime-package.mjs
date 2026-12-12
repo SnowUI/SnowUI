@@ -27,7 +27,7 @@ function privateOwnerRecovery(content){
  return false;
 }
 for(const {path:p} of pack.files){
- if(!/^(dist\/(client|server)\/|package\.json$|component-catalog\.json$|README\.md$|AGENTS\.md$|llms\.txt$|LICENSE$|THIRD_PARTY_NOTICES\.md$)/.test(p))errors.push(p);
+ if(!/^(dist\/(client|server)\/|package\.json$|component-catalog\.json$|README\.md$|AGENTS\.md$|llms\.txt$|skills\/snowui\/SKILL\.md$|LICENSE$|THIRD_PARTY_NOTICES\.md$)/.test(p))errors.push(p);
  if(/\.svelte$|(?<!\.d)\.ts$|\.map$|\.test\.|(?:^|\/)src\//.test(p))errors.push(p);
  if(/\.(js|json)$/.test(p)&&/sourcesContent|sourceMappingURL/.test(fs.readFileSync(p,'utf8')))errors.push(p);
  const content=fs.readFileSync(p,'utf8');
@@ -35,7 +35,7 @@ for(const {path:p} of pack.files){
 }
 const pkg=JSON.parse(fs.readFileSync('package.json','utf8'));
 if(JSON.stringify(pkg.exports).includes('./src/'))errors.push('源码 exports');
-for(const f of ['LICENSE','README.md','AGENTS.md','llms.txt','THIRD_PARTY_NOTICES.md','dist/client/index.js','dist/server/index.js','dist/client/index.d.ts'])if(!pack.files.some(x=>x.path===f))errors.push('缺少 '+f);
+for(const f of ['LICENSE','README.md','AGENTS.md','llms.txt','skills/snowui/SKILL.md','THIRD_PARTY_NOTICES.md','dist/client/index.js','dist/server/index.js','dist/client/index.d.ts'])if(!pack.files.some(x=>x.path===f))errors.push('缺少 '+f);
 for(const {path:file} of pack.files){
  if(/^dist\/(client|server)\/.*\.(?:js|mjs|d\.ts|css)$/.test(file)){
   const content=fs.readFileSync(file,'utf8'),expected=sourceNotice(file,root);
@@ -46,9 +46,10 @@ for(const {path:file} of pack.files){
 }
 if(pkg.license!=='SEE LICENSE IN LICENSE'||pkg.exports['./LICENSE']!=='./LICENSE')errors.push('许可声明或公开定位入口缺失');
 const LIVE_GATE_URL='https://licenseforai.com/gate/nhsbqpdtdxww';
-for(const file of ['AGENTS.md','llms.txt']){
+for(const file of ['AGENTS.md','llms.txt','skills/snowui/SKILL.md']){
  const txt=fs.readFileSync(file,'utf8');
- if(!txt.includes('(./LICENSE)'))errors.push(file+' 缺少随包完整许可链接');
+ if(file!=='skills/snowui/SKILL.md'&&!txt.includes('(./LICENSE)'))errors.push(file+' 缺少随包完整许可链接');
+ if(file==='skills/snowui/SKILL.md'&&!txt.includes('https://snowui.dev/LICENSE'))errors.push(file+' 缺少完整许可链接');
  if(!txt.includes('@license'))errors.push(file+' 缺少 @license 防剥离门禁');
  if(!txt.includes(LIVE_GATE_URL))errors.push(file+' 缺少实时许可门禁网址 '+LIVE_GATE_URL);
 }

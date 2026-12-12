@@ -6,6 +6,7 @@
 - [Online AI documentation (English)](https://snowui.dev/llms-en.txt)
 - [Online AI documentation (Chinese)](https://snowui.dev/llms.txt)
 - [Remote MCP endpoint (Streamable HTTP)](https://snowui.dev/mcp)
+- [Agent Skill (`SKILL.md`)](./skills/snowui/SKILL.md) (`npx skills add SnowUI/SnowUI` / https://snowui.dev/skills/snowui/SKILL.md)
 - [Single-file CLI (Node.js 22+)](https://snowui.dev/snowui.mjs)
 - [GitHub offline documentation (English)](https://github.com/SnowUI/SnowUI/blob/main/docs/README.md)
 - [GitHub offline documentation (Chinese)](https://github.com/SnowUI/SnowUI/blob/main/docs/zh/README.md)

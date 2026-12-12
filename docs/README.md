@@ -13,6 +13,7 @@ Official public consumer and AI documentation for `@snowui-design-system/compone
 | GitHub repository or source archive | Start here (`./docs/README.md`), `./docs/guides/`, `./docs/reference/`, and `./docs/components/<slug>.md` (matching `documentation` in [component-catalog.json](../component-catalog.json)) |
 | Installed npm package (`node_modules/@snowui-design-system/components`) | Local [AGENTS.md](../AGENTS.md), [llms.txt](../llms.txt), and [component-catalog.json](../component-catalog.json); read full guides/APIs via HTTPS, MCP, or CLI below (`node_modules` ships compiled `dist/`, not `docs/` or `src/`) |
 | Remote MCP server (Streamable HTTP) | Connect `https://snowui.dev/mcp` (`snowui_search`, `snowui_component`, `snowui_examples`, `snowui_setup`) |
+| Agent Skill (Claude Code / Cursor / Codex / Antigravity) | Install via `npx skills add SnowUI/SnowUI` or read [skills/snowui/SKILL.md](../skills/snowui/SKILL.md) (online: https://snowui.dev/skills/snowui/SKILL.md) |
 | Zero-install CLI (Node.js 22+) | Download `https://snowui.dev/snowui.mjs` and run `node snowui.mjs help` |
 | Direct HTTPS Markdown / JSON | English: https://snowui.dev/llms-en.txt · Chinese: https://snowui.dev/llms.txt |
 

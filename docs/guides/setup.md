@@ -14,7 +14,7 @@ Preserve the user's framework, package manager, files, and application structure
 
 ## Query component documentation as needed
 
-The site provides a documentation MCP at `/mcp` (Streamable HTTP JSON) and a single-file Node.js 22+ CLI at `/snowui.mjs`. Use these paths on the deployed site. If unavailable, fall back to this guide, `/llms-en.txt`, and public HTTPS component documents. These tools search components and read APIs, examples, and setup instructions; they do not render UI in messages or perform account actions. A renderer's `connectionUrl` is a separate capability.
+The site provides a documentation MCP at `/mcp` (Streamable HTTP JSON), an installable Agent Skill at `/skills/snowui/SKILL.md` (`npx skills add SnowUI/SnowUI`), and a single-file Node.js 22+ CLI at `/snowui.mjs`. Use these paths on the deployed site. If unavailable, fall back to this guide, `/llms-en.txt`, and public HTTPS component documents. These tools search components and read APIs, examples, and setup instructions; they do not render UI in messages or perform account actions. A renderer's `connectionUrl` is a separate capability.
 
 After downloading the CLI, run `node snowui.mjs --help` for search, docs, examples, setup, init, doctor, and mcp commands. init previews changes by default; `--apply` writes to an existing Svelte 5 project and `--install` installs dependencies. Queries identify the current documentation deployment and version, rejecting unavailable versions. Copied prompts do not update automatically. Hosts without a terminal or MCP connection can read public documents; host compatibility remains unverified.
 

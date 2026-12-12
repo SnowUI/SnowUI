@@ -13,6 +13,7 @@
 | GitHub 仓库或官方源码归档 | 本目录（`./docs/zh/README.md`，英文默认入口 `./docs/README.md`），含 `./guides/`、`./reference/` 与 `./components/<slug>.md` |
 | 已安装 npm 包（`node_modules/@snowui-design-system/components`） | 包内自带 [AGENTS.md](../../AGENTS.md)、[llms.txt](../../llms.txt) 与 [component-catalog.json](../../component-catalog.json)；完整 API／指南通过下方 HTTPS、MCP 或 CLI 按需读取（`node_modules` 仅含编译产物 `dist/`，不含 `docs/` 与 `src/`） |
 | 远程 MCP 服务（Streamable HTTP） | 连接 `https://snowui.dev/mcp`（提供 `snowui_search`、`snowui_component`、`snowui_examples`、`snowui_setup`） |
+| Agent Skill（Claude Code / Cursor / Codex / Antigravity） | 运行 `npx skills add SnowUI/SnowUI` 安装，或直接读取 [skills/snowui/SKILL.md](../../skills/snowui/SKILL.md)（在线直链：https://snowui.dev/skills/snowui/SKILL.md） |
 | 单文件 CLI（Node.js 22+） | 下载 `https://snowui.dev/snowui.mjs` 并运行 `node snowui.mjs help` |
 | 在线 HTTPS 文档主入口 | 中文：https://snowui.dev/llms.txt · 英文：https://snowui.dev/llms-en.txt |
 
