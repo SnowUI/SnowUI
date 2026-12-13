@@ -621,6 +621,11 @@ function collectHistoricalTraceHints(rootDir, scopedFiles, manifests, isHub) {
     return [];
   }
 
+  const nonLedgerFiles = scopedFiles.filter(
+    f => !/(?:^|\/)records\/(?:prompts\/|worklog\.jsonl$|traces\.jsonl$|history\/)/.test(f)
+  );
+  if (!nonLedgerFiles.length) return [];
+
   const localProjectName = isHub ? '' : path.basename(rootDir);
   const localScopeName = isHub ? '' : (manifests[0]?.scope ?? '');
   const hits = [];
@@ -636,11 +641,12 @@ function collectHistoricalTraceHints(rootDir, scopedFiles, manifests, isHub) {
       continue;
     }
     if (!entry?.id || seenIds.has(entry.id) || !Array.isArray(entry.files)) continue;
+    if (entry.cold === true || entry.archived === true) continue;
     const entryProj = entry.project ?? '';
     if (!isHub && entryProj && entryProj !== localProjectName && entryProj !== localScopeName) continue;
     const basePrefix = isHub && entryProj && entryProj !== '.' ? entryProj : '';
     const compiled = entry.files.map(p => globToRegExp(prefixPattern(p, basePrefix)));
-    const matched = scopedFiles.filter(f => compiled.some(rx => rx.test(f)));
+    const matched = nonLedgerFiles.filter(f => compiled.some(rx => rx.test(f)));
     if (matched.length) {
       seenIds.add(entry.id);
       hits.push({
@@ -1015,20 +1021,27 @@ function formatReport(report, modeLabel, lang, upstreamHints = {}) {
   }
 
   if (traceCount > 0) {
+    const shownTraces = report.traceHints.slice(0, 3);
+    const omittedTraces = traceCount - shownTraces.length;
     lines.push(
       en
-        ? `\n## Historical Optimization & Root-Cause Invariants (${traceCount} matched trace records)`
-        : `\n## 既往关键改动与防退化不变量提醒（命中 ${traceCount} 条 brain/records/traces.jsonl 记录）`
+        ? `\n## Historical Optimization & Root-Cause Invariants (showing ${shownTraces.length}/${traceCount} hot matched traces)`
+        : `\n## 既往关键改动与防退化不变量提醒（显示最近 ${shownTraces.length}/${traceCount} 条命中记录）`
     );
-    for (const tr of report.traceHints) {
+    for (const tr of shownTraces) {
       lines.push(
         en
           ? `- [${tr.id}] ${tr.title} (${tr.date} · ${tr.category}) -> ${tr.matchedFiles.join(', ')}`
           : `- [${tr.id}] ${tr.title}（${tr.date} · ${tr.category}）→ ${tr.matchedFiles.join(', ')}`
       );
-      if (tr.why) lines.push(en ? `  Why: ${tr.why}` : `  历史改动背景：${tr.why}`);
       if (tr.invariants) lines.push(en ? `  Must Preserve: ${tr.invariants}` : `  严禁破坏的不变量：${tr.invariants}`);
-      if (tr.rollback) lines.push(en ? `  Rollback / Isolate: ${tr.rollback}` : `  异常回退提示：${tr.rollback}`);
+    }
+    if (omittedTraces > 0) {
+      lines.push(
+        en
+          ? `- (+${omittedTraces} older matched traces omitted; run \`trace.mjs query --file <path>\` if needed)`
+          : `- （另有 ${omittedTraces} 条较早命中记录已折叠，按需运行 \`brain.mjs trace query --file <路径>\` 查看）`
+      );
     }
   }
 
