@@ -329,9 +329,15 @@
             horizontalScrollMask = undefined;
             return;
         }
-        horizontalScrollMask = el.scrollWidth > el.clientWidth + 1
+        const canScrollLeft = el.scrollLeft > 1;
+        const canScrollRight = el.scrollLeft + el.clientWidth < el.scrollWidth - 1;
+        horizontalScrollMask = canScrollLeft && canScrollRight
             ? "both"
-            : undefined;
+            : canScrollLeft
+              ? "left"
+              : canScrollRight
+                ? "right"
+                : undefined;
     }
 
     $effect(() => {
@@ -2164,12 +2170,20 @@
         ) {
         grid-row: 1;
         grid-column: -2 / -1;
+        min-width: 0;
+        white-space: nowrap;
+    }
+
+    :global(
+            .snowui-input[data-has-root-accessory="true"]:not(
+                    :has(> .snowui-input-stepper)
+                )
+                > [data-as="trailing"]:not(.snowui-input-clear-btn):not(.snowui-button)
+        ) {
         display: inline-flex;
         align-items: inherit;
         justify-content: center;
         gap: var(--snowui-input-gap-resolved);
-        min-width: 0;
-        white-space: nowrap;
         line-height: inherit;
     }
 
@@ -2183,12 +2197,12 @@
         color: var(--secondary-red, #ff4747ff);
     }
 
-    /* 外部 trailing 槽：跟随输入文字颜色 */
+    /* 外部 trailing 槽：跟随输入文字颜色（不覆盖 Button 自身变体文字色） */
     :global(
             .snowui-input[data-has-root-accessory="true"]:not(
                     :has(> .snowui-input-stepper)
                 )
-                > [data-as="trailing"]:not(.snowui-input-warning-icon):not(.snowui-input-clear-btn)
+                > [data-as="trailing"]:not(.snowui-input-warning-icon):not(.snowui-input-clear-btn):not(.snowui-button)
         ) {
         color: currentColor;
     }
@@ -2210,12 +2224,20 @@
         ) {
         grid-row: 1;
         grid-column: 1;
+        min-width: 0;
+        white-space: nowrap;
+    }
+
+    :global(
+            .snowui-input[data-has-root-accessory="true"]:not(
+                    :has(> .snowui-input-stepper)
+                )
+                > [data-as="leading"]:not(.snowui-button)
+        ) {
         display: inline-flex;
         align-items: inherit;
         justify-content: center;
         gap: var(--snowui-input-gap-resolved);
-        min-width: 0;
-        white-space: nowrap;
         color: var(--black-20, #00000033);
         line-height: inherit;
     }
@@ -2238,7 +2260,28 @@
                 )
         ) {
         background-color: var(--surface-2, #00000008);
+        --snowui-field-border-width: 0rem;
+        --snowui-field-border-color: transparent;
+        --snowui-field-hover-border-color: transparent;
+        --snowui-field-focus-border-color: transparent;
+        --snowui-field-focus-ring-width: 0rem;
+        --snowui-field-focus-ring-color: transparent;
+        --snowui-field-cursor: default;
         box-shadow: none;
+    }
+
+    :global(
+            :where(
+                    .snowui-input[data-readonly="true"]:not(
+                            [data-embedded="true"]
+                        ):is(:hover, :focus-within)
+                )
+        ) {
+        box-shadow: none;
+    }
+
+    :global(:where(.snowui-input[data-readonly="true"] .snowui-input-control)) {
+        caret-color: transparent;
     }
 
     :global(
