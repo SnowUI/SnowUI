@@ -42,6 +42,9 @@
     import { getSize } from "../context";
     import { useOverlayScrollbar } from "../lib/overlay-scrollbar.svelte";
     import { resizeManager } from "../logic/observer.svelte";
+    import { provideButtonBackgroundBlur } from "../lib/button-background-blur";
+
+    provideButtonBackgroundBlur(false);
 
     function portal(node: HTMLElement) {
         document.body.appendChild(node);

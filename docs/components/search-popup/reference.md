@@ -1,6 +1,6 @@
 # SearchPopup full reference
 
-Reviewed against Chinese source SHA-256 `cc2d6e1d5da8c2268095dc462299a6a47c721a4143687eae04c89386435b4532`.
+Reviewed against Chinese source SHA-256 `6a4274aeb1d87da4177795a808f39cb9d1affc043d6558ff5aaf1b0a22b80370`.
 
 <a id="searchpopup"></a>
 

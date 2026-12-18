@@ -50,6 +50,7 @@
   import Spinner from "./Spinner.svelte";
   import type Tooltip from "./Tooltip.svelte";
   import { resolveTooltipProp, type TooltipProp } from "../logic/tooltip-prop";
+  import { useButtonBackgroundBlur } from "../lib/button-background-blur";
 
   let TooltipComponent = $state<typeof Tooltip>();
 
@@ -62,11 +63,11 @@
     bare?: boolean;
     /** bare 模式的视觉强调级别；normal 默认始终 100%，muted 为 40% 并在 hover 时提升到 100%。 */
     emphasis?: "normal" | "muted";
-    /** 是否启用背景内容模糊；默认 false。 */
+    /** 是否启用背景内容模糊；默认继承最近的 `provideButtonBackgroundBlur()`（自动跳过 bare / filled / ButtonGroup 嵌入项），无上下文时为 false。 */
     backgroundBlur?: boolean;
     /** 内容间距Token编号；单行图文保持至少4 CSS px。 */
     gap?: number;
-    /** 是否同时启用内置 hover 放大与配套点击缩回 / 恢复；复合控件项可由容器默认关闭。 */
+    /** 是否同时启用内置 hover 放大与配套点击缩回 / 恢复；默认关闭，可按需显式开启。 */
     scaleOnHover?: boolean;
     /** 内容整体跟随背景 hover / 点击缩放；默认跟随背景，可独立关闭。 */
     contentScaleOnHover?: boolean;
@@ -103,7 +104,7 @@
     iconOnly = false,
     bare = false,
     emphasis = "normal",
-    backgroundBlur = false,
+    backgroundBlur = undefined,
     gap = undefined,
     scaleOnHover = undefined,
     contentScaleOnHover = undefined,
@@ -150,6 +151,7 @@
   const buttonCollectionCtx = getButtonCollection();
   const buttonSizeCtx = getButtonSize();
   const breadcrumbCtx = getBreadcrumb();
+  const inheritedBackgroundBlur = useButtonBackgroundBlur();
   const isButtonGroupEmbedded = $derived(
     as === "item" && buttonGroupCtx?.present === true,
   );
@@ -166,11 +168,16 @@
   const resolvedDisabled = $derived(
     spinnerLoading || disabled || (isButtonGroupEmbedded && buttonGroupCtx?.disabled === true),
   );
+  const resolvedBackgroundBlur = $derived(
+    backgroundBlur !== undefined
+      ? backgroundBlur
+      : inheritedBackgroundBlur() && !bare && !isButtonGroupEmbedded && resolvedVariant !== "filled",
+  );
   const resolvedScaleOnHover = $derived(
     scaleOnHover
       ?? buttonCollectionCtx?.scaleOnHover
       ?? buttonSizeCtx?.scaleOnHover
-      ?? true,
+      ?? false,
   );
   const hasDefaultBackgroundMotion = $derived(
     resolvedScaleOnHover && rest.whileHover === undefined && !bare && !resolvedDisabled,
@@ -770,7 +777,7 @@
     resolvedScaleOnHover && rest.whileHover === undefined && !bare && !isButtonGroupEmbedded
       ? "snowui-button-background-scale-surface"
       : "",
-    backgroundBlur ? "snowui-control-background-blur snowui-button-background-blur" : "",
+    resolvedBackgroundBlur ? "snowui-control-background-blur snowui-button-background-blur" : "",
     isButtonGroupEmbedded ? "snowui-button-embedded-button-group" : "",
     iconOnly ? "snowui-button-icon-only" : "",
     bare && iconOnly

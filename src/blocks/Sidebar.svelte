@@ -15,6 +15,9 @@
     import SidebarItem from "./SidebarItem.svelte";
     import {SIDEBAR_CONTEXT_KEY, type SidebarActionData, type SidebarContext, type SidebarItemData} from "./sidebar-context.svelte";
     import { useLocale } from "../i18n/locale.svelte";
+    import { provideButtonBackgroundBlur } from "../lib/button-background-blur";
+
+    provideButtonBackgroundBlur(false);
 
     export interface SidebarSectionData {
         id: string;

@@ -49,8 +49,8 @@
 | bare | `boolean` | `false` | 无外壳按钮，以图标操作为主，也可包含文字或其他内容。忽略 variant，移除 padding、radius、背景、边框和 hover overlay，保留内容 gap。无需叠加 iconOnly；同 size 的图标与 iconOnly 一致，为 16/20/24px，子图标显式 size 优先。默认 100% 不透明，emphasis="muted" 启用 40% → hover 100%。 |
 | emphasis | `"normal" \| "muted"` | `"normal"` | bare 模式的视觉强调级别。`normal` 常态与 hover 均为 100%；`muted` 常态为 40%，hover 提升到 100%。非 bare 模式下不改变现有 variant 视觉。 |
 | gap | `number` | — | 兼容间距编号，映射原gap Token；图文／独立文字内容间距至少4 CSS px，0按下限处理，保留更大首选值。无需另包Frame。 |
-| backgroundBlur | `boolean` | `false` | 是否模糊按钮背后的内容。开启时使用与 BarChart 模糊浮层一致的 `backdrop-filter: blur(1.25rem)`。 |
-| scaleOnHover | `boolean` | — | 是否同时启用 Button 内置背景层 hover 放大及配套点击缩回 / 恢复动效。独立动作默认开启；内容默认跟随缩放，命中区和布局不变。复合控件容器可提供 `false` 默认值，子 Button 显式传 `true` 可重新开启。bare 没有背景层，因此无视觉效果；本 Prop 不覆盖显式 `whileHover`。 |
+| backgroundBlur | `boolean` | `false` | 是否模糊按钮背后的内容，开启时使用与 BarChart 模糊浮层一致的 `backdrop-filter: blur(1.25rem)`。显式值优先于最近的 `provideButtonBackgroundBlur()` 作用域默认值；上下文继承仅对有透明／半透明独立外壳的变体（`gray`、`outline`、`borderless`）生效，自动跳过 `bare`、`filled` 与 `ButtonGroup` 嵌入项，并在 `Popover`、`Dialog`、`Listbox`、`SidePanel`、`Card`、`Sidebar` 等自带背景表面的容器边界重置为 `false`。无上下文时默认 `false`。 |
+| scaleOnHover | `boolean` | `false` | 是否同时启用 Button 内置背景层 hover 放大及配套点击缩回 / 恢复动效。默认关闭，需放大反馈时显式传 `true`；开启后内容默认跟随缩放，命中区和布局不变。bare 没有背景层，因此无视觉效果；本 Prop 不覆盖显式 `whileHover`。 |
 | contentScaleOnHover | `boolean` | 跟随背景缩放 | 是否让文字、Icon、Spinner 等内容作为整体跟随内置背景 hover 与点击缩放。`false` 仅关闭内容缩放；`true` 仍要求背景缩放生效，不能绕过 scaleOnHover=false、bare、disabled 或显式 whileHover 接管。 |
 | toggle | `boolean` | `false` | Toggle 模式语法糖。内部自动注入 `Click={{ Idle: "Active", Active: "Idle" }}` 与 `whileClick=false`；Active 状态下由 Frame 自动暴露的 `data-state="Active"` 触发 Brand 配色（gray / outline / borderless 生效，filled 排除）；`aria-pressed` 由 Frame 自动输出。消费方可继续传 `Click` / `whileClick` 显式覆盖。 |
 | holdRepeat | `boolean` | `false` | 开启指针按住连发；仅对未禁用的 button 宿主主按钮按压生效。按下立即触发一次 click，等待后周期触发，松开或取消停止；不为链接或键盘增加连发。 |
@@ -143,7 +143,7 @@ Button 的内部布局不接入三槽位模型：
 
 启用内置 hover 放大时，每次 click（包括键盘激活）从背景当前显示大小缩回当前尺寸标准 hover 区间的中点，再恢复到 hover 放大大小。所有变体（包括 Borderless）的纵向共享同一规则，横向同步按上述上限补偿：sm 为 `1.06 → 1.03 → 1.06`，md 为 `1.04 → 1.02 → 1.04`，lg 为 `1.03 → 1.015 → 1.03`；具体值以 preset catalog 为准。Borderless 隐藏背景的起点仅用于 hover，不参与点击缩回。缩回与恢复两段各使用 `BUTTON_HOVER_SCALE_UP_MOTION` 一半的时长，保持相同 easing；当前 hover 为 200ms，点击为 100ms 缩回 + 100ms 恢复。文字、Icon、Spinner 作为整体默认同步缩回 / 恢复；关闭内容缩放时保持原尺寸。命中区与布局保持原尺寸，点击回调、链接和 Toggle 状态立即生效，不等待动效。
 
-`scaleOnHover={false}`、复合控件的默认关闭值、bare、disabled 或显式 `whileHover` 接管时，都不运行这份配套动效。作为其他组件的子 Button 时，同样遵循宿主传递的开关；关闭 hover 放大就同时关闭点击缩放。显式重新开启复合控件子 Button 的 hover 放大时，点击效果也随之开启。连续点击从当前背景尺寸重新播放，不排队；点击结束后按实际 hover 状态恢复背景。减少动效模式直接保留当前 hover / idle 视觉，不播放点击缩放。
+默认不启用 hover 放大；`scaleOnHover={false}`、bare、disabled 或显式 `whileHover` 接管时，都不运行这份配套动效。作为其他组件的子 Button 时，同样遵循宿主传递的开关；关闭 hover 放大就同时关闭点击缩放。显式传 `scaleOnHover={true}` 开启 hover 放大时，点击效果也随之开启。连续点击从当前背景尺寸重新播放，不排队；点击结束后按实际 hover 状态恢复背景。减少动效模式直接保留当前 hover / idle 视觉，不播放点击缩放。
 
 内容视觉层以 `data-tooltip-anchor-decoration` 声明不改变外层 Tooltip 锚点，避免 hover 缩放中断连续提示。内容使用一个稳定的视觉宿主承载文字、图标及其间距，复用根的对齐与布局设置；开关变化不重建 children。启用内容缩放时通过 `will-change: transform` 保持动画前后的合成层，避免结束时文字重新栅格化产生下移感。背景与内容以按钮中心为缩放原点，复用同一 preset，避免各个叶子独立放大。Borderless 内容从原尺寸开始，背景仍保留隐藏起点，两者同时收敛到相同 hover 比例。减少动效时直接提交最终比例，无过渡或点击缩放。
 
@@ -152,9 +152,9 @@ Button 的内部布局不接入三槽位模型：
 有效点击只读取背景与内容各自当前 transform，连续点击从当前画面接管；不增加 Observer、定时器或逐帧 JS 任务。SSR 不读取浏览器 API。
 
 ```svelte
-<Button>内容默认跟随背景</Button>
-<Button contentScaleOnHover={false}>仅背景放大</Button>
-<Button scaleOnHover={false}>背景与内容均不放大</Button>
+<Button>默认不放大</Button>
+<Button scaleOnHover>开启背景与内容缩放</Button>
+<Button scaleOnHover contentScaleOnHover={false}>仅背景放大</Button>
 ```
 
 <a id="buttongroup-嵌入态"></a>

@@ -43,6 +43,9 @@
     import {useOverlayScrollbar} from "../lib/overlay-scrollbar.svelte";
     import {clampFloatingPosition} from "../lib/floating-position";
     import {DROPDOWN_OVERLAY_APPEAR_MOTION, DROPDOWN_OVERLAY_DISAPPEAR_MOTION} from "../motion/presets/overlay";
+    import { provideButtonBackgroundBlur } from "../lib/button-background-blur";
+
+    provideButtonBackgroundBlur(false);
     import {getMotionTotalDurationMs} from "../motion/presets/utils";
     import {mergeComponentPartProps, type ComponentPartsOf, useComponentPart} from "../logic/component-parts.svelte";
     import ComponentPartsBoundary from "../logic/ComponentPartsBoundary.svelte";

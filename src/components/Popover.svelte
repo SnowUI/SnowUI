@@ -47,6 +47,9 @@
     } from "../logic/popover.svelte";
     import { ContinuousHoverController } from "../logic/continuous-hover.svelte";
     import { CONTINUOUS_HOVER_MOTION_STYLE } from "../motion/presets/continuous-hover";
+    import { provideButtonBackgroundBlur } from "../lib/button-background-blur";
+
+    provideButtonBackgroundBlur(false);
 
     function portal(node: HTMLElement) {
         document.body.appendChild(node);

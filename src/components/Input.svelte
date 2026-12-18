@@ -1881,7 +1881,10 @@
         );
         min-width: min-content;
         gap: var(--snowui-input-gap-resolved);
-        padding: var(--snowui-input-padding-y) var(--snowui-input-padding-x);
+        padding: var(
+            --snowui-input-padding-override,
+            var(--snowui-input-padding-y) var(--snowui-input-padding-x)
+        );
         border-radius: var(
             --snowui-input-radius-override,
             var(--snowui-input-radius)

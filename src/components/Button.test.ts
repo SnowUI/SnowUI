@@ -66,11 +66,11 @@ export const examples = [
         code: `BTN-Content
 <Frame column class="gap-16">
     <Frame row class="gap-16">
-        <Button contentScaleOnHover><FourLeafClover />保存修改</Button>
-        <Button variant="filled" contentScaleOnHover><FourLeafClover />保存修改</Button>
-        <Button contentScaleOnHover={false}><FourLeafClover />仅背景放大</Button>
+        <Button scaleOnHover contentScaleOnHover><FourLeafClover />保存修改</Button>
+        <Button variant="filled" scaleOnHover contentScaleOnHover><FourLeafClover />保存修改</Button>
+        <Button scaleOnHover contentScaleOnHover={false}><FourLeafClover />仅背景放大</Button>
         <Button scaleOnHover={false} contentScaleOnHover><FourLeafClover />均不放大</Button>
-        <Button bare contentScaleOnHover><FourLeafClover />无外壳</Button>
+        <Button bare scaleOnHover contentScaleOnHover><FourLeafClover />无外壳</Button>
     </Frame>
 </Frame>`,
         expected: {
@@ -84,9 +84,9 @@ export const examples = [
         name: "BTN-Width：长按钮 hover 横向扩张上限",
         code: `BTN-Width
 <Frame column class="gap-16" style="width: 100%; max-width: 600px;">
-    <Button size="lg" variant="filled" style="width: max-content;">Log in</Button>
-    <Button size="lg" variant="filled" style="width: 100%;">Log in</Button>
-    <Button size="lg" variant="borderless" style="width: 100%;">Continue with email</Button>
+    <Button size="lg" variant="filled" scaleOnHover style="width: max-content;">Log in</Button>
+    <Button size="lg" variant="filled" scaleOnHover style="width: 100%;">Log in</Button>
+    <Button size="lg" variant="borderless" scaleOnHover style="width: 100%;">Continue with email</Button>
 </Frame>`,
         expected: {
             render: "普通 hug 按钮与满宽按钮对比。",
@@ -99,12 +99,12 @@ export const examples = [
         name: "BTN-Click: hover 配套点击缩回与恢复",
         code: `BTN-Click
 <Frame row class="gap-16">
-    <Button>Gray</Button>
-    <Button variant="filled">Filled</Button>
-    <Button variant="outline">Outline</Button>
-    <Button variant="borderless">Borderless</Button>
-    <Button scaleOnHover={false}>关闭 hover 与点击缩放</Button>
-    <Button toggle>Toggle</Button>
+    <Button scaleOnHover>Gray</Button>
+    <Button variant="filled" scaleOnHover>Filled</Button>
+    <Button variant="outline" scaleOnHover>Outline</Button>
+    <Button variant="borderless" scaleOnHover>Borderless</Button>
+    <Button>默认关闭 hover 与点击缩放</Button>
+    <Button toggle scaleOnHover>Toggle</Button>
 </Frame>`,
         expected: {
             render: "内置 hover 放大与点击缩回 / 恢复共用 scaleOnHover 开关；文字、图标整体跟随缩放，布局不变。",
@@ -122,13 +122,13 @@ export const examples = [
 <Button variant="outline">Outline</Button>
 <Button variant="borderless">Borderless</Button>
 <Button bare>Bare</Button>
-<Button scaleOnHover={false}>No scale</Button>
+<Button scaleOnHover>Scale on hover</Button>
 <Button bare iconOnly aria-label="减少"><Minus /></Button>`,
 
         expected: {
             render: "全部 variant 与 bare 保持各自原有背景、边框和前景色。",
             layout: "hover 缩放只影响绘制，Button 与自适应父容器的布局尺寸不变。",
-            interaction: "独立动作默认背景与内容整体放大，contentScaleOnHover=false 可只关闭内容缩放；scaleOnHover=false、disabled 与复合控件项不放大；Borderless 从隐藏的 0.84 背景显示并放大到 1.06，最终颜色保持 Light 4% / Dark 10%；bare 不出现背景或内置放大。",
+            interaction: "默认不开启 hover 放大，仅保留颜色反馈；显式 scaleOnHover={true} 时背景与内容整体放大，contentScaleOnHover=false 可只关闭内容缩放；disabled 与复合控件项不放大；开启 scaleOnHover 时 Borderless 从隐藏的 0.84 背景显示并放大到 1.06，最终颜色保持 Light 4% / Dark 10%；bare 不出现背景或内置放大。",
             performance: "基础背景层与 hover 颜色叠层只动画 transform / opacity，不逐帧重算 color-mix 背景，也不触发布局重排。",
             responsive: "背景按比例缩放，Button 根尺寸与父容器布局保持不变。",
             accessibility: "prefers-reduced-motion: reduce 下直接提交 scale(1.06) 和最终颜色，不执行 transform 或 opacity 过渡。",
@@ -239,7 +239,7 @@ export const examples = [
             render: "gray Button 保持半透明背景，并模糊按钮背后的渐变内容。",
             layout: "Button 使用 md 尺寸，外层仅提供便于观察模糊效果的背景。",
             interaction: "hover 与点击行为保持普通 gray Button 语义。",
-            performance: "仅在显式 backgroundBlur 时启用 backdrop-filter。",
+            performance: "仅在显式 backgroundBlur 或有效 provideButtonBackgroundBlur() 上下文下启用 backdrop-filter。",
             responsive: "按钮尺寸与模糊强度不随示例容器变化。",
         },
         logic: ["Style", "BackgroundBlur"],

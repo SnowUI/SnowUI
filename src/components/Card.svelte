@@ -16,6 +16,9 @@
     import Skeleton from "./Skeleton.svelte";
     import { useOverlayScrollbar } from "../lib/overlay-scrollbar.svelte";
     import { resizeManager } from "../logic/observer.svelte";
+    import { provideButtonBackgroundBlur } from "../lib/button-background-blur";
+
+    provideButtonBackgroundBlur(false);
 
     interface Props extends Omit<FrameProps, "children"> {
         row?: boolean;

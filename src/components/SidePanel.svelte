@@ -15,7 +15,10 @@
     import ComponentPartsBoundary from "../logic/ComponentPartsBoundary.svelte";
     import {ComponentIcon} from "../internal/component-icon/index";
     import type { SidePanelPlacement, SidePanelToolbarAction } from "../lib/side-panel";
+    import { provideButtonBackgroundBlur } from "../lib/button-background-blur";
     import Frame from "./Frame.svelte";
+
+    provideButtonBackgroundBlur(false);
 
     interface Props extends Omit<FrameProps, "children" | "width"> {
         open?: boolean;

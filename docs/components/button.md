@@ -4,7 +4,7 @@ Trigger actions or navigation with text, icons, loading, and disabled states, fr
 
 
 
-Package: `@snowui-design-system/components`. Import: `import { Button } from '@snowui-design-system/components';`. Source fingerprint: `0d15c2b02d46f5a62191af759eee974ebc7a6f60c22480b9415d752876b8a3fc`.
+Package: `@snowui-design-system/components`. Import: `import { Button } from '@snowui-design-system/components';`. Source fingerprint: `89d9017971a06d9a94986fc97775f8b6dbeecd92a2da8795be768bb69d6b0b14`.
 
 ## Usage choices
 
