@@ -1,0 +1,62 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import {fileURLToPath,pathToFileURL} from 'node:url';
+export const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+export function licenseVersionOf(base=root){
+ const version=fs.readFileSync(path.join(base,'LICENSE'),'utf8').match(/许可版本：v([\d.]+)/)?.[1];
+ if(!version)throw Error('完整 LICENSE 缺少版本');
+ return version;
+}
+export function sourceFiles(base=root){
+ const walk=dir=>fs.readdirSync(path.join(base,dir),{withFileTypes:true}).flatMap(e=>{
+  if(e.isSymbolicLink())throw Error('源码不可包含符号链接');
+  const p=dir+'/'+e.name;
+  if(e.isDirectory())return /\/(test|demo|playground)$/.test(p)?[]:walk(p);
+  return /\.(svelte|ts|js|mjs|css)$/.test(p)&&!p.includes('.test.')?[p]:[];
+ });return walk('src').sort();
+}
+// Minimal single-line machine-readable @license footer placed at EOF.
+export function sourceNotice(file,base=root){
+ const version=licenseVersionOf(base);
+ const relative=path.relative(path.dirname(file),'LICENSE').split(path.sep).join('/');
+ const spec=`@license SnowUI-Commercial-${version} https://snowui.dev/LICENSE (${relative}) — Proprietary, Copyright Byewind.`;
+ return file.endsWith('.svelte')?`<!--! ${spec} -->\n`:`/*! ${spec} */\n`;
+}
+export function stripNotices(text){
+ return text
+  .replace(/^(?:<!--|\/\*) SnowUI source notice[\s\S]*?(?:-->|\*\/)\r?\n/,'')
+  .replace(/^[ \t]*\/\/ SnowUI 许可入口：.*\r?\n/gm,'')
+  .replace(/(?:\r?\n)?(?:<!--!|\/\*!) @license SnowUI-Commercial-[^\r\n]*(?:-->|\*\/)\r?\n?$/,'\n');
+}
+export function withSourceNotice(text,file,base=root){
+ const clean=stripNotices(text);
+ const normalized=clean.length===0||clean.endsWith('\n')?clean:clean+'\n';
+ return normalized+sourceNotice(file,base);
+}
+export function checkNotices(base=root){
+ const missing=sourceFiles(base).filter(file=>!fs.readFileSync(path.join(base,file),'utf8').endsWith(sourceNotice(file,base)));
+ const keysPath=path.join(base,'src/keys.ts');
+ if(fs.existsSync(keysPath)){
+  const expected=`SNOWUI_LICENSE_SPEC = "SnowUI-Commercial-${licenseVersionOf(base)} https://snowui.dev/LICENSE"`;
+  if(!fs.readFileSync(keysPath,'utf8').includes(expected)&&!missing.includes('src/keys.ts'))missing.push('src/keys.ts');
+ }
+ return missing;
+}
+if(process.argv[1]&&fs.existsSync(process.argv[1])&&import.meta.url===pathToFileURL(fs.realpathSync(process.argv[1])).href){
+ const write=process.argv.slice(2).join(' ')==='--write';
+ if(process.argv.length>2&&!write&&process.argv[2]!=='--check')throw Error('仅支持 --write / --check');
+ if(write){
+  const keysPath=path.join(root,'src/keys.ts');
+  if(fs.existsSync(keysPath)){
+   const version=licenseVersionOf(root);
+   const keysText=fs.readFileSync(keysPath,'utf8').replace(/SNOWUI_LICENSE_SPEC = "SnowUI-Commercial-[\d.]+ https:\/\/snowui\.dev\/LICENSE"/,`SNOWUI_LICENSE_SPEC = "SnowUI-Commercial-${version} https://snowui.dev/LICENSE"`);
+   fs.writeFileSync(keysPath,keysText);
+  }
+  for(const file of sourceFiles()){
+   const full=path.join(root,file),text=fs.readFileSync(full,'utf8');
+   fs.writeFileSync(full,withSourceNotice(text,file));
+  }
+ }
+ const missing=checkNotices();if(missing.length){console.error('源码许可尾注或常量缺失／过期：\n'+missing.join('\n'));process.exitCode=1;}
+ else console.log(`源码许可尾注与常量通过；${sourceFiles().length} 文件（含主题权威源）。`);
+}

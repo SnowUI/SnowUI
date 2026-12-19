@@ -1,0 +1,1569 @@
+{
+  "schemaVersion": 1,
+  "package": "@snowui-design-system/components",
+  "license": "LICENSE",
+  "licensePolicy": {
+    "spdx": "LicenseRef-SnowUI-Commercial-2.4.0",
+    "licenseSha256": "11800a1dfd895284c4fc11cba0c46eb23fe800f70f4092e27326ba5c9c690e0a",
+    "openSource": false,
+    "model": "open-core",
+    "freeComponents": 50,
+    "proComponents": 37,
+    "freeScope": [
+      "49-core-components",
+      "unlimited-personal-and-commercial-projects",
+      "no-signup-required"
+    ],
+    "paidScope": [
+      "Pro-1-dev-unlimited-projects-full-source-and-figma",
+      "Team-5-devs-per-unit-unlimited-projects-full-source-and-figma"
+    ],
+    "licenseUrl": "https://snowui.dev/LICENSE",
+    "pricingUrl": "https://snowui.dev/pricing"
+  },
+  "delivery": {
+    "npmRuntime": [
+      "dist/client",
+      "dist/server",
+      "component-catalog.json",
+      "AGENTS.md",
+      "llms.txt",
+      "README.md",
+      "LICENSE",
+      "THIRD_PARTY_NOTICES.md"
+    ],
+    "paidSourceArchive": "https://snowui.dev/account",
+    "githubDocumentation": "https://github.com/SnowUI/SnowUI/blob/main/docs/README.md",
+    "onlineDocumentation": "https://snowui.dev/llms-en.txt",
+    "onlineDocumentationZh": "https://snowui.dev/llms.txt",
+    "mcpEndpoint": "https://snowui.dev/mcp",
+    "cliScript": "https://snowui.dev/snowui.mjs"
+  },
+  "generatedFrom": [
+    "src/index.ts",
+    "src/blocks/index.ts",
+    "config/component-tiers.json",
+    "docs/components/*.md",
+    "component-discovery.json"
+  ],
+  "components": [
+    {
+      "name": "Accordion",
+      "canonical": "Accordion",
+      "tier": "free",
+      "package": "@snowui-design-system/components",
+      "import": "import { Accordion } from '@snowui-design-system/components';",
+      "runtime": "free-download",
+      "sourceEntitlement": [
+        "Free",
+        "Pro",
+        "Team"
+      ],
+      "productionEntitlement": [
+        "Free",
+        "Pro",
+        "Team"
+      ],
+      "kind": "component",
+      "source": "src/components/Accordion.svelte",
+      "documentation": "docs/components/accordion.md",
+      "description": "Organize related content into expandable sections for FAQs, settings, and step-by-step explanations, with single or multiple sections open.",
+      "intents": [],
+      "aliases": [],
+      "whenToUse": null,
+      "avoidWhen": null,
+      "related": [],
+      "deprecated": false
+    },
+    {
+      "name": "AccordionItem",
+      "canonical": "AccordionItem",
+      "tier": "free",
+      "package": "@snowui-design-system/components",
+      "import": "import { AccordionItem } from '@snowui-design-system/components';",
+      "runtime": "free-download",
+      "sourceEntitlement": [
+        "Free",
+        "Pro",
+        "Team"
+      ],
+      "productionEntitlement": [
+        "Free",
+        "Pro",
+        "Team"
+      ],
+      "kind": "component",
+      "source": "src/components/AccordionItem.svelte",
+      "documentation": "docs/components/accordion-item.md",
+      "description": "Define one collapsible section within an Accordion, combining a heading and content under the parent expansion state.",
+      "intents": [],
+      "aliases": [],
+      "whenToUse": null,
+      "avoidWhen": null,
+      "related": [],
+      "deprecated": false
+    },
+    {
+      "name": "Avatar",
+      "canonical": "Avatar",
+      "tier": "free",
+      "package": "@snowui-design-system/components",
+      "import": "import { Avatar } from '@snowui-design-system/components';",
+      "runtime": "free-download",
+      "sourceEntitlement": [
+        "Free",
+        "Pro",
+        "Team"
+      ],
+      "productionEntitlement": [
+        "Free",
+        "Pro",
+        "Team"
+      ],
+      "kind": "component",
+      "source": "src/components/Avatar.svelte",
+      "documentation": "docs/components/avatar.md",
+      "description": "Display a person or team avatar with image, text, and gradient fallbacks for lists, comments, and member details.",
+      "intents": [],
+      "aliases": [],
+      "whenToUse": null,
+      "avoidWhen": null,
+      "related": [],
+      "deprecated": false
+    },
+    {
+      "name": "AvatarGroup",
+      "canonical": "AvatarGroup",
+      "tier": "free",
+      "package": "@snowui-design-system/components",
+      "import": "import { AvatarGroup } from '@snowui-design-system/components';",
+      "runtime": "free-download",
+      "sourceEntitlement": [
+        "Free",
+        "Pro",
+        "Team"
+      ],
+      "productionEntitlement": [
+        "Free",
+        "Pro",
+        "Team"
+      ],
+      "kind": "component",
+      "source": "src/components/AvatarGroup.svelte",
+      "documentation": "docs/components/avatar-group.md",
+      "description": "Arrange or stack multiple avatars and show the count of hidden members in team and collaborator lists.",
+      "intents": [],
+      "aliases": [],
+      "whenToUse": null,
+      "avoidWhen": null,
+      "related": [],
+      "deprecated": false
+    },
+    {
+      "name": "Badge",
+      "canonical": "Badge",
+      "tier": "free",
+      "package": "@snowui-design-system/components",
+      "import": "import { Badge } from '@snowui-design-system/components';",
+      "runtime": "free-download",
+      "sourceEntitlement": [
+        "Free",
+        "Pro",
+        "Team"
+      ],
+      "productionEntitlement": [
+        "Free",
+        "Pro",
+        "Team"
+      ],
+      "kind": "component",
+      "source": "src/components/Badge.svelte",
+      "documentation": "docs/components/badge.md",
+      "description": "Show unread counts and status with compact numbers, text, or dots alongside buttons, avatars, and navigation items.",
+      "intents": [],
+      "aliases": [],
+      "whenToUse": null,
+      "avoidWhen": null,
+      "related": [],
+      "deprecated": false
+    },
+    {
+      "name": "Breadcrumb",
+      "canonical": "Breadcrumb",
+      "tier": "free",
+      "package": "@snowui-design-system/components",
+      "import": "import { Breadcrumb } from '@snowui-design-system/components';",
+      "runtime": "free-download",
+      "sourceEntitlement": [
+        "Free",
+        "Pro",
+        "Team"
+      ],
+      "productionEntitlement": [
+        "Free",
+        "Pro",
+        "Team"
+      ],
+      "kind": "component",
+      "source": "src/components/Breadcrumb.svelte",
+      "documentation": "docs/components/breadcrumb.md",
+      "description": "Show the current page hierarchy and provide paths back to parent pages.",
+      "intents": [],
+      "aliases": [],
+      "whenToUse": null,
+      "avoidWhen": null,
+      "related": [],
+      "deprecated": false
+    },
+    {
+      "name": "Button",
+      "canonical": "Button",
+      "tier": "free",
+      "package": "@snowui-design-system/components",
+      "import": "import { Button } from '@snowui-design-system/components';",
+      "runtime": "free-download",
+      "sourceEntitlement": [
+        "Free",
+        "Pro",
+        "Team"
+      ],
+      "productionEntitlement": [
+        "Free",
+        "Pro",
+        "Team"
+      ],
+      "kind": "component",
+      "source": "src/components/Button.svelte",
+      "documentation": "docs/components/button.md",
+      "description": "Trigger actions or navigation with text, icons, loading, and disabled states, from primary actions to compact tools.",
+      "intents": [
+        "trigger action",
+        "default button",
+        "icon button",
+        "borderless button"
+      ],
+      "aliases": [
+        "button default style",
+        "icon-only button",
+        "bare button with hover",
+        "muted bare button"
+      ],
+      "whenToUse": "Trigger immediate actions; use bare with emphasis=\"muted\" when an unframed button needs opacity hover feedback.",
+      "avoidWhen": "Use Segmented for mutually exclusive parameter selection; use Tab to switch content panels.",
+      "related": [
+        "ButtonGroup",
+        "OverflowActions",
+        "SelectButton"
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "ButtonGroup",
+      "canonical": "ButtonGroup",
+      "tier": "free",
+      "package": "@snowui-design-system/components",
+      "import": "import { ButtonGroup } from '@snowui-design-system/components';",
+      "runtime": "free-download",
+      "sourceEntitlement": [
+        "Free",
+        "Pro",
+        "Team"
+      ],
+      "productionEntitlement": [
+        "Free",
+        "Pro",
+        "Team"
+      ],
+      "kind": "component",
+      "source": "src/components/ButtonGroup.svelte",
+      "documentation": "docs/components/button-group.md",
+      "description": "Combine related buttons into one action group, with optional dividers for split buttons and compact toolbars.",
+      "intents": [
+        "button group",
+        "adjacent action group"
+      ],
+      "aliases": [
+        "grouped buttons",
+        "buttons with dividers",
+        "split button"
+      ],
+      "whenToUse": null,
+      "avoidWhen": null,
+      "related": [
+        "Button",
+        "Separator"
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "Card",
+      "canonical": "Card",
+      "tier": "free",
+      "package": "@snowui-design-system/components",
+      "import": "import { Card } from '@snowui-design-system/components';",
+      "runtime": "free-download",
+      "sourceEntitlement": [
+        "Free",
+        "Pro",
+        "Team"
+      ],
+      "productionEntitlement": [
+        "Free",
+        "Pro",
+        "Team"
+      ],
+      "kind": "component",
+      "source": "src/components/Card.svelte",
+      "documentation": "docs/components/card.md",
+      "description": "Present related content on a consistent card surface with flexible text, media, actions, fixed items, and scrolling.",
+      "intents": [],
+      "aliases": [],
+      "whenToUse": null,
+      "avoidWhen": null,
+      "related": [],
+      "deprecated": false
+    },
+    {
+      "name": "Checkbox",
+      "canonical": "Checkbox",
+      "tier": "free",
+      "package": "@snowui-design-system/components",
+      "import": "import { Checkbox } from '@snowui-design-system/components';",
+      "runtime": "free-download",
+      "sourceEntitlement": [
+        "Free",
+        "Pro",
+        "Team"
+      ],
+      "productionEntitlement": [
+        "Free",
+        "Pro",
+        "Team"
+      ],
+      "kind": "component",
+      "source": "src/components/Checkbox.svelte",
+      "documentation": "docs/components/checkbox.md",
+      "description": "Select independent options with checked, unchecked, and indeterminate states in forms or bulk selection.",
+      "intents": [],
+      "aliases": [],
+      "whenToUse": null,
+      "avoidWhen": null,
+      "related": [],
+      "deprecated": false
+    },
+    {
+      "name": "Chip",
+      "canonical": "Chip",
+      "tier": "free",
+      "package": "@snowui-design-system/components",
+      "import": "import { Chip } from '@snowui-design-system/components';",
+      "runtime": "free-download",
+      "sourceEntitlement": [
+        "Free",
+        "Pro",
+        "Team"
+      ],
+      "productionEntitlement": [
+        "Free",
+        "Pro",
+        "Team"
+      ],
+      "kind": "component",
+      "source": "src/components/Chip.svelte",
+      "documentation": "docs/components/chip.md",
+      "description": "Display a category, status, or short detail as a compact inline label alongside text, icons, and lists.",
+      "intents": [],
+      "aliases": [],
+      "whenToUse": null,
+      "avoidWhen": null,
+      "related": [],
+      "deprecated": false
+    },
+    {
+      "name": "ColorSchemeButton",
+      "canonical": "ColorSchemeButton",
+      "tier": "free",
+      "package": "@snowui-design-system/components",
+      "import": "import { ColorSchemeButton } from '@snowui-design-system/components';",
+      "runtime": "free-download",
+      "sourceEntitlement": [
+        "Free",
+        "Pro",
+        "Team"
+      ],
+      "productionEntitlement": [
+        "Free",
+        "Pro",
+        "Team"
+      ],
+      "kind": "component",
+      "source": "src/components/ColorSchemeButton.svelte",
+      "documentation": "docs/components/color-scheme-button.md",
+      "description": "Switch between light and dark themes with an icon that reflects the current scheme.",
+      "intents": [
+        "light dark mode toggle",
+        "color scheme switch"
+      ],
+      "aliases": [
+        "theme toggle button",
+        "dark mode button",
+        "ThemeButton"
+      ],
+      "whenToUse": null,
+      "avoidWhen": null,
+      "related": [
+        "Button",
+        "StyleButton"
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "CopyButton",
+      "canonical": "CopyButton",
+      "tier": "free",
+      "package": "@snowui-design-system/components",
+      "import": "import { CopyButton } from '@snowui-design-system/components';",
+      "runtime": "free-download",
+      "sourceEntitlement": [
+        "Free",
+        "Pro",
+        "Team"
+      ],
+      "productionEntitlement": [
+        "Free",
+        "Pro",
+        "Team"
+      ],
+      "kind": "component",
+      "source": "src/components/CopyButton.svelte",
+      "documentation": "docs/components/copy-button.md",
+      "description": "Copy text or code to the clipboard and briefly confirm success, useful for links, identifiers, and install commands.",
+      "intents": [
+        "copy content",
+        "copy code"
+      ],
+      "aliases": [
+        "copy button",
+        "copy to clipboard button"
+      ],
+      "whenToUse": null,
+      "avoidWhen": null,
+      "related": [
+        "Button",
+        "CodeBlock"
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "CopyLink",
+      "canonical": "CopyLink",
+      "tier": "free",
+      "package": "@snowui-design-system/components",
+      "import": "import { CopyLink } from '@snowui-design-system/components';",
+      "runtime": "free-download",
+      "sourceEntitlement": [
+        "Free",
+        "Pro",
+        "Team"
+      ],
+      "productionEntitlement": [
+        "Free",
+        "Pro",
+        "Team"
+      ],
+      "kind": "component",
+      "source": "src/components/CopyLink.svelte",
+      "documentation": "docs/components/copy-link.md",
+      "description": "Show a link that opens from its text and copies its address from the rest of the control.",
+      "intents": [
+        "display and copy link URL"
+      ],
+      "aliases": [
+        "link copy field",
+        "copyable URL",
+        "share link control"
+      ],
+      "whenToUse": null,
+      "avoidWhen": null,
+      "related": [
+        "Link",
+        "CopyButton",
+        "Input"
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "Dialog",
+      "canonical": "Dialog",
+      "tier": "free",
+      "package": "@snowui-design-system/components",
+      "import": "import { Dialog } from '@snowui-design-system/components';",
+      "runtime": "free-download",
+      "sourceEntitlement": [
+        "Free",
+        "Pro",
+        "Team"
+      ],
+      "productionEntitlement": [
+        "Free",
+        "Pro",
+        "Team"
+      ],
+      "kind": "component",
+      "source": "src/components/Dialog.svelte",
+      "documentation": "docs/components/dialog.md",
+      "description": "Present focused content or actions in a modal with a backdrop, focus management, and background scroll lock.",
+      "intents": [],
+      "aliases": [],
+      "whenToUse": null,
+      "avoidWhen": null,
+      "related": [],
+      "deprecated": false
+    },
+    {
+      "name": "ExpandButton",
+      "canonical": "ExpandButton",
+      "tier": "free",
+      "package": "@snowui-design-system/components",
+      "import": "import { ExpandButton } from '@snowui-design-system/components';",
+      "runtime": "free-download",
+      "sourceEntitlement": [
+        "Free",
+        "Pro",
+        "Team"
+      ],
+      "productionEntitlement": [
+        "Free",
+        "Pro",
+        "Team"
+      ],
+      "kind": "component",
+      "source": "src/components/ExpandButton.svelte",
+      "documentation": "docs/components/expand-button.md",
+      "description": "Switch between expanded and collapsed states with consistent button feedback.",
+      "intents": [
+        "expand content",
+        "fullscreen preview"
+      ],
+      "aliases": [
+        "expand toggle button",
+        "fullscreen button"
+      ],
+      "whenToUse": null,
+      "avoidWhen": null,
+      "related": [
+        "Button",
+        "CodeBlock"
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "Field",
+      "canonical": "Field",
+      "tier": "free",
+      "package": "@snowui-design-system/components",
+      "import": "import { Field } from '@snowui-design-system/components';",
+      "runtime": "free-download",
+      "sourceEntitlement": [
+        "Free",
+        "Pro",
+        "Team"
+      ],
+      "productionEntitlement": [
+        "Free",
+        "Pro",
+        "Team"
+      ],
+      "kind": "component",
+      "source": "src/components/Field.svelte",
+      "documentation": "docs/components/field.md",
+      "description": "Combine an input, label, icon, and validation feedback into a consistent form field.",
+      "intents": [
+        "form field composition",
+        "label helper and validation error"
+      ],
+      "aliases": [
+        "form item",
+        "labeled input field"
+      ],
+      "whenToUse": null,
+      "avoidWhen": null,
+      "related": [
+        "Input",
+        "Textarea",
+        "Select"
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "Frame",
+      "canonical": "Frame",
+      "tier": "free",
+      "package": "@snowui-design-system/components",
+      "import": "import { Frame } from '@snowui-design-system/components';",
+      "runtime": "free-download",
+      "sourceEntitlement": [
+        "Free",
+        "Pro",
+        "Team"
+      ],
+      "productionEntitlement": [
+        "Free",
+        "Pro",
+        "Team"
+      ],
+      "kind": "component",
+      "source": "src/components/Frame.svelte",
+      "documentation": "docs/components/frame.md",
+      "description": "Coordinate layout, state, loading, and motion across components through explicit configuration.",
+      "intents": [],
+      "aliases": [],
+      "whenToUse": null,
+      "avoidWhen": null,
+      "related": [],
+      "deprecated": false
+    },
+    {
+      "name": "Gradient",
+      "canonical": "Gradient",
+      "tier": "free",
+      "package": "@snowui-design-system/components",
+      "import": "import { Gradient } from '@snowui-design-system/components';",
+      "runtime": "free-download",
+      "sourceEntitlement": [
+        "Free",
+        "Pro",
+        "Team"
+      ],
+      "productionEntitlement": [
+        "Free",
+        "Pro",
+        "Team"
+      ],
+      "kind": "component",
+      "source": "src/components/Gradient.svelte",
+      "documentation": "docs/components/gradient.md",
+      "description": "Add soft layered gradients to backgrounds or placeholders with six palettes and scalable shape effects.",
+      "intents": [],
+      "aliases": [],
+      "whenToUse": null,
+      "avoidWhen": null,
+      "related": [],
+      "deprecated": false
+    },
+    {
+      "name": "Icon",
+      "canonical": "Icon",
+      "tier": "free",
+      "package": "@snowui-design-system/components",
+      "import": "import { Icon } from '@snowui-design-system/components';",
+      "runtime": "free-download",
+      "sourceEntitlement": [
+        "Free",
+        "Pro",
+        "Team"
+      ],
+      "productionEntitlement": [
+        "Free",
+        "Pro",
+        "Team"
+      ],
+      "kind": "component",
+      "source": "src/components/Icon.svelte",
+      "documentation": "docs/components/icon.md",
+      "description": "Display SVG icons with consistent sizing and color in buttons, navigation, and content.",
+      "intents": [],
+      "aliases": [],
+      "whenToUse": null,
+      "avoidWhen": null,
+      "related": [],
+      "deprecated": false
+    },
+    {
+      "name": "IconProvider",
+      "canonical": "IconProvider",
+      "tier": "free",
+      "package": "@snowui-design-system/components",
+      "import": "import { IconProvider } from '@snowui-design-system/components';",
+      "runtime": "free-download",
+      "sourceEntitlement": [
+        "Free",
+        "Pro",
+        "Team"
+      ],
+      "productionEntitlement": [
+        "Free",
+        "Pro",
+        "Team"
+      ],
+      "kind": "component",
+      "source": "src/components/IconProvider.svelte",
+      "documentation": "docs/components/icon-provider.md",
+      "description": "Replace SnowUI functional icons for an application or subtree while retaining defaults for unconfigured icons.",
+      "intents": [],
+      "aliases": [],
+      "whenToUse": null,
+      "avoidWhen": null,
+      "related": [],
+      "deprecated": false
+    },
+    {
+      "name": "Image",
+      "canonical": "Image",
+      "tier": "free",
+      "package": "@snowui-design-system/components",
+      "import": "import { Image } from '@snowui-design-system/components';",
+      "runtime": "free-download",
+      "sourceEntitlement": [
+        "Free",
+        "Pro",
+        "Team"
+      ],
+      "productionEntitlement": [
+        "Free",
+        "Pro",
+        "Team"
+      ],
+      "kind": "component",
+      "source": "src/components/Image.svelte",
+      "documentation": "docs/components/image.md",
+      "description": "Display images and placeholders with badges, actions, and preview entry points.",
+      "intents": [],
+      "aliases": [],
+      "whenToUse": null,
+      "avoidWhen": null,
+      "related": [],
+      "deprecated": false
+    },
+    {
+      "name": "Indicator",
+      "canonical": "Indicator",
+      "tier": "free",
+      "package": "@snowui-design-system/components",
+      "import": "import { Indicator } from '@snowui-design-system/components';",
+      "runtime": "free-download",
+      "sourceEntitlement": [
+        "Free",
+        "Pro",
+        "Team"
+      ],
+      "productionEntitlement": [
+        "Free",
+        "Pro",
+        "Team"
+      ],
+      "kind": "component",
+      "source": "src/components/Indicator.svelte",
+      "documentation": "docs/components/indicator.md",
+      "description": "Provide a draggable resize handle for panels and content areas, with mouse and keyboard support.",
+      "intents": [],
+      "aliases": [],
+      "whenToUse": null,
+      "avoidWhen": null,
+      "related": [],
+      "deprecated": false
+    },
+    {
+      "name": "Input",
+      "canonical": "Input",
+      "tier": "free",
+      "package": "@snowui-design-system/components",
+      "import": "import { Input } from '@snowui-design-system/components';",
+      "runtime": "free-download",
+      "sourceEntitlement": [
+        "Free",
+        "Pro",
+        "Team"
+      ],
+      "productionEntitlement": [
+        "Free",
+        "Pro",
+        "Team"
+      ],
+      "kind": "component",
+      "source": "src/components/Input.svelte",
+      "documentation": "docs/components/input.md",
+      "description": "Provide single-line input for text, search, passwords, numbers, dates, times, and colors, with field feedback.",
+      "intents": [],
+      "aliases": [],
+      "whenToUse": null,
+      "avoidWhen": null,
+      "related": [],
+      "deprecated": false
+    },
+    {
+      "name": "Kbd",
+      "canonical": "Kbd",
+      "tier": "free",
+      "package": "@snowui-design-system/components",
+      "import": "import { Kbd } from '@snowui-design-system/components';",
+      "runtime": "free-download",
+      "sourceEntitlement": [
+        "Free",
+        "Pro",
+        "Team"
+      ],
+      "productionEntitlement": [
+        "Free",
+        "Pro",
+        "Team"
+      ],
+      "kind": "component",
+      "source": "src/components/Kbd.svelte",
+      "documentation": "docs/components/kbd.md",
+      "description": "Display shortcuts or keyboard hints as compact keycaps.",
+      "intents": [],
+      "aliases": [],
+      "whenToUse": null,
+      "avoidWhen": null,
+      "related": [],
+      "deprecated": false
+    },
+    {
+      "name": "Link",
+      "canonical": "Link",
+      "tier": "free",
+      "package": "@snowui-design-system/components",
+      "import": "import { Link } from '@snowui-design-system/components';",
+      "runtime": "free-download",
+      "sourceEntitlement": [
+        "Free",
+        "Pro",
+        "Team"
+      ],
+      "productionEntitlement": [
+        "Free",
+        "Pro",
+        "Team"
+      ],
+      "kind": "component",
+      "source": "src/components/Link.svelte",
+      "documentation": "docs/components/link.md",
+      "description": "Provide clear text links in content, descriptions, and navigation, with optional directional indicators.",
+      "intents": [],
+      "aliases": [],
+      "whenToUse": null,
+      "avoidWhen": null,
+      "related": [],
+      "deprecated": false
+    },
+    {
+      "name": "Listbox",
+      "canonical": "Listbox",
+      "tier": "free",
+      "package": "@snowui-design-system/components",
+      "import": "import { Listbox } from '@snowui-design-system/components';",
+      "runtime": "free-download",
+      "sourceEntitlement": [
+        "Free",
+        "Pro",
+        "Team"
+      ],
+      "productionEntitlement": [
+        "Free",
+        "Pro",
+        "Team"
+      ],
+      "kind": "component",
+      "source": "src/components/Listbox.svelte",
+      "documentation": "docs/components/listbox.md",
+      "description": "Present selectable options in a popup with search filtering and keyboard support, including Select panels.",
+      "intents": [],
+      "aliases": [],
+      "whenToUse": null,
+      "avoidWhen": null,
+      "related": [],
+      "deprecated": false
+    },
+    {
+      "name": "LocaleProvider",
+      "canonical": "LocaleProvider",
+      "tier": "free",
+      "package": "@snowui-design-system/components",
+      "import": "import { LocaleProvider } from '@snowui-design-system/components';",
+      "runtime": "free-download",
+      "sourceEntitlement": [
+        "Free",
+        "Pro",
+        "Team"
+      ],
+      "productionEntitlement": [
+        "Free",
+        "Pro",
+        "Team"
+      ],
+      "kind": "component",
+      "source": "src/components/LocaleProvider.svelte",
+      "documentation": "docs/components/locale-provider.md",
+      "description": "Set the language of built-in SnowUI interface messages for an application or subtree, with custom overrides.",
+      "intents": [],
+      "aliases": [],
+      "whenToUse": null,
+      "avoidWhen": null,
+      "related": [],
+      "deprecated": false
+    },
+    {
+      "name": "MenuItem",
+      "canonical": "MenuItem",
+      "tier": "free",
+      "package": "@snowui-design-system/components",
+      "import": "import { MenuItem } from '@snowui-design-system/components';",
+      "runtime": "free-download",
+      "sourceEntitlement": [
+        "Free",
+        "Pro",
+        "Team"
+      ],
+      "productionEntitlement": [
+        "Free",
+        "Pro",
+        "Team"
+      ],
+      "kind": "component",
+      "source": "src/components/MenuItem.svelte",
+      "documentation": "docs/components/menu-item.md",
+      "description": "Present an option in a list or quick-action menu with icon, selected, and disabled states.",
+      "intents": [],
+      "aliases": [],
+      "whenToUse": null,
+      "avoidWhen": null,
+      "related": [],
+      "deprecated": false
+    },
+    {
+      "name": "Popover",
+      "canonical": "Popover",
+      "tier": "free",
+      "package": "@snowui-design-system/components",
+      "import": "import { Popover } from '@snowui-design-system/components';",
+      "runtime": "free-download",
+      "sourceEntitlement": [
+        "Free",
+        "Pro",
+        "Team"
+      ],
+      "productionEntitlement": [
+        "Free",
+        "Pro",
+        "Team"
+      ],
+      "kind": "component",
+      "source": "src/components/Popover.svelte",
+      "documentation": "docs/components/popover.md",
+      "description": "Show supplementary content or actions near a trigger with size and trigger options.",
+      "intents": [],
+      "aliases": [],
+      "whenToUse": null,
+      "avoidWhen": null,
+      "related": [],
+      "deprecated": false
+    },
+    {
+      "name": "Progress",
+      "canonical": "Progress",
+      "tier": "free",
+      "package": "@snowui-design-system/components",
+      "import": "import { Progress } from '@snowui-design-system/components';",
+      "runtime": "free-download",
+      "sourceEntitlement": [
+        "Free",
+        "Pro",
+        "Team"
+      ],
+      "productionEntitlement": [
+        "Free",
+        "Pro",
+        "Team"
+      ],
+      "kind": "component",
+      "source": "src/components/Progress.svelte",
+      "documentation": "docs/components/progress.md",
+      "description": "Show determinate or indeterminate progress with a bar or circle for uploads, processing, and loading.",
+      "intents": [],
+      "aliases": [],
+      "whenToUse": null,
+      "avoidWhen": null,
+      "related": [],
+      "deprecated": false
+    },
+    {
+      "name": "Radio",
+      "canonical": "Radio",
+      "tier": "free",
+      "package": "@snowui-design-system/components",
+      "import": "import { Radio } from '@snowui-design-system/components';",
+      "runtime": "free-download",
+      "sourceEntitlement": [
+        "Free",
+        "Pro",
+        "Team"
+      ],
+      "productionEntitlement": [
+        "Free",
+        "Pro",
+        "Team"
+      ],
+      "kind": "component",
+      "source": "src/components/Radio.svelte",
+      "documentation": "docs/components/radio.md",
+      "description": "Choose one option from a mutually exclusive group when all choices should remain visible.",
+      "intents": [],
+      "aliases": [],
+      "whenToUse": null,
+      "avoidWhen": null,
+      "related": [],
+      "deprecated": false
+    },
+    {
+      "name": "ScrollArea",
+      "canonical": "ScrollArea",
+      "tier": "free",
+      "package": "@snowui-design-system/components",
+      "import": "import { ScrollArea } from '@snowui-design-system/components';",
+      "runtime": "free-download",
+      "sourceEntitlement": [
+        "Free",
+        "Pro",
+        "Team"
+      ],
+      "productionEntitlement": [
+        "Free",
+        "Pro",
+        "Team"
+      ],
+      "kind": "component",
+      "source": "src/components/ScrollArea.svelte",
+      "documentation": "docs/components/scroll-area.md",
+      "description": "Provide scrollable content with a consistent scrollbar for long lists, panels, and constrained spaces.",
+      "intents": [],
+      "aliases": [],
+      "whenToUse": null,
+      "avoidWhen": null,
+      "related": [],
+      "deprecated": false
+    },
+    {
+      "name": "Segmented",
+      "canonical": "Segmented",
+      "tier": "free",
+      "package": "@snowui-design-system/components",
+      "import": "import { Segmented } from '@snowui-design-system/components';",
+      "runtime": "free-download",
+      "sourceEntitlement": [
+        "Free",
+        "Pro",
+        "Team"
+      ],
+      "productionEntitlement": [
+        "Free",
+        "Pro",
+        "Team"
+      ],
+      "kind": "component",
+      "source": "src/components/Segmented.svelte",
+      "documentation": "docs/components/segmented.md",
+      "description": "Switch quickly among a small set of exclusive filters or parameters, with keyboard and form support.",
+      "intents": [
+        "mutually exclusive parameter switch",
+        "single-select filter",
+        "responsive breakpoint selector"
+      ],
+      "aliases": [
+        "segmented control",
+        "Mobile Tablet Desktop switch",
+        "option pill switch"
+      ],
+      "whenToUse": "Select one option among mutually exclusive parameters or filters using radiogroup semantics.",
+      "avoidWhen": "Use Tab when switching between distinct content panels.",
+      "related": [
+        "Tab",
+        "Button"
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "Select",
+      "canonical": "Select",
+      "tier": "free",
+      "package": "@snowui-design-system/components",
+      "import": "import { Select } from '@snowui-design-system/components';",
+      "runtime": "free-download",
+      "sourceEntitlement": [
+        "Free",
+        "Pro",
+        "Team"
+      ],
+      "productionEntitlement": [
+        "Free",
+        "Pro",
+        "Team"
+      ],
+      "kind": "component",
+      "source": "src/components/Select.svelte",
+      "documentation": "docs/components/select.md",
+      "description": "Choose from a dropdown built from data or custom options, with search and keyboard support.",
+      "intents": [],
+      "aliases": [],
+      "whenToUse": null,
+      "avoidWhen": null,
+      "related": [],
+      "deprecated": false
+    },
+    {
+      "name": "SelectButton",
+      "canonical": "SelectButton",
+      "tier": "free",
+      "package": "@snowui-design-system/components",
+      "import": "import { SelectButton } from '@snowui-design-system/components';",
+      "runtime": "free-download",
+      "sourceEntitlement": [
+        "Free",
+        "Pro",
+        "Team"
+      ],
+      "productionEntitlement": [
+        "Free",
+        "Pro",
+        "Team"
+      ],
+      "kind": "component",
+      "source": "src/components/SelectButton.svelte",
+      "documentation": "docs/components/select-button.md",
+      "description": "Choose one dropdown option from a button, suited to toolbars and compact filters.",
+      "intents": [
+        "button dropdown menu",
+        "button command menu"
+      ],
+      "aliases": [
+        "dropdown button",
+        "menu button"
+      ],
+      "whenToUse": null,
+      "avoidWhen": null,
+      "related": [
+        "Button",
+        "Listbox",
+        "MenuItem"
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "Separator",
+      "canonical": "Separator",
+      "tier": "free",
+      "package": "@snowui-design-system/components",
+      "import": "import { Separator } from '@snowui-design-system/components';",
+      "runtime": "free-download",
+      "sourceEntitlement": [
+        "Free",
+        "Pro",
+        "Team"
+      ],
+      "productionEntitlement": [
+        "Free",
+        "Pro",
+        "Team"
+      ],
+      "kind": "component",
+      "source": "src/components/Separator.svelte",
+      "documentation": "docs/components/separator.md",
+      "description": "Separate content and actions horizontally or vertically to clarify information hierarchy.",
+      "intents": [
+        "section divider",
+        "horizontal divider",
+        "vertical divider"
+      ],
+      "aliases": [
+        "divider line",
+        "vertical rule",
+        "horizontal rule"
+      ],
+      "whenToUse": null,
+      "avoidWhen": "Do not use Separator for chart axis lines, grid lines, or breadcrumb paths.",
+      "related": [],
+      "deprecated": false
+    },
+    {
+      "name": "Skeleton",
+      "canonical": "Skeleton",
+      "tier": "free",
+      "package": "@snowui-design-system/components",
+      "import": "import { Skeleton } from '@snowui-design-system/components';",
+      "runtime": "free-download",
+      "sourceEntitlement": [
+        "Free",
+        "Pro",
+        "Team"
+      ],
+      "productionEntitlement": [
+        "Free",
+        "Pro",
+        "Team"
+      ],
+      "kind": "component",
+      "source": "src/components/Skeleton.svelte",
+      "documentation": "docs/components/skeleton.md",
+      "description": "Show a placeholder outline while content loads, previewing structure and keeping layout stable.",
+      "intents": [],
+      "aliases": [],
+      "whenToUse": null,
+      "avoidWhen": null,
+      "related": [],
+      "deprecated": false
+    },
+    {
+      "name": "SnowUILogo",
+      "canonical": "SnowUILogo",
+      "tier": "free",
+      "package": "@snowui-design-system/components",
+      "import": "import { SnowUILogo } from '@snowui-design-system/components';",
+      "runtime": "free-download",
+      "sourceEntitlement": [
+        "Free",
+        "Pro",
+        "Team"
+      ],
+      "productionEntitlement": [
+        "Free",
+        "Pro",
+        "Team"
+      ],
+      "kind": "component",
+      "source": "src/components/SnowUILogo.svelte",
+      "documentation": "docs/components/snow-ui-logo.md",
+      "description": "Display the SnowUI icon, wordmark, or combined mark in horizontal or vertical layouts.",
+      "intents": [],
+      "aliases": [],
+      "whenToUse": null,
+      "avoidWhen": null,
+      "related": [],
+      "deprecated": false
+    },
+    {
+      "name": "Spinner",
+      "canonical": "Spinner",
+      "tier": "free",
+      "package": "@snowui-design-system/components",
+      "import": "import { Spinner } from '@snowui-design-system/components';",
+      "runtime": "free-download",
+      "sourceEntitlement": [
+        "Free",
+        "Pro",
+        "Team"
+      ],
+      "productionEntitlement": [
+        "Free",
+        "Pro",
+        "Team"
+      ],
+      "kind": "component",
+      "source": "src/components/Spinner.svelte",
+      "documentation": "docs/components/spinner.md",
+      "description": "Indicate ongoing loading with a rotating ring, spokes, or capsule shape.",
+      "intents": [],
+      "aliases": [],
+      "whenToUse": null,
+      "avoidWhen": null,
+      "related": [],
+      "deprecated": false
+    },
+    {
+      "name": "StyleButton",
+      "canonical": "StyleButton",
+      "tier": "free",
+      "package": "@snowui-design-system/components",
+      "import": "import { StyleButton } from '@snowui-design-system/components';",
+      "runtime": "free-download",
+      "sourceEntitlement": [
+        "Free",
+        "Pro",
+        "Team"
+      ],
+      "productionEntitlement": [
+        "Free",
+        "Pro",
+        "Team"
+      ],
+      "kind": "component",
+      "source": "src/components/StyleButton.svelte",
+      "documentation": "docs/components/style-button.md",
+      "description": "Switch between SnowUI and Apple visual styles.",
+      "intents": [],
+      "aliases": [],
+      "whenToUse": null,
+      "avoidWhen": null,
+      "related": [],
+      "deprecated": false
+    },
+    {
+      "name": "Switch",
+      "canonical": "Switch",
+      "tier": "free",
+      "package": "@snowui-design-system/components",
+      "import": "import { Switch } from '@snowui-design-system/components';",
+      "runtime": "free-download",
+      "sourceEntitlement": [
+        "Free",
+        "Pro",
+        "Team"
+      ],
+      "productionEntitlement": [
+        "Free",
+        "Pro",
+        "Team"
+      ],
+      "kind": "component",
+      "source": "src/components/Switch.svelte",
+      "documentation": "docs/components/switch.md",
+      "description": "Toggle a setting or feature that takes effect immediately.",
+      "intents": [],
+      "aliases": [],
+      "whenToUse": null,
+      "avoidWhen": null,
+      "related": [],
+      "deprecated": false
+    },
+    {
+      "name": "Tab",
+      "canonical": "Tab",
+      "tier": "free",
+      "package": "@snowui-design-system/components",
+      "import": "import { Tab } from '@snowui-design-system/components';",
+      "runtime": "free-download",
+      "sourceEntitlement": [
+        "Free",
+        "Pro",
+        "Team"
+      ],
+      "productionEntitlement": [
+        "Free",
+        "Pro",
+        "Team"
+      ],
+      "kind": "component",
+      "source": "src/components/Tab.svelte",
+      "documentation": "docs/components/tab.md",
+      "description": "Switch between views or content panels, with generated or custom tabs and keyboard navigation.",
+      "intents": [
+        "content panel switch",
+        "view switcher"
+      ],
+      "aliases": [
+        "tabs",
+        "Preview Code switch",
+        "tab bar"
+      ],
+      "whenToUse": "Switch between distinct content panels or views.",
+      "avoidWhen": "Use Segmented when changing a parameter or filter without switching panels.",
+      "related": [
+        "Segmented",
+        "Button"
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "Tag",
+      "canonical": "Tag",
+      "tier": "free",
+      "package": "@snowui-design-system/components",
+      "import": "import { Tag } from '@snowui-design-system/components';",
+      "runtime": "free-download",
+      "sourceEntitlement": [
+        "Free",
+        "Pro",
+        "Team"
+      ],
+      "productionEntitlement": [
+        "Free",
+        "Pro",
+        "Team"
+      ],
+      "kind": "component",
+      "source": "src/components/Tag.svelte",
+      "documentation": "docs/components/tag.md",
+      "description": "Use an interactive label for markers, filters, or path segments.",
+      "intents": [],
+      "aliases": [],
+      "whenToUse": null,
+      "avoidWhen": null,
+      "related": [],
+      "deprecated": false
+    },
+    {
+      "name": "Text",
+      "canonical": "Text",
+      "tier": "free",
+      "package": "@snowui-design-system/components",
+      "import": "import { Text } from '@snowui-design-system/components';",
+      "runtime": "free-download",
+      "sourceEntitlement": [
+        "Free",
+        "Pro",
+        "Team"
+      ],
+      "productionEntitlement": [
+        "Free",
+        "Pro",
+        "Team"
+      ],
+      "kind": "component",
+      "source": "src/components/Text.svelte",
+      "documentation": "docs/components/text.md",
+      "description": "Render text with typography and truncation options for content, labels, and constrained areas.",
+      "intents": [],
+      "aliases": [],
+      "whenToUse": null,
+      "avoidWhen": null,
+      "related": [],
+      "deprecated": false
+    },
+    {
+      "name": "Textarea",
+      "canonical": "Textarea",
+      "tier": "free",
+      "package": "@snowui-design-system/components",
+      "import": "import { Textarea } from '@snowui-design-system/components';",
+      "runtime": "free-download",
+      "sourceEntitlement": [
+        "Free",
+        "Pro",
+        "Team"
+      ],
+      "productionEntitlement": [
+        "Free",
+        "Pro",
+        "Team"
+      ],
+      "kind": "component",
+      "source": "src/components/Textarea.svelte",
+      "documentation": "docs/components/textarea.md",
+      "description": "Enter multi-line descriptions, notes, or longer content with native form attributes and field feedback.",
+      "intents": [],
+      "aliases": [],
+      "whenToUse": null,
+      "avoidWhen": null,
+      "related": [],
+      "deprecated": false
+    },
+    {
+      "name": "ThemeButton",
+      "canonical": "ColorSchemeButton",
+      "tier": "free",
+      "package": "@snowui-design-system/components",
+      "import": "import { ThemeButton } from '@snowui-design-system/components';",
+      "runtime": "free-download",
+      "sourceEntitlement": [
+        "Free",
+        "Pro",
+        "Team"
+      ],
+      "productionEntitlement": [
+        "Free",
+        "Pro",
+        "Team"
+      ],
+      "kind": "component",
+      "source": "src/components/ColorSchemeButton.svelte",
+      "documentation": "docs/components/color-scheme-button.md",
+      "description": "Switch between light and dark themes with an icon that reflects the current scheme.",
+      "intents": [
+        "legacy theme toggle"
+      ],
+      "aliases": [
+        "legacy theme button"
+      ],
+      "whenToUse": null,
+      "avoidWhen": null,
+      "related": [
+        "Button",
+        "StyleButton"
+      ],
+      "deprecated": true
+    },
+    {
+      "name": "Toast",
+      "canonical": "Toast",
+      "tier": "free",
+      "package": "@snowui-design-system/components",
+      "import": "import { Toast } from '@snowui-design-system/components';",
+      "runtime": "free-download",
+      "sourceEntitlement": [
+        "Free",
+        "Pro",
+        "Team"
+      ],
+      "productionEntitlement": [
+        "Free",
+        "Pro",
+        "Team"
+      ],
+      "kind": "component",
+      "source": "src/components/Toast.svelte",
+      "documentation": "docs/components/toast.md",
+      "description": "Show brief feedback for results or status changes, with icons, actions, and rich content.",
+      "intents": [],
+      "aliases": [],
+      "whenToUse": null,
+      "avoidWhen": null,
+      "related": [],
+      "deprecated": false
+    },
+    {
+      "name": "Toaster",
+      "canonical": "Toaster",
+      "tier": "free",
+      "package": "@snowui-design-system/components",
+      "import": "import { Toaster } from '@snowui-design-system/components';",
+      "runtime": "free-download",
+      "sourceEntitlement": [
+        "Free",
+        "Pro",
+        "Team"
+      ],
+      "productionEntitlement": [
+        "Free",
+        "Pro",
+        "Team"
+      ],
+      "kind": "component",
+      "source": "src/components/Toaster.svelte",
+      "documentation": "docs/components/toaster.md",
+      "description": "Display global toast() notifications in six positions with stacking motion and a visible-item limit.",
+      "intents": [],
+      "aliases": [],
+      "whenToUse": null,
+      "avoidWhen": null,
+      "related": [],
+      "deprecated": false
+    },
+    {
+      "name": "Tooltip",
+      "canonical": "Tooltip",
+      "tier": "free",
+      "package": "@snowui-design-system/components",
+      "import": "import { Tooltip } from '@snowui-design-system/components';",
+      "runtime": "free-download",
+      "sourceEntitlement": [
+        "Free",
+        "Pro",
+        "Team"
+      ],
+      "productionEntitlement": [
+        "Free",
+        "Pro",
+        "Team"
+      ],
+      "kind": "component",
+      "source": "src/components/Tooltip.svelte",
+      "documentation": "docs/components/tooltip.md",
+      "description": "Show a short explanation on hover with collision handling and smooth switching.",
+      "intents": [],
+      "aliases": [],
+      "whenToUse": null,
+      "avoidWhen": null,
+      "related": [],
+      "deprecated": false
+    }
+  ]
+}

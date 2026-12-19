@@ -1,0 +1,13 @@
+import { chromium } from 'playwright';
+const url = process.argv[2] || process.env.RUNTIME_URL || 'http://127.0.0.1:5219/';
+const browser = await chromium.launch();
+const page = await browser.newPage();
+await page.goto(url, { waitUntil: 'networkidle' });
+const idText = await page.getByTestId('identity').textContent();
+if (idText?.trim() !== 'identity-ok') throw new Error('identity check failed: ' + idText);
+const boundText = await page.getByTestId('bound').textContent();
+if (boundText?.trim() !== 'SnowUI') throw new Error('bound check failed: ' + boundText);
+await page.getByRole('button', { name: /Count 0/ }).click();
+await page.getByRole('button', { name: /Count 1/ }).waitFor({ timeout: 5000 });
+await browser.close();
+console.log('Free Core runtime consumer browser check passed.');

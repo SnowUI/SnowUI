@@ -1,0 +1,301 @@
+/**
+ * Auto Layout Protocol
+ * v1.1.1
+ * Level 1: 三槽位布局模型与 Pin 布局的结构化原语
+ * 规范来源: docs/standards/LayoutProtocol.md
+ *
+ * 必须在 layout.css 之后加载，以取得 Frame 结构基础；覆盖优先级不依赖源码顺序。
+ * 全部规则固定置于低优先级 layer；该 layer 高于 Frame 方向基座、低于未分层组件样式。
+ */
+
+@layer snowui-auto-layout {
+
+/* === 基础：flex 行为 === */
+:where([data-auto-layout]) {
+    flex-wrap: wrap;
+    gap: var(--gap-2);
+    align-items: center;
+    align-content: flex-start;
+}
+
+/* 行模式三槽 Grid 只有一条内容轨道；固定高度大于轨道高度时必须整体垂直居中。
+ * 保留基础 flex-wrap 场景的 align-content:flex-start，不让多余空间只堆到底部。 */
+:where([data-auto-layout].snowui-direction-row:has(> [data-as="leading"])),
+:where([data-auto-layout].snowui-direction-row:has(> [data-as="trailing"])),
+:where([data-auto-layout].snowui-direction-row-reverse:has(> [data-as="leading"])),
+:where([data-auto-layout].snowui-direction-row-reverse:has(> [data-as="trailing"])) {
+    align-content: center;
+}
+
+/* === 列模式：子元素水平拉伸 === */
+:where([data-auto-layout].snowui-direction-column),
+:where([data-auto-layout].snowui-direction-column-reverse) {
+    align-items: stretch;
+    flex-wrap: nowrap; /* column 方向不换列，确保 stretch 能拉满容器全宽 */
+}
+
+/* === 槽位默认尺寸策略 === */
+:where([data-auto-layout] > [data-as="leading"]),
+:where([data-auto-layout] > [data-as="trailing"]) {
+    flex: 0 0 auto;
+    align-items: inherit;
+}
+
+/* === 行模式：槽位感知 Grid 切换 === */
+
+/* 仅 Leading → 两列 */
+:where([data-auto-layout].snowui-direction-row:has(> [data-as="leading"]):not(:has(> [data-as="trailing"]))),
+:where([data-auto-layout].snowui-direction-row-reverse:has(> [data-as="leading"]):not(:has(> [data-as="trailing"]))) {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+}
+
+/* 仅 Trailing → 两列 */
+:where([data-auto-layout].snowui-direction-row:not(:has(> [data-as="leading"])):has(> [data-as="trailing"])),
+:where([data-auto-layout].snowui-direction-row-reverse:not(:has(> [data-as="leading"])):has(> [data-as="trailing"])) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+}
+
+/* Leading + Trailing → 三列 */
+:where([data-auto-layout].snowui-direction-row:has(> [data-as="leading"]):has(> [data-as="trailing"])),
+:where([data-auto-layout].snowui-direction-row-reverse:has(> [data-as="leading"]):has(> [data-as="trailing"])) {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+}
+
+/* === 行模式：直系槽位显式落列 === */
+/* 仅 Leading → Content 在第 2 列 */
+:where([data-auto-layout].snowui-direction-row:has(> [data-as="leading"]):not(:has(> [data-as="trailing"])) > :not([data-as])),
+:where([data-auto-layout].snowui-direction-row-reverse:has(> [data-as="leading"]):not(:has(> [data-as="trailing"])) > :not([data-as])) {
+    grid-column: 2;
+    min-width: 0;
+}
+
+/* 仅 Trailing → Content 在第 1 列 */
+:where([data-auto-layout].snowui-direction-row:not(:has(> [data-as="leading"])):has(> [data-as="trailing"]) > :not([data-as])),
+:where([data-auto-layout].snowui-direction-row-reverse:not(:has(> [data-as="leading"])):has(> [data-as="trailing"]) > :not([data-as])) {
+    grid-column: 1;
+    min-width: 0;
+}
+
+/* Leading + Trailing → Content 在中间 Fill 列 */
+:where([data-auto-layout].snowui-direction-row:has(> [data-as="leading"]):has(> [data-as="trailing"]) > :not([data-as])),
+:where([data-auto-layout].snowui-direction-row-reverse:has(> [data-as="leading"]):has(> [data-as="trailing"]) > :not([data-as])) {
+    grid-column: 2;
+    min-width: 0;
+}
+
+:where([data-auto-layout].snowui-direction-row:has(> [data-as="leading"]) > [data-as="leading"]),
+:where([data-auto-layout].snowui-direction-row-reverse:has(> [data-as="leading"]) > [data-as="leading"]) {
+    grid-column: 1;
+    grid-row: 1;
+}
+
+:where([data-auto-layout].snowui-direction-row:has(> [data-as="trailing"]) > [data-as="trailing"]),
+:where([data-auto-layout].snowui-direction-row-reverse:has(> [data-as="trailing"]) > [data-as="trailing"]) {
+    grid-column: -2 / -1;
+    grid-row: 1;
+}
+
+/* === 镜像排列：Grid 模式下翻转视觉顺序 === */
+:where([data-auto-layout].snowui-direction-row-reverse:has(> [data-as="leading"])),
+:where([data-auto-layout].snowui-direction-row-reverse:has(> [data-as="trailing"])) {
+    direction: rtl;
+}
+
+:where([data-auto-layout].snowui-direction-row-reverse:has(> [data-as="leading"]) > *),
+:where([data-auto-layout].snowui-direction-row-reverse:has(> [data-as="trailing"]) > *) {
+    direction: ltr;
+}
+
+/* === 首行对齐：沿用三槽列，仅让附件对齐正文第一行行框 === */
+:where([data-auto-layout][data-first-line="true"]:is(.snowui-direction-row, .snowui-direction-row-reverse):has(> :is([data-as="leading"], [data-as="trailing"]))) {
+    grid-template-rows: 1lh auto;
+    row-gap: 0;
+    align-items: start;
+    align-content: start;
+}
+
+:where([data-auto-layout][data-first-line="true"]:is(.snowui-direction-row, .snowui-direction-row-reverse):has(> :is([data-as="leading"], [data-as="trailing"])) > :not([data-as])) {
+    grid-row: 1 / span 2;
+    align-self: start;
+}
+
+:where([data-auto-layout][data-first-line="true"]:is(.snowui-direction-row, .snowui-direction-row-reverse) > :is([data-as="leading"], [data-as="trailing"])) {
+    grid-row: 1;
+    align-self: center;
+}
+
+/* === Wrap 控制 === */
+:where([data-auto-layout][data-wrap="false"]) {
+    flex-wrap: nowrap;
+}
+
+/* === 普通内容子项宽度策略 === */
+:where([data-auto-layout][data-content-width="fill"].snowui-direction-column > :not([data-as])),
+:where([data-auto-layout][data-content-width="fill"].snowui-direction-column-reverse > :not([data-as])) {
+    width: 100%;
+    min-width: 0;
+}
+
+:where([data-auto-layout][data-content-width="hug"].snowui-direction-column > :not([data-as])),
+:where([data-auto-layout][data-content-width="hug"].snowui-direction-column-reverse > :not([data-as])) {
+    width: fit-content;
+    max-width: 100%;
+    align-self: flex-start;
+}
+
+:where([data-auto-layout][data-content-width="fill"].snowui-direction-row:not(:has(> [data-as])) > :not([data-as])),
+:where([data-auto-layout][data-content-width="fill"].snowui-direction-row-reverse:not(:has(> [data-as])) > :not([data-as])) {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+:where([data-auto-layout][data-content-width="hug"].snowui-direction-row:not(:has(> [data-as])) > :not([data-as])),
+:where([data-auto-layout][data-content-width="hug"].snowui-direction-row-reverse:not(:has(> [data-as])) > :not([data-as])) {
+    flex: 0 0 auto;
+    min-width: 0;
+}
+
+/* === Pin 布局：父容器激活 === */
+:where(:has(> [data-as^="pin-"])) {
+    position: relative;
+}
+
+/* === Pin 布局：子元素基础 === */
+:where([data-as^="pin-"]) {
+    position: absolute;
+    z-index: 1;
+}
+
+/* 上排 */
+:where([data-as="pin-top-left"]) {
+    top: var(--pin-offset-y, var(--pin-offset, var(--gap-2)));
+    left: var(--pin-offset-x, var(--pin-offset, var(--gap-2)));
+}
+
+:where([data-as="pin-top"]) {
+    top: var(--pin-offset-y, var(--pin-offset, var(--gap-2)));
+    left: 50%;
+    translate: -50% 0;
+}
+
+:where([data-as="pin-top-right"]) {
+    top: var(--pin-offset-y, var(--pin-offset, var(--gap-2)));
+    right: var(--pin-offset-x, var(--pin-offset, var(--gap-2)));
+}
+
+/* 中排 */
+:where([data-as="pin-left"]) {
+    top: 50%;
+    left: var(--pin-offset-x, var(--pin-offset, var(--gap-2)));
+    translate: 0 -50%;
+}
+
+:where([data-as="pin-center"]) {
+    top: 50%;
+    left: 50%;
+    translate: -50% -50%;
+}
+
+:where([data-as="pin-right"]) {
+    top: 50%;
+    right: var(--pin-offset-x, var(--pin-offset, var(--gap-2)));
+    translate: 0 -50%;
+}
+
+/* 下排 */
+:where([data-as="pin-bottom-left"]) {
+    bottom: var(--pin-offset-y, var(--pin-offset, var(--gap-2)));
+    left: var(--pin-offset-x, var(--pin-offset, var(--gap-2)));
+}
+
+:where([data-as="pin-bottom"]) {
+    bottom: var(--pin-offset-y, var(--pin-offset, var(--gap-2)));
+    left: 50%;
+    translate: -50% 0;
+}
+
+:where([data-as="pin-bottom-right"]) {
+    bottom: var(--pin-offset-y, var(--pin-offset, var(--gap-2)));
+    right: var(--pin-offset-x, var(--pin-offset, var(--gap-2)));
+}
+
+/* === 容器宽度不足时的显式回退布局 ===
+ * 置于协议末尾，确保显式响应规则高于 row / column 的共享默认。 */
+:where([data-auto-layout][data-responsive-layout="true"][data-responsive-align="start"]) {
+    align-items: flex-start;
+}
+
+:where([data-auto-layout][data-responsive-layout="true"][data-responsive-align="center"]) {
+    align-items: center;
+}
+
+:where([data-auto-layout][data-responsive-layout="true"][data-responsive-align="end"]) {
+    align-items: flex-end;
+}
+
+:where([data-auto-layout][data-responsive-layout="true"][data-responsive-align="stretch"]) {
+    align-items: stretch;
+}
+
+:where([data-auto-layout][data-responsive-layout="true"][data-responsive-justify="start"]) {
+    justify-content: flex-start;
+}
+
+:where([data-auto-layout][data-responsive-layout="true"][data-responsive-justify="center"]) {
+    justify-content: center;
+}
+
+:where([data-auto-layout][data-responsive-layout="true"][data-responsive-justify="end"]) {
+    justify-content: flex-end;
+}
+
+:where([data-auto-layout][data-responsive-layout="true"][data-responsive-justify="between"]) {
+    justify-content: space-between;
+}
+
+:where([data-auto-layout][data-responsive-layout="true"][data-responsive-children-width="fill"] > :not([data-as])) {
+    flex: 1 1 0;
+    width: 100%;
+    min-width: var(--snowui-frame-responsive-child-min-width, 0);
+}
+
+:where([data-auto-layout][data-responsive-layout="true"][data-responsive-children-width="hug"] > :not([data-as])) {
+    flex: 0 0 auto;
+    width: fit-content;
+    max-width: 100%;
+    min-width: var(--snowui-frame-responsive-child-min-width, 0);
+}
+
+:where([data-auto-layout][data-responsive-layout="true"][data-responsive-children-min-width="true"] > :not([data-as])) {
+    min-width: var(--snowui-frame-responsive-child-min-width);
+}
+/* 显式单行组合与已有三槽／Text共用，不创建第二套文本截断或附件识别。 */
+:where([data-single-line="true"]) {
+    --snowui-single-line-gap-floor: 4px;
+    flex-wrap: nowrap;
+    white-space: nowrap;
+    align-items: center;
+    column-gap: max(var(--snowui-single-line-gap-floor), var(--gap-2));
+}
+/* LayoutProtocol §4.6: Chip and Tag retain their registered zero-gap exception. */
+:where([data-single-line="true"].snowui-chip, [data-single-line="true"].snowui-tag) {
+    --snowui-single-line-gap-floor: 0px;
+}
+:where([data-single-line="true"] > :not([data-as])) {
+    flex: 0 1 auto;
+    min-width: 0;
+    white-space: nowrap;
+}
+/* 原生控件标签保留原始 DOM 名称；仅共享外壳的单行视觉裁切，不复制 Text 控制器。 */
+:where([data-single-line="true"] > .snowui-control-label) {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+:where([data-single-line="true"] > :is([data-as="leading"], [data-as="trailing"])) {
+    flex: 0 0 auto;
+}
+}
+/*! @license SnowUI-Commercial-2.4.0 https://snowui.dev/LICENSE (../../LICENSE) — Proprietary, Copyright Byewind. */
