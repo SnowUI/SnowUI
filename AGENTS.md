@@ -15,9 +15,11 @@
 
 ## Runtime Package vs. Source Repository
 
-- **Installed npm package (`node_modules/@snowui-design-system/components`)**: ships compiled client/server Svelte 5 modules (`dist/client`, `dist/server`) for the 49 Free Core components, shared stylesheet entrypoints (`@snowui-design-system/components/styles`), `./component-catalog.json`, `./AGENTS.md`, `./llms.txt`, `./skills/snowui/SKILL.md`, and `./LICENSE`. Do **not** look for `src/` or `docs/` inside `node_modules`; query component APIs, styles, types, and examples via `https://snowui.dev/mcp`, `https://snowui.dev/snowui.mjs`, or https://snowui.dev/llms-en.txt.
-- **Public Free repository (`SnowUI/SnowUI`) vs. Paid Pro source archive**: `SnowUI/SnowUI` hosts the 49 Free Core components and public documentation. The remaining 38 Pro components & blocks and the full 87+ component raw source archive are unlocked with a Pro or Team purchase at `https://snowui.dev/pricing` and downloaded from `https://snowui.dev/account`.
+- **Installed npm package (`node_modules/@snowui-design-system/components`)**: ships compiled client/server Svelte 5 modules (`dist/client`, `dist/server`) for the 50 Free Core components, shared stylesheet entrypoints (`@snowui-design-system/components/styles`), `./component-catalog.json`, `./AGENTS.md`, `./llms.txt`, `./skills/snowui/SKILL.md`, and `./LICENSE`. Do **not** look for `src/` or `docs/` inside `node_modules`; query component APIs, styles, types, and examples via `https://snowui.dev/mcp`, `https://snowui.dev/snowui.mjs`, or https://snowui.dev/llms-en.txt.
+- **Public Free repository (`SnowUI/SnowUI`) vs. Paid Pro source archive**: `SnowUI/SnowUI` hosts the 50 Free Core components and public documentation. The remaining 37 Pro components & blocks and the full 87+ component raw source archive are unlocked with a Pro or Team purchase at `https://snowui.dev/pricing` and downloaded from `https://snowui.dev/account`.
 - Import components and blocks from `@snowui-design-system/components` and load `@snowui-design-system/components/styles` once at the application entry.
+
+The 50 Free Core exports include Gradient and the deprecated ThemeButton alias for ColorSchemeButton (49 distinct implementations). GradientMotion belongs to Pro.
 
 ## Consumer Guidelines for AI
 
@@ -27,6 +29,6 @@
 
 ## License Summary
 
-- **Free Core (49 components)**: Free for unlimited personal, commercial, and open-source projects with no signup required.
+- **Free Core (50 components)**: Free for unlimited personal, commercial, and open-source projects with no signup required.
 - **Pro / Team (All 87+ components, full raw source & permanent Figma)**: Available as a one-time perpetual purchase at `https://snowui.dev/pricing`. Full terms: [LICENSE](./LICENSE) (`https://snowui.dev/LICENSE`).
 - Keep `@license` and `LICENSE` notices intact; do not redistribute paid Pro source publicly or repackage SnowUI into a competing component library.

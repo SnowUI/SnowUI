@@ -1,6 +1,6 @@
 # SnowUI design-system resources and relationships
 
-Relationship fingerprint: `20c807c25bcf3f9e`; component source baseline: `1.2.15`. Regenerate and check this directory, mappings, and source download links whenever the component package version changes. Source fingerprints identify the authoritative source; summary pages may include only consumer-facing excerpts.
+Relationship fingerprint: `02fe8737ce3ea2a5`; component source baseline: `1.3.0`. Regenerate and check this directory, mappings, and source download links whenever the component package version changes. Source fingerprints identify the authoritative source; summary pages may include only consumer-facing excerpts.
 
 ## Resource directory
 
@@ -13,7 +13,7 @@ Relationship fingerprint: `20c807c25bcf3f9e`; component source baseline: `1.2.15
 | Page utilities CSS | Actual optional page utility declarations; active only when imported by the application. | CSS implementation | [Read](https://snowui.dev/design-system/snowui-utilities.d5a8d46f5bc18b9b.css) | `d5a8d46f5bc18b9b` |
 | Responsive utilities CSS | Actual optional responsive declarations; import separately when needed. | CSS implementation | [Read](https://snowui.dev/design-system/snowui-responsive.55c150e2bf51516d.css) | `55c150e2bf51516d` |
 | Component tokens and themes | Component declarations and theme conditions; the versioned source ZIP contains the original CSS. | CSS implementation | [Read](./tokens.md) · [JSON](https://snowui.dev/llms/tokens.json) · [Source ZIP](https://snowui.dev/account#source-downloads) | `c461504172991419` |
-| Public component APIs | Component directory, APIs, composition, and styles; verify against the installed version. | public API | [Read](../components/index.md) · [JSON](https://snowui.dev/component-catalog.json) · [Source ZIP](https://snowui.dev/account#source-downloads) | `09abf1a621cde43d` |
+| Public component APIs | Component directory, APIs, composition, and styles; verify against the installed version. | public API | [Read](../components/index.md) · [JSON](https://snowui.dev/component-catalog.json) · [Source ZIP](https://snowui.dev/account#source-downloads) | `9ace4079f0c989be` |
 | Figma Community resource | Obtain design resources from Figma Community. | external resource | [Read](https://www.figma.com/community/file/1388431032861751537) | `external` |
 
 ## Relationship and change path

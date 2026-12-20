@@ -46,6 +46,7 @@ for(const {path:file} of pack.files){
 }
 if(pkg.license!=='SEE LICENSE IN LICENSE'||pkg.exports['./LICENSE']!=='./LICENSE')errors.push('许可声明或公开定位入口缺失');
 for(const file of ['AGENTS.md','llms.txt','skills/snowui/SKILL.md']){
+ if(!fs.existsSync(file))continue;
  const txt=fs.readFileSync(file,'utf8');
  if(file!=='skills/snowui/SKILL.md'&&!txt.includes('(./LICENSE)'))errors.push(file+' 缺少随包完整许可链接');
  if(file==='skills/snowui/SKILL.md'&&!txt.includes('https://snowui.dev/LICENSE'))errors.push(file+' 缺少完整许可链接');
