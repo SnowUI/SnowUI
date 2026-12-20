@@ -21,7 +21,6 @@ Use MenuItem as an option within Listbox. For ordinary navigation, use Link or S
 - [Full reference](./menu-item/reference.md): Composition and interaction boundaries
 - [Styles](./menu-item/styles.md): Registered public overrides
 - [Examples](./menu-item/examples.md): Code and preview links
-- [Image index](https://snowui.dev/llms/components/menu-item/images.json): Use only if appearance remains uncertain
 - [Changelog](./menu-item/changelog.md): Version history reviewed in English
 
 [Design guide](../guides/design-system.md) · [Styling guide](../guides/styling.md)

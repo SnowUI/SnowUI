@@ -22,7 +22,6 @@ The default variant wraps across lines and uses Frame firstLine to align built-i
 - [Full reference](./toast/reference.md): Composition and interaction boundaries
 - [Styles](./toast/styles.md): Registered public overrides
 - [Examples](./toast/examples.md): Code and preview links
-- [Image index](https://snowui.dev/llms/components/toast/images.json): Use only if appearance remains uncertain
 - [Changelog](./toast/changelog.md): Version history reviewed in English
 
 [Design guide](../guides/design-system.md) · [Styling guide](../guides/styling.md)

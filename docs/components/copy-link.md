@@ -21,7 +21,6 @@ Use CopyLink for share addresses, invitation links, and AI documentation entries
 - [Full reference](./copy-link/reference.md): Composition and interaction boundaries
 - [Styles](./copy-link/styles.md): Registered public overrides
 - [Examples](./copy-link/examples.md): Code and preview links
-- [Image index](https://snowui.dev/llms/components/copy-link/images.json): Use only if appearance remains uncertain
 - [Changelog](./copy-link/changelog.md): Version history reviewed in English
 
 [Design guide](../guides/design-system.md) · [Styling guide](../guides/styling.md)

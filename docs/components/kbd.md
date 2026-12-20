@@ -21,7 +21,6 @@ Use Kbd to display a key or shortcut hint. It does not register shortcuts; the c
 - [Full reference](./kbd/reference.md): Composition and interaction boundaries
 - [Styles](./kbd/styles.md): Registered public overrides
 - [Examples](./kbd/examples.md): Code and preview links
-- [Image index](https://snowui.dev/llms/components/kbd/images.json): Use only if appearance remains uncertain
 - [Changelog](./kbd/changelog.md): Version history reviewed in English
 
 [Design guide](../guides/design-system.md) · [Styling guide](../guides/styling.md)

@@ -52,7 +52,6 @@ pnpm add --save-exact @snowui-design-system/components@1.3.0 @snowui-design-syst
 - [CSS Token 目录](./reference/tokens.md)
 - [公开 Figma 组件与变量对照](./reference/figma-map.md)
 - [设计系统包与资料关系](./reference/design-system-resources.md)
-- [AI 截图索引说明](./reference/screenshots.md)
 
 ## 组件索引（82）
 

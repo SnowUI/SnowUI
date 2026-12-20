@@ -20,7 +20,6 @@ Use Segmented to choose one of several mutually exclusive parameters or filters.
 - [Full reference](./segmented/reference.md): Composition and interaction boundaries
 - [Styles](./segmented/styles.md): Registered public overrides
 - [Examples](./segmented/examples.md): Code and preview links
-- [Image index](https://snowui.dev/llms/components/segmented/images.json): Use only if appearance remains uncertain
 - [Changelog](./segmented/changelog.md): Version history reviewed in English
 
 [Design guide](../guides/design-system.md) · [Styling guide](../guides/styling.md)

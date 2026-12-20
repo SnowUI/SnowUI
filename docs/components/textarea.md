@@ -24,7 +24,6 @@ Use Textarea for multiple lines of text; use Input for one line. Compose it with
 - [Full reference](./textarea/reference.md): Composition and interaction boundaries
 - [Styles](./textarea/styles.md): Registered public overrides
 - [Examples](./textarea/examples.md): Code and preview links
-- [Image index](https://snowui.dev/llms/components/textarea/images.json): Use only if appearance remains uncertain
 - [Changelog](./textarea/changelog.md): Version history reviewed in English
 
 [Design guide](../guides/design-system.md) · [Styling guide](../guides/styling.md)

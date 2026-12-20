@@ -23,7 +23,6 @@ Use Select for a single choice from a dropdown. options creates Listbox and Menu
 - [Full reference](./select/reference.md): Composition and interaction boundaries
 - [Styles](./select/styles.md): Registered public overrides
 - [Examples](./select/examples.md): Code and preview links
-- [Image index](https://snowui.dev/llms/components/select/images.json): Use only if appearance remains uncertain
 - [Changelog](./select/changelog.md): Version history reviewed in English
 
 [Design guide](../guides/design-system.md) · [Styling guide](../guides/styling.md)

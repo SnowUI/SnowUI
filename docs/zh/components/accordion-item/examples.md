@@ -1,6 +1,6 @@
 # AccordionItem 示例
 
-每个示例来自 Site 同一 recipe；截图只表达其记录状态。
+需要核对外观或交互时，请打开对应示例的真实预览。
 
 - 基本用法：推荐组合 · [代码](https://snowui.dev/llms/components/accordion-item/usage.svelte) · [真实预览](https://snowui.dev/preview/accordion-item/usage?lang=zh-CN)
 - 小尺寸：size · [代码](https://snowui.dev/llms/components/accordion-item/size-sm.svelte) · [真实预览](https://snowui.dev/preview/accordion-item/size-sm?lang=zh-CN)

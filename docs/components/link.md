@@ -24,7 +24,6 @@ Frame singleLine emits data-auto-layout and reuses the three-slot layout in auto
 - [Full reference](./link/reference.md): Composition and interaction boundaries
 - [Styles](./link/styles.md): Registered public overrides
 - [Examples](./link/examples.md): Code and preview links
-- [Image index](https://snowui.dev/llms/components/link/images.json): Use only if appearance remains uncertain
 - [Changelog](./link/changelog.md): Version history reviewed in English
 
 [Design guide](../guides/design-system.md) · [Styling guide](../guides/styling.md)

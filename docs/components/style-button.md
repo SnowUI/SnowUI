@@ -20,7 +20,6 @@ Use StyleButton to switch between supported visual styles. Use ColorSchemeButton
 - [Full reference](./style-button/reference.md): Composition and interaction boundaries
 - [Styles](./style-button/styles.md): Registered public overrides
 - [Examples](./style-button/examples.md): Code and preview links
-- [Image index](https://snowui.dev/llms/components/style-button/images.json): Use only if appearance remains uncertain
 - [Changelog](./style-button/changelog.md): Version history reviewed in English
 
 [Design guide](../guides/design-system.md) · [Styling guide](../guides/styling.md)

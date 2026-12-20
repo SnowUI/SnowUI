@@ -20,7 +20,6 @@ Use Gradient for built-in decorative gradients or avatar placeholders. Artistic 
 - [Full reference](./gradient/reference.md): Composition and interaction boundaries
 - [Styles](./gradient/styles.md): Registered public overrides
 - [Examples](./gradient/examples.md): Code and preview links
-- [Image index](https://snowui.dev/llms/components/gradient/images.json): Use only if appearance remains uncertain
 - [Changelog](./gradient/changelog.md): Version history reviewed in English
 
 [Design guide](../guides/design-system.md) · [Styling guide](../guides/styling.md)

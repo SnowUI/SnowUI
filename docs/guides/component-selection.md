@@ -1,6 +1,6 @@
 # SnowUI Component Selection Guide
 
-Source fingerprint: `4b879e8f5cca77aa`.
+Source fingerprint: `cfc049fe0cc50e7d`.
 
 <a id="从任务开始找组件"></a>
 
@@ -19,12 +19,12 @@ A candidate’s concise document is at `/llms/components/<slug>.md`, for example
 - `api.md`: actual public Props, events, Snippets, and defaults.
 - `types.md`: data shapes, bindable fields, and inheritance limits; do not pass excluded base-class properties.
 - `reference.md`: complex composition, roles, states, and accessibility boundaries.
-- `examples.md` and `.svelte` examples: working patterns; use the relevant image in `images.json` only if appearance remains unclear.
+- `examples.md` and `.svelte` examples: working patterns; open the live preview if appearance remains unclear.
 - `styles.md`: read it when this task needs visual customization; follow the [styling guide](./styling.md).
 
 For styling, first use the candidate’s actual public Props to match the need and preserve its existing appearance where possible. The ability to write CSS alone is not a reason to recreate the component’s styling. Review the [style selection order](./styling.md#%E6%A0%B7%E5%BC%8F%E9%80%89%E6%8B%A9%E4%B8%8E%E6%94%B9%E5%86%99%E9%A1%BA%E5%BA%8F) once when adopting it, and reuse that result within the same task.
 
-When several regions share a component or capability, reuse what you have read. Do not reload documentation for every instance or read the whole source library, all maintainer rules, or every screenshot by default. Public exports in the docs must match the installed package version; a new API shown online may not exist in an older package.
+When several regions share a component or capability, reuse what you have read. Do not reload documentation for every instance or read the whole source library or all maintainer rules by default. Public exports in the docs must match the installed package version; a new API shown online may not exist in an older package.
 
 <a id="按行为区分相近组件"></a>
 

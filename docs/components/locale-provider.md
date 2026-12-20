@@ -20,7 +20,6 @@ Set built-in UI language or override messages for descendant components. The app
 - [Full reference](./locale-provider/reference.md): Composition and interaction boundaries
 - [Styles](./locale-provider/styles.md): Registered public overrides
 - [Examples](./locale-provider/examples.md): Code and preview links
-- [Image index](https://snowui.dev/llms/components/locale-provider/images.json): Use only if appearance remains uncertain
 - [Changelog](./locale-provider/changelog.md): Version history reviewed in English
 
 [Design guide](../guides/design-system.md) · [Styling guide](../guides/styling.md)

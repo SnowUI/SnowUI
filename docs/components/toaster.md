@@ -21,7 +21,6 @@ Use Toaster as the display host for Toast notifications, coordinating their queu
 - [Full reference](./toaster/reference.md): Composition and interaction boundaries
 - [Styles](./toaster/styles.md): Registered public overrides
 - [Examples](./toaster/examples.md): Code and preview links
-- [Image index](https://snowui.dev/llms/components/toaster/images.json): Use only if appearance remains uncertain
 - [Changelog](./toaster/changelog.md): Version history reviewed in English
 
 [Design guide](../guides/design-system.md) · [Styling guide](../guides/styling.md)

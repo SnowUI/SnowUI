@@ -21,7 +21,6 @@ Use Text for text semantics, truncation, expansion, and hints. Hover motion is o
 - [Full reference](./text/reference.md): Composition and interaction boundaries
 - [Styles](./text/styles.md): Registered public overrides
 - [Examples](./text/examples.md): Code and preview links
-- [Image index](https://snowui.dev/llms/components/text/images.json): Use only if appearance remains uncertain
 - [Changelog](./text/changelog.md): Version history reviewed in English
 
 [Design guide](../guides/design-system.md) · [Styling guide](../guides/styling.md)

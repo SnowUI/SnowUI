@@ -20,7 +20,6 @@ Use ButtonGroup to arrange related buttons with a shared group treatment. When a
 - [Full reference](./button-group/reference.md): Composition and interaction boundaries
 - [Styles](./button-group/styles.md): Registered public overrides
 - [Examples](./button-group/examples.md): Code and preview links
-- [Image index](https://snowui.dev/llms/components/button-group/images.json): Use only if appearance remains uncertain
 - [Changelog](./button-group/changelog.md): Version history reviewed in English
 
 [Design guide](../guides/design-system.md) · [Styling guide](../guides/styling.md)

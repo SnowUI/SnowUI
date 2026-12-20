@@ -20,7 +20,6 @@ Use Indicator for a public resize handle or size indication. On an application p
 - [Full reference](./indicator/reference.md): Composition and interaction boundaries
 - [Styles](./indicator/styles.md): Registered public overrides
 - [Examples](./indicator/examples.md): Code and preview links
-- [Image index](https://snowui.dev/llms/components/indicator/images.json): Use only if appearance remains uncertain
 - [Changelog](./indicator/changelog.md): Version history reviewed in English
 
 [Design guide](../guides/design-system.md) · [Styling guide](../guides/styling.md)

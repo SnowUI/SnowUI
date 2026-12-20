@@ -21,7 +21,6 @@ Use Accordion for FAQs, grouped settings, and collapsible explanations. Use Tab 
 - [Full reference](./accordion/reference.md): Composition and interaction boundaries
 - [Styles](./accordion/styles.md): Registered public overrides
 - [Examples](./accordion/examples.md): Code and preview links
-- [Image index](https://snowui.dev/llms/components/accordion/images.json): Use only if appearance remains uncertain
 - [Changelog](./accordion/changelog.md): Version history reviewed in English
 
 [Design guide](../guides/design-system.md) · [Styling guide](../guides/styling.md)

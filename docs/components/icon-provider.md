@@ -20,7 +20,6 @@ Use IconProvider to share icon configuration with its descendants. It does not d
 - [Full reference](./icon-provider/reference.md): Composition and interaction boundaries
 - [Styles](./icon-provider/styles.md): Registered public overrides
 - [Examples](./icon-provider/examples.md): Code and preview links
-- [Image index](https://snowui.dev/llms/components/icon-provider/images.json): Use only if appearance remains uncertain
 - [Changelog](./icon-provider/changelog.md): Version history reviewed in English
 
 [Design guide](../guides/design-system.md) · [Styling guide](../guides/styling.md)

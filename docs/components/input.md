@@ -25,7 +25,6 @@ Inside Field, built-in validation renders the control directly and feedback as a
 - [Full reference](./input/reference.md): Composition and interaction boundaries
 - [Styles](./input/styles.md): Registered public overrides
 - [Examples](./input/examples.md): Code and preview links
-- [Image index](https://snowui.dev/llms/components/input/images.json): Use only if appearance remains uncertain
 - [Changelog](./input/changelog.md): Version history reviewed in English
 
 [Design guide](../guides/design-system.md) · [Styling guide](../guides/styling.md)

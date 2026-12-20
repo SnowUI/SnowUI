@@ -20,7 +20,6 @@ Use Image to show an image and its public loading and preview behavior. Prefer A
 - [Full reference](./image/reference.md): Composition and interaction boundaries
 - [Styles](./image/styles.md): Registered public overrides
 - [Examples](./image/examples.md): Code and preview links
-- [Image index](https://snowui.dev/llms/components/image/images.json): Use only if appearance remains uncertain
 - [Changelog](./image/changelog.md): Version history reviewed in English
 
 [Design guide](../guides/design-system.md) · [Styling guide](../guides/styling.md)

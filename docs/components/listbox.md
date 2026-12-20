@@ -21,7 +21,6 @@ Use Listbox for an option panel with keyboard navigation and selection semantics
 - [Full reference](./listbox/reference.md): Composition and interaction boundaries
 - [Styles](./listbox/styles.md): Registered public overrides
 - [Examples](./listbox/examples.md): Code and preview links
-- [Image index](https://snowui.dev/llms/components/listbox/images.json): Use only if appearance remains uncertain
 - [Changelog](./listbox/changelog.md): Version history reviewed in English
 
 [Design guide](../guides/design-system.md) · [Styling guide](../guides/styling.md)

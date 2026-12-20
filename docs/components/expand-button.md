@@ -20,7 +20,6 @@ Use ExpandButton to expand or restore content. When a host such as CodeBlock alr
 - [Full reference](./expand-button/reference.md): Composition and interaction boundaries
 - [Styles](./expand-button/styles.md): Registered public overrides
 - [Examples](./expand-button/examples.md): Code and preview links
-- [Image index](https://snowui.dev/llms/components/expand-button/images.json): Use only if appearance remains uncertain
 - [Changelog](./expand-button/changelog.md): Version history reviewed in English
 
 [Design guide](../guides/design-system.md) · [Styling guide](../guides/styling.md)

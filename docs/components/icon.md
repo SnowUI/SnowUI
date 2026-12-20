@@ -21,7 +21,6 @@ Use Icon as a consistent host for icons and their sizes. Prefer SnowUI resource 
 - [Full reference](./icon/reference.md): Composition and interaction boundaries
 - [Styles](./icon/styles.md): Registered public overrides
 - [Examples](./icon/examples.md): Code and preview links
-- [Image index](https://snowui.dev/llms/components/icon/images.json): Use only if appearance remains uncertain
 - [Changelog](./icon/changelog.md): Version history reviewed in English
 
 [Design guide](../guides/design-system.md) · [Styling guide](../guides/styling.md)

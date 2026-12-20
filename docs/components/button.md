@@ -24,7 +24,6 @@ The button root and content motion layer use Frame singleLine by default. Icons 
 - [Full reference](./button/reference.md): Composition and interaction boundaries
 - [Styles](./button/styles.md): Registered public overrides
 - [Examples](./button/examples.md): Code and preview links
-- [Image index](https://snowui.dev/llms/components/button/images.json): Use only if appearance remains uncertain
 - [Changelog](./button/changelog.md): Version history reviewed in English
 
 [Design guide](../guides/design-system.md) · [Styling guide](../guides/styling.md)

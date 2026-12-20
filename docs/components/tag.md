@@ -23,7 +23,6 @@ The tag root uses Frame singleLine by default and retains its internal zero-gap 
 - [Full reference](./tag/reference.md): Composition and interaction boundaries
 - [Styles](./tag/styles.md): Registered public overrides
 - [Examples](./tag/examples.md): Code and preview links
-- [Image index](https://snowui.dev/llms/components/tag/images.json): Use only if appearance remains uncertain
 - [Changelog](./tag/changelog.md): Version history reviewed in English
 
 [Design guide](../guides/design-system.md) · [Styling guide](../guides/styling.md)

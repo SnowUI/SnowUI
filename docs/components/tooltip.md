@@ -20,7 +20,6 @@ Use Tooltip for a short supplemental hint on an existing control. Do not put ess
 - [Full reference](./tooltip/reference.md): Composition and interaction boundaries
 - [Styles](./tooltip/styles.md): Registered public overrides
 - [Examples](./tooltip/examples.md): Code and preview links
-- [Image index](https://snowui.dev/llms/components/tooltip/images.json): Use only if appearance remains uncertain
 - [Changelog](./tooltip/changelog.md): Version history reviewed in English
 
 [Design guide](../guides/design-system.md) · [Styling guide](../guides/styling.md)

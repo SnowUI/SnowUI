@@ -20,7 +20,6 @@ Use Skeleton as a loading placeholder. When an existing component supports loadi
 - [Full reference](./skeleton/reference.md): Composition and interaction boundaries
 - [Styles](./skeleton/styles.md): Registered public overrides
 - [Examples](./skeleton/examples.md): Code and preview links
-- [Image index](https://snowui.dev/llms/components/skeleton/images.json): Use only if appearance remains uncertain
 - [Changelog](./skeleton/changelog.md): Version history reviewed in English
 
 [Design guide](../guides/design-system.md) · [Styling guide](../guides/styling.md)

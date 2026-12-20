@@ -20,7 +20,6 @@ Use SnowUILogo for SnowUI brand graphics and wordmark. Reuse public variants rat
 - [Full reference](./snow-ui-logo/reference.md): Composition and interaction boundaries
 - [Styles](./snow-ui-logo/styles.md): Registered public overrides
 - [Examples](./snow-ui-logo/examples.md): Code and preview links
-- [Image index](https://snowui.dev/llms/components/snow-ui-logo/images.json): Use only if appearance remains uncertain
 - [Changelog](./snow-ui-logo/changelog.md): Version history reviewed in English
 
 [Design guide](../guides/design-system.md) · [Styling guide](../guides/styling.md)

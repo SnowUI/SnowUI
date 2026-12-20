@@ -21,7 +21,6 @@ Use Spinner for a continuing wait state. Use Progress when completion can be mea
 - [Full reference](./spinner/reference.md): Composition and interaction boundaries
 - [Styles](./spinner/styles.md): Registered public overrides
 - [Examples](./spinner/examples.md): Code and preview links
-- [Image index](https://snowui.dev/llms/components/spinner/images.json): Use only if appearance remains uncertain
 - [Changelog](./spinner/changelog.md): Version history reviewed in English
 
 [Design guide](../guides/design-system.md) · [Styling guide](../guides/styling.md)

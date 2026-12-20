@@ -20,7 +20,6 @@ Use Tab to switch content panels or views within the same region. The underline 
 - [Full reference](./tab/reference.md): Composition and interaction boundaries
 - [Styles](./tab/styles.md): Registered public overrides
 - [Examples](./tab/examples.md): Code and preview links
-- [Image index](https://snowui.dev/llms/components/tab/images.json): Use only if appearance remains uncertain
 - [Changelog](./tab/changelog.md): Version history reviewed in English
 
 [Design guide](../guides/design-system.md) · [Styling guide](../guides/styling.md)

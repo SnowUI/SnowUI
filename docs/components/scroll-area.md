@@ -21,7 +21,6 @@ Use ScrollArea for a region that needs independent scrolling. Avoid accidental l
 - [Full reference](./scroll-area/reference.md): Composition and interaction boundaries
 - [Styles](./scroll-area/styles.md): Registered public overrides
 - [Examples](./scroll-area/examples.md): Code and preview links
-- [Image index](https://snowui.dev/llms/components/scroll-area/images.json): Use only if appearance remains uncertain
 - [Changelog](./scroll-area/changelog.md): Version history reviewed in English
 
 [Design guide](../guides/design-system.md) · [Styling guide](../guides/styling.md)

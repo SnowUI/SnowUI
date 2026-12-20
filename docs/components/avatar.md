@@ -20,7 +20,6 @@ Use Avatar for a user or team identity. Use AvatarGroup for overlapping particip
 - [Full reference](./avatar/reference.md): Composition and interaction boundaries
 - [Styles](./avatar/styles.md): Registered public overrides
 - [Examples](./avatar/examples.md): Code and preview links
-- [Image index](https://snowui.dev/llms/components/avatar/images.json): Use only if appearance remains uncertain
 - [Changelog](./avatar/changelog.md): Version history reviewed in English
 
 [Design guide](../guides/design-system.md) · [Styling guide](../guides/styling.md)

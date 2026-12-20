@@ -20,7 +20,6 @@ Use Progress to show known or unknown completion. Set isIndeterminate when progr
 - [Full reference](./progress/reference.md): Composition and interaction boundaries
 - [Styles](./progress/styles.md): Registered public overrides
 - [Examples](./progress/examples.md): Code and preview links
-- [Image index](https://snowui.dev/llms/components/progress/images.json): Use only if appearance remains uncertain
 - [Changelog](./progress/changelog.md): Version history reviewed in English
 
 [Design guide](../guides/design-system.md) · [Styling guide](../guides/styling.md)

@@ -20,7 +20,6 @@ Use Card for content with its own information hierarchy. The page owns ordinary 
 - [Full reference](./card/reference.md): Composition and interaction boundaries
 - [Styles](./card/styles.md): Registered public overrides
 - [Examples](./card/examples.md): Code and preview links
-- [Image index](https://snowui.dev/llms/components/card/images.json): Use only if appearance remains uncertain
 - [Changelog](./card/changelog.md): Version history reviewed in English
 
 [Design guide](../guides/design-system.md) · [Styling guide](../guides/styling.md)

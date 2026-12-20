@@ -20,7 +20,6 @@ Use Badge for a short status or count. Use Button when the user must trigger an 
 - [Full reference](./badge/reference.md): Composition and interaction boundaries
 - [Styles](./badge/styles.md): Registered public overrides
 - [Examples](./badge/examples.md): Code and preview links
-- [Image index](https://snowui.dev/llms/components/badge/images.json): Use only if appearance remains uncertain
 - [Changelog](./badge/changelog.md): Version history reviewed in English
 
 [Design guide](../guides/design-system.md) · [Styling guide](../guides/styling.md)

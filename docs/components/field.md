@@ -22,7 +22,6 @@ Leading and trailing accessories are part of one field, not separate segments, a
 - [Full reference](./field/reference.md): Composition and interaction boundaries
 - [Styles](./field/styles.md): Registered public overrides
 - [Examples](./field/examples.md): Code and preview links
-- [Image index](https://snowui.dev/llms/components/field/images.json): Use only if appearance remains uncertain
 - [Changelog](./field/changelog.md): Version history reviewed in English
 
 [Design guide](../guides/design-system.md) · [Styling guide](../guides/styling.md)

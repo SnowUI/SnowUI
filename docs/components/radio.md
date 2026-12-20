@@ -22,7 +22,6 @@ Use Radio to choose one option from a group. Use Checkbox for multiple selection
 - [Full reference](./radio/reference.md): Composition and interaction boundaries
 - [Styles](./radio/styles.md): Registered public overrides
 - [Examples](./radio/examples.md): Code and preview links
-- [Image index](https://snowui.dev/llms/components/radio/images.json): Use only if appearance remains uncertain
 - [Changelog](./radio/changelog.md): Version history reviewed in English
 
 [Design guide](../guides/design-system.md) · [Styling guide](../guides/styling.md)

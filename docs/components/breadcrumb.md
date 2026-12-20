@@ -23,7 +23,6 @@ When Button backdrop blur is configured, inactive items dim only their content, 
 - [Full reference](./breadcrumb/reference.md): Composition and interaction boundaries
 - [Styles](./breadcrumb/styles.md): Registered public overrides
 - [Examples](./breadcrumb/examples.md): Code and preview links
-- [Image index](https://snowui.dev/llms/components/breadcrumb/images.json): Use only if appearance remains uncertain
 - [Changelog](./breadcrumb/changelog.md): Version history reviewed in English
 
 [Design guide](../guides/design-system.md) · [Styling guide](../guides/styling.md)

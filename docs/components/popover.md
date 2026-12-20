@@ -20,7 +20,6 @@ Use Popover for floating content tied to a trigger anchor. Use Tooltip for a sho
 - [Full reference](./popover/reference.md): Composition and interaction boundaries
 - [Styles](./popover/styles.md): Registered public overrides
 - [Examples](./popover/examples.md): Code and preview links
-- [Image index](https://snowui.dev/llms/components/popover/images.json): Use only if appearance remains uncertain
 - [Changelog](./popover/changelog.md): Version history reviewed in English
 
 [Design guide](../guides/design-system.md) · [Styling guide](../guides/styling.md)

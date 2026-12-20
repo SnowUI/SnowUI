@@ -20,7 +20,6 @@ Use Separator for a horizontal or vertical division between UI regions. It is no
 - [Full reference](./separator/reference.md): Composition and interaction boundaries
 - [Styles](./separator/styles.md): Registered public overrides
 - [Examples](./separator/examples.md): Code and preview links
-- [Image index](https://snowui.dev/llms/components/separator/images.json): Use only if appearance remains uncertain
 - [Changelog](./separator/changelog.md): Version history reviewed in English
 
 [Design guide](../guides/design-system.md) · [Styling guide](../guides/styling.md)

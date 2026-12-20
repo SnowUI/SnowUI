@@ -22,7 +22,6 @@ Chip uses a default gap of 0px between its text and icons, including the built-i
 - [Full reference](./chip/reference.md): Composition and interaction boundaries
 - [Styles](./chip/styles.md): Registered public overrides
 - [Examples](./chip/examples.md): Code and preview links
-- [Image index](https://snowui.dev/llms/components/chip/images.json): Use only if appearance remains uncertain
 - [Changelog](./chip/changelog.md): Version history reviewed in English
 
 [Design guide](../guides/design-system.md) · [Styling guide](../guides/styling.md)

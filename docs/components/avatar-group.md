@@ -20,7 +20,6 @@ Use AvatarGroup to display several participants in a row or stack. Use an ordina
 - [Full reference](./avatar-group/reference.md): Composition and interaction boundaries
 - [Styles](./avatar-group/styles.md): Registered public overrides
 - [Examples](./avatar-group/examples.md): Code and preview links
-- [Image index](https://snowui.dev/llms/components/avatar-group/images.json): Use only if appearance remains uncertain
 - [Changelog](./avatar-group/changelog.md): Version history reviewed in English
 
 [Design guide](../guides/design-system.md) · [Styling guide](../guides/styling.md)

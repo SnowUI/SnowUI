@@ -24,7 +24,6 @@ SelectButton hides search by default; enable it with search. Its Listbox is at l
 - [Full reference](./select-button/reference.md): Composition and interaction boundaries
 - [Styles](./select-button/styles.md): Registered public overrides
 - [Examples](./select-button/examples.md): Code and preview links
-- [Image index](https://snowui.dev/llms/components/select-button/images.json): Use only if appearance remains uncertain
 - [Changelog](./select-button/changelog.md): Version history reviewed in English
 
 [Design guide](../guides/design-system.md) · [Styling guide](../guides/styling.md)
